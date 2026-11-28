@@ -209,12 +209,12 @@ export const Profile = ({
                           href={`/notice/${notice.id}`}
                           className={styles.item}
                         >
-                          <p className={styles.itemTitle}>
+                          <div className={styles.itemTitleRow}>
                             {notice.pinned && (
                               <span className={styles.pinned}>고정</span>
                             )}
-                            {notice.title}
-                          </p>
+                            <p className={styles.itemTitle}>{notice.title}</p>
+                          </div>
                           <p className={styles.itemSub}>
                             {formatDate(notice.publishedAt)}
                           </p>
