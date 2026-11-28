@@ -65,6 +65,52 @@ export const signup = async (
   redirect("/");
 };
 
+// 이메일 인증 공통: 성공하면 { ok: true }, 실패하면 백엔드가 보낸 이유를 error로
+type EmailResult = { ok: boolean; error?: string };
+
+const postEmail = async (
+  path: string,
+  body: Record<string, string>,
+  fallback: string,
+): Promise<EmailResult> => {
+  try {
+    const res = await fetch(`${API_URL}${path}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => null);
+      return { ok: false, error: data?.message ?? fallback };
+    }
+    return { ok: true };
+  } catch (err) {
+    console.error("이메일 인증 에러:", err);
+    return {
+      ok: false,
+      error: "서버에 연결할 수 없습니다. 잠시 후 다시 시도해주세요.",
+    };
+  }
+};
+
+/** 인증 코드(6자리) 메일 발송. 같은 이메일은 60초에 한 번만 가능 */
+export const sendEmailCode = async (email: string) =>
+  postEmail(
+    "/api/auth/email/code",
+    { email },
+    "인증 코드를 보내지 못했습니다.",
+  );
+
+/** 인증 코드 확인. 5번 틀리면 코드를 다시 받아야 하고, 확인 후 1시간 안에 가입해야 함 */
+export const verifyEmailCode = async (email: string, code: string) =>
+  postEmail(
+    "/api/auth/email/verify",
+    { email, code },
+    "인증 코드가 올바르지 않습니다.",
+  );
+
 export const logout = async () => {
   const refreshToken = await getRefreshToken();
   if (refreshToken) {
