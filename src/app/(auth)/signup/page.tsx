@@ -3,11 +3,81 @@
 import Link from "next/link";
 // 로그인과 같은 디자인이라 스타일을 공유한다
 import styles from "@/styles/apps/(auth)/login.module.css";
-import { signup } from "@/api/auth";
-import { useActionState } from "react";
+import { sendEmailCode, signup, verifyEmailCode } from "@/api/auth";
+import { useActionState, useEffect, useState, useTransition } from "react";
+
+// 이메일 인증 단계: 코드 받기 전 → 코드 보냄 → 인증 완료
+type Step = "idle" | "sent" | "verified";
+type Message = { type: "error" | "hint" | "success"; text: string } | null;
+
+const RESEND_SECONDS = 60; // 같은 이메일은 60초에 한 번만 발송 가능
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function SignupPage() {
   const [state, formAction, pending] = useActionState(signup, { error: "" });
+
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [step, setStep] = useState<Step>("idle");
+  const [cooldown, setCooldown] = useState(0);
+  const [message, setMessage] = useState<Message>(null);
+  const [isSending, startSending] = useTransition();
+  const [isVerifying, startVerifying] = useTransition();
+
+  // 재전송 카운트다운
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = setTimeout(() => setCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
+
+  // 이메일을 바꾸면 인증을 처음부터 다시
+  const handleEmailChange = (value: string) => {
+    setEmail(value);
+    if (step !== "idle") {
+      setStep("idle");
+      setCode("");
+      setMessage(null);
+    }
+  };
+
+  const handleSendCode = () => {
+    startSending(async () => {
+      const result = await sendEmailCode(email);
+      if (result.ok) {
+        setStep("sent");
+        setCode("");
+        setCooldown(RESEND_SECONDS);
+        setMessage({
+          type: "hint",
+          text: "인증 코드를 메일로 보냈어요. 6자리 코드를 입력해 주세요.",
+        });
+      } else {
+        setMessage({ type: "error", text: result.error ?? "" });
+      }
+    });
+  };
+
+  const handleVerifyCode = () => {
+    startVerifying(async () => {
+      const result = await verifyEmailCode(email, code);
+      if (result.ok) {
+        setStep("verified");
+        setMessage({ type: "success", text: "이메일 인증이 완료되었어요." });
+      } else {
+        setMessage({ type: "error", text: result.error ?? "" });
+      }
+    });
+  };
+
+  const sendLabel =
+    step === "verified"
+      ? "인증 완료"
+      : step === "sent"
+        ? cooldown > 0
+          ? `재전송 (${cooldown}초)`
+          : "재전송"
+        : "인증 코드 받기";
 
   return (
     <>
@@ -38,15 +108,62 @@ export default function SignupPage() {
           </label>
           <label className={styles.field}>
             <span className={styles.label}>이메일</span>
-            <input
-              type="email"
-              name="email"
-              className={styles.input}
-              placeholder="이메일을 입력해 주세요."
-              autoComplete="email"
-              required
-            />
+            <div className={styles.inputRow}>
+              <input
+                type="email"
+                name="email"
+                className={styles.input}
+                placeholder="이메일을 입력해 주세요."
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => handleEmailChange(e.target.value)}
+                // 인증 후에는 수정 불가 (disabled는 폼 전송에서 빠지므로 readOnly 사용)
+                readOnly={step === "verified"}
+              />
+              <button
+                type="button"
+                className={styles.subButton}
+                onClick={handleSendCode}
+                disabled={
+                  step === "verified" ||
+                  !EMAIL_REGEX.test(email) ||
+                  cooldown > 0 ||
+                  isSending
+                }
+              >
+                {isSending ? "보내는 중..." : sendLabel}
+              </button>
+            </div>
           </label>
+          {step === "sent" && (
+            <label className={styles.field}>
+              <span className={styles.label}>인증 코드</span>
+              <div className={styles.inputRow}>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  className={styles.input}
+                  placeholder="6자리 숫자를 입력해 주세요."
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                />
+                <button
+                  type="button"
+                  className={styles.subButton}
+                  onClick={handleVerifyCode}
+                  disabled={code.length !== 6 || isVerifying}
+                >
+                  {isVerifying ? "확인 중..." : "확인"}
+                </button>
+              </div>
+            </label>
+          )}
+          {message && (
+            <p className={styles[message.type]}>{message.text}</p>
+          )}
           <label className={styles.field}>
             <span className={styles.label}>비밀번호</span>
             <input
@@ -62,7 +179,11 @@ export default function SignupPage() {
           </label>
         </div>
         {state.error && <p className={styles.error}>{state.error}</p>}
-        <button type="submit" className={styles.submit} disabled={pending}>
+        <button
+          type="submit"
+          className={styles.submit}
+          disabled={pending || step !== "verified"}
+        >
           회원가입
         </button>
       </form>

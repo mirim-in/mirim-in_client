@@ -175,3 +175,58 @@
   font-size: clamp(13px, 0.78vw, 15px);
   line-height: 1.2;
 }
+
+.submit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* 회원가입 이메일 인증: 입력칸 + 보조 버튼 한 줄 */
+.inputRow {
+  display: flex;
+  width: 100%;
+  gap: clamp(6px, 0.42vw, 8px);
+}
+
+.inputRow .input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.inputRow .input:read-only {
+  color: var(--darkgray, #666);
+}
+
+.subButton {
+  flex-shrink: 0;
+  min-width: clamp(96px, 6.25vw, 120px);
+  padding: 0 clamp(12px, 0.83vw, 16px);
+  border: none;
+  border-radius: clamp(10px, 0.63vw, 12px);
+  background: var(--light-green, #e6f1e9);
+  color: var(--green, #007f59);
+  font-family: inherit;
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.subButton:disabled {
+  background: var(--gray, #f8f7f7);
+  color: var(--30, rgba(0, 0, 0, 0.3));
+  cursor: default;
+}
+
+.hint {
+  color: var(--darkgray, #666);
+  font-size: clamp(13px, 0.78vw, 15px);
+  line-height: 1.2;
+}
+
+.success {
+  color: var(--green, #007f59);
+  font-size: clamp(13px, 0.78vw, 15px);
+  line-height: 1.2;
+}
