@@ -2,8 +2,7 @@ import "server-only";
 
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { cookies } from "next/headers";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+import { API_URL } from "@/constants/api";
 
 export const ACCESS_TOKEN_COOKIE = "accessToken";
 export const REFRESH_TOKEN_COOKIE = "refreshToken";

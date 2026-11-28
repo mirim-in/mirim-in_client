@@ -6,10 +6,10 @@ import { TagGroup } from "@/components/common/Tag";
 import { Question } from "@/components/common/Question";
 import { Pagination } from "@/components/common/Pagination";
 import { POPULAR_SORTS, type PopularSort } from "@/constants/popularSorts";
+import { API_URL } from "@/constants/api";
 
 const QUESTION_ROWS = 3;
 const PAGE_SIZE = QUESTION_ROWS * 2;
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 interface Author {
   id: number;

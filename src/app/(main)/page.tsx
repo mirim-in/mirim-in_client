@@ -4,6 +4,7 @@ import "@/styles/globals.css";
 import { PopularQuestions } from "@/components/common/PopularQuestions";
 import { RecentQuestions } from "@/components/common/RecentQuestions";
 import { POPULAR_SORTS, type PopularSort } from "@/constants/popularSorts";
+import { API_URL } from "@/constants/api";
 
 const MAIN_TAGS = [
   {
@@ -26,7 +27,6 @@ const MAIN_TAGS = [
   },
 ];
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
 // 인기질문 불러오기 (첫 화면용)
 interface Author {
   id: number;
