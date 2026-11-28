@@ -8,6 +8,7 @@ import { useActionState, useEffect, useState, useTransition } from "react";
 
 // 이메일 인증 단계: 코드 받기 전 → 코드 보냄 → 인증 완료
 type Step = "idle" | "sent" | "verified";
+// 각 입력칸 바로 아래에 붙는 안내 문구
 type Message = { type: "error" | "hint" | "success"; text: string } | null;
 
 const RESEND_SECONDS = 60; // 같은 이메일은 60초에 한 번만 발송 가능
@@ -20,7 +21,8 @@ export default function SignupPage() {
   const [code, setCode] = useState("");
   const [step, setStep] = useState<Step>("idle");
   const [cooldown, setCooldown] = useState(0);
-  const [message, setMessage] = useState<Message>(null);
+  const [emailMessage, setEmailMessage] = useState<Message>(null);
+  const [codeMessage, setCodeMessage] = useState<Message>(null);
   const [isSending, startSending] = useTransition();
   const [isVerifying, startVerifying] = useTransition();
 
@@ -34,10 +36,11 @@ export default function SignupPage() {
   // 이메일을 바꾸면 인증을 처음부터 다시
   const handleEmailChange = (value: string) => {
     setEmail(value);
+    setEmailMessage(null);
     if (step !== "idle") {
       setStep("idle");
       setCode("");
-      setMessage(null);
+      setCodeMessage(null);
     }
   };
 
@@ -48,12 +51,13 @@ export default function SignupPage() {
         setStep("sent");
         setCode("");
         setCooldown(RESEND_SECONDS);
-        setMessage({
+        setEmailMessage(null);
+        setCodeMessage({
           type: "hint",
-          text: "인증 코드를 메일로 보냈어요. 6자리 코드를 입력해 주세요.",
+          text: "메일로 받은 6자리 코드를 입력해 주세요.",
         });
       } else {
-        setMessage({ type: "error", text: result.error ?? "" });
+        setEmailMessage({ type: "error", text: result.error ?? "" });
       }
     });
   };
@@ -63,21 +67,16 @@ export default function SignupPage() {
       const result = await verifyEmailCode(email, code);
       if (result.ok) {
         setStep("verified");
-        setMessage({ type: "success", text: "이메일 인증이 완료되었어요." });
+        setCodeMessage(null);
+        setEmailMessage({
+          type: "success",
+          text: "이메일 인증이 완료되었어요.",
+        });
       } else {
-        setMessage({ type: "error", text: result.error ?? "" });
+        setCodeMessage({ type: "error", text: result.error ?? "" });
       }
     });
   };
-
-  const sendLabel =
-    step === "verified"
-      ? "인증 완료"
-      : step === "sent"
-        ? cooldown > 0
-          ? `재전송 (${cooldown}초)`
-          : "재전송"
-        : "인증 코드 받기";
 
   return (
     <>
@@ -106,10 +105,14 @@ export default function SignupPage() {
               required
             />
           </label>
-          <label className={styles.field}>
-            <span className={styles.label}>이메일</span>
+
+          <div className={styles.field}>
+            <label htmlFor="signup-email" className={styles.label}>
+              이메일
+            </label>
             <div className={styles.inputRow}>
               <input
+                id="signup-email"
                 type="email"
                 name="email"
                 className={styles.input}
@@ -121,34 +124,51 @@ export default function SignupPage() {
                 // 인증 후에는 수정 불가 (disabled는 폼 전송에서 빠지므로 readOnly 사용)
                 readOnly={step === "verified"}
               />
-              <button
-                type="button"
-                className={styles.subButton}
-                onClick={handleSendCode}
-                disabled={
-                  step === "verified" ||
-                  !EMAIL_REGEX.test(email) ||
-                  cooldown > 0 ||
-                  isSending
-                }
-              >
-                {isSending ? "보내는 중..." : sendLabel}
-              </button>
+              {step === "verified" ? (
+                <span className={styles.verifiedBadge}>✓ 인증 완료</span>
+              ) : (
+                <button
+                  type="button"
+                  className={styles.subButton}
+                  onClick={handleSendCode}
+                  disabled={
+                    !EMAIL_REGEX.test(email) || cooldown > 0 || isSending
+                  }
+                >
+                  {isSending
+                    ? "보내는 중..."
+                    : step === "sent"
+                      ? cooldown > 0
+                        ? `재전송 ${cooldown}초`
+                        : "재전송"
+                      : "인증 코드 받기"}
+                </button>
+              )}
             </div>
-          </label>
+            {emailMessage && (
+              <p className={styles[emailMessage.type]}>{emailMessage.text}</p>
+            )}
+          </div>
+
           {step === "sent" && (
-            <label className={styles.field}>
-              <span className={styles.label}>인증 코드</span>
+            <div className={styles.field}>
+              <label htmlFor="signup-code" className={styles.label}>
+                인증 코드
+              </label>
               <div className={styles.inputRow}>
                 <input
+                  id="signup-code"
                   type="text"
                   inputMode="numeric"
                   className={styles.input}
-                  placeholder="6자리 숫자를 입력해 주세요."
+                  placeholder="6자리 숫자"
                   autoComplete="one-time-code"
                   maxLength={6}
                   value={code}
-                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                  onChange={(e) => {
+                    setCode(e.target.value.replace(/\D/g, ""));
+                    if (codeMessage?.type === "error") setCodeMessage(null);
+                  }}
                 />
                 <button
                   type="button"
@@ -159,11 +179,12 @@ export default function SignupPage() {
                   {isVerifying ? "확인 중..." : "확인"}
                 </button>
               </div>
-            </label>
+              {codeMessage && (
+                <p className={styles[codeMessage.type]}>{codeMessage.text}</p>
+              )}
+            </div>
           )}
-          {message && (
-            <p className={styles[message.type]}>{message.text}</p>
-          )}
+
           <label className={styles.field}>
             <span className={styles.label}>비밀번호</span>
             <input

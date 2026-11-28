@@ -177,7 +177,8 @@
 }
 
 .submit:disabled {
-  opacity: 0.4;
+  background: var(--gray, #f8f7f7);
+  color: var(--30, rgba(0, 0, 0, 0.3));
   cursor: default;
 }
 
@@ -185,6 +186,7 @@
 .inputRow {
   display: flex;
   width: 100%;
+  align-items: stretch;
   gap: clamp(6px, 0.42vw, 8px);
 }
 
@@ -197,36 +199,53 @@
   color: var(--darkgray, #666);
 }
 
-.subButton {
+/* 두 줄(이메일/코드)의 입력칸 끝이 맞도록 버튼 너비 고정 */
+.subButton,
+.verifiedBadge {
+  display: flex;
+  width: clamp(104px, 6.67vw, 128px);
   flex-shrink: 0;
-  min-width: clamp(96px, 6.25vw, 120px);
-  padding: 0 clamp(12px, 0.83vw, 16px);
-  border: none;
+  justify-content: center;
+  align-items: center;
   border-radius: clamp(10px, 0.63vw, 12px);
-  background: var(--light-green, #e6f1e9);
-  color: var(--green, #007f59);
   font-family: inherit;
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
+}
+
+.subButton {
+  border: 1px solid var(--green, #007f59);
+  background: var(--fff, #fff);
+  color: var(--green, #007f59);
   cursor: pointer;
+  transition: background 0.15s;
+}
+
+.subButton:hover:not(:disabled) {
+  background: var(--light-green, #e6f1e9);
 }
 
 .subButton:disabled {
-  background: var(--gray, #f8f7f7);
+  border-color: var(--10, rgba(0, 0, 0, 0.1));
   color: var(--30, rgba(0, 0, 0, 0.3));
   cursor: default;
 }
 
+.verifiedBadge {
+  background: var(--light-green, #e6f1e9);
+  color: var(--green, #007f59);
+}
+
 .hint {
   color: var(--darkgray, #666);
-  font-size: clamp(13px, 0.78vw, 15px);
+  font-size: clamp(12px, 0.73vw, 14px);
   line-height: 1.2;
 }
 
 .success {
   color: var(--green, #007f59);
-  font-size: clamp(13px, 0.78vw, 15px);
+  font-size: clamp(12px, 0.73vw, 14px);
   line-height: 1.2;
 }
