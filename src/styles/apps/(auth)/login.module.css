@@ -1,0 +1,177 @@
+/* 상단: 엠블럼 + 제목 */
+.header {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 0.83vw, 16px);
+}
+
+.emblem {
+  position: relative;
+  width: clamp(80px, 5.21vw, 100px);
+  height: clamp(80px, 5.21vw, 100px);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* 원본 이미지 여백을 잘라내기 위해 확대 후 위치 보정 (피그마 크롭 값) */
+.emblemImage {
+  position: absolute;
+  top: -10.3%;
+  left: -10.91%;
+  width: 121.21%;
+  height: 121.21%;
+  background: url("/assets/image/mirim-emblem.png") no-repeat center / contain;
+}
+
+.title {
+  color: var(--000, #000);
+  font-size: clamp(22px, 1.46vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* 입력 폼 */
+.form {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: clamp(28px, 2.08vw, 40px);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 0.83vw, 16px);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.42vw, 8px);
+}
+
+.label {
+  color: var(--darkgray, #666);
+  font-size: clamp(14px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.input {
+  width: 100%;
+  padding: clamp(12px, 0.83vw, 16px) clamp(18px, 1.25vw, 24px);
+  border: none;
+  border-radius: clamp(10px, 0.63vw, 12px);
+  background: var(--gray, #f8f7f7);
+  color: var(--000, #000);
+  font-family: inherit;
+  font-size: clamp(15px, 0.94vw, 18px);
+  font-weight: 400;
+  line-height: 1.2;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--30, rgba(0, 0, 0, 0.3));
+}
+
+.input:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--green, #007f59);
+}
+
+.submit {
+  display: flex;
+  width: 100%;
+  padding: clamp(12px, 0.83vw, 16px) clamp(28px, 2.08vw, 40px);
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 1000px;
+  background: var(--green, #007f59);
+  color: var(--fff, #fff);
+  font-family: inherit;
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+/* 간편 로그인 */
+.social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 0.83vw, 16px);
+}
+
+.socialText {
+  color: var(--darkgray, #666);
+  font-size: clamp(14px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.socialButton {
+  display: flex;
+  padding: clamp(12px, 0.83vw, 16px);
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 1000px;
+  background: var(--green, #007f59);
+  cursor: pointer;
+}
+
+.googleIcon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: url("/assets/icon/google.png") no-repeat center / cover;
+}
+
+/* 하단 링크 */
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px, 0.83vw, 16px);
+  white-space: nowrap;
+}
+
+.signupWrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.linkText {
+  color: var(--darkgray, #666);
+  font-size: clamp(14px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.signupLink {
+  color: var(--green, #007f59);
+  font-size: clamp(14px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+}
+
+.findPassword {
+  color: var(--darkgray, #666);
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-weight: 350;
+  line-height: 1.2;
+}
+.error {
+  color: #e5484d;
+  font-size: clamp(13px, 0.78vw, 15px);
+  line-height: 1.2;
+}

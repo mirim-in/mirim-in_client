@@ -1,0 +1,23 @@
+.page {
+  display: flex;
+  min-height: 100dvh;
+  padding: clamp(24px, 3vh, 48px) 16px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--gray, #f8f7f7);
+}
+
+.card {
+  display: flex;
+  width: 100%;
+  max-width: clamp(440px, 28.13vw, 540px);
+  padding: clamp(28px, 2.08vw, 40px);
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(28px, 2.08vw, 40px);
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: clamp(18px, 1.25vw, 24px);
+  background: var(--fff, #fff);
+  filter: drop-shadow(0 4px 20px var(--10, rgba(0, 0, 0, 0.1)));
+}

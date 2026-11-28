@@ -115,6 +115,9 @@
   flex-shrink: 0;
   border-radius: 1000px;
   background: var(--light-green, #e6f1e9);
+  /* 프로필 사진이 있으면 inline style로 background-image 지정 */
+  background-size: cover;
+  background-position: center;
 }
 
 .userInfoWrap {
@@ -138,6 +141,17 @@
   display: flex;
   align-items: center;
   gap: clamp(5px, 0.42vw, 8px);
+}
+
+/* 이름 / "로그인이 필요해요" (R_20) */
+.userNameWrap p {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
 }
 
 .checkWrap {
@@ -166,8 +180,10 @@
   justify-content: center;
   align-items: center;
   gap: clamp(6px, 0.52vw, 10px);
+  border: none;
   border-radius: 1000px;
   background: var(--gray, #f8f7f7);
+  cursor: pointer;
 }
 
 .btnTitle {
@@ -205,6 +221,25 @@
   background-repeat: no-repeat;
 }
 
+.loginLinkText {
+  /* L_14 */
+  color: var(--green, #007f59);
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-style: normal;
+  font-weight: 350;
+  line-height: normal;
+}
+
+.arrowRightGreen {
+  transform: translateY(1px);
+  width: clamp(5px, 0.42vw, 8px);
+  height: clamp(5px, 0.42vw, 8px);
+  background-image: url("/assets/icon/arrow-right-green.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
 .buttonWrap {
   display: flex;
   width: 100%;
@@ -230,6 +265,19 @@
 
 .menuBtnTitle {
   color: var(--darkgray, #666);
+
+  /* L_14 */
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-style: normal;
+  font-weight: 350;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* 알람 개수 (M_14) */
+.menuBtnCount {
+  font-weight: 500;
 }
 
 .menuBtnInActive {
@@ -281,13 +329,13 @@
   display: flex;
   width: 100%;
   min-height: clamp(260px, 18.75vw, 360px);
-  padding: clamp(12px, 0.83vw, 16px) clamp(14px, 1.25vw, 24px);
   flex-direction: column;
   align-items: flex-start;
   gap: clamp(5px, 0.42vw, 8px);
 }
 
 .tabTextWrap {
+  padding: clamp(12px, 0.83vw, 16px) clamp(14px, 1.25vw, 24px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -302,4 +350,83 @@
   font-style: normal;
   font-weight: 350;
   line-height: normal;
+}
+
+/* 알람·공지 목록 (피그마 UI/UX > Frame 34 > 베리언트3) */
+.list {
+  display: flex;
+  width: 100%;
+  max-height: clamp(260px, 18.7vw, 359px);
+  margin: 0;
+  padding: 0 clamp(8px, 0.83vw, 16px) 0 0;
+  flex-direction: column;
+  list-style: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--10, rgba(0, 0, 0, 0.1)) var(--gray, #f8f7f7);
+}
+
+.list::-webkit-scrollbar {
+  width: 8px;
+}
+.list::-webkit-scrollbar-track {
+  border-radius: 100px;
+  background: var(--gray, #f8f7f7);
+}
+.list::-webkit-scrollbar-thumb {
+  border-radius: 100px;
+  background: var(--10, rgba(0, 0, 0, 0.1));
+}
+
+.item {
+  display: flex;
+  padding: clamp(12px, 0.83vw, 16px) clamp(6px, 0.42vw, 8px);
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(6px, 0.42vw, 8px);
+  border-bottom: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+}
+
+/* 안 읽은 알람: 제목 검정, 내용 회색 */
+.itemTitle {
+  overflow: hidden;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemSub {
+  overflow: hidden;
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 읽은 알람: 한 단계씩 흐리게 */
+.itemTitle.read {
+  color: var(--darkgray, #666);
+}
+.itemSub.read {
+  color: var(--30, rgba(0, 0, 0, 0.3));
+}
+
+/* 고정 공지 표시 */
+.pinned {
+  margin-right: 6px;
+  padding: 2px 6px;
+  border-radius: 1000px;
+  background: var(--light-green, #e6f1e9);
+  color: var(--green, #007f59);
+  font-size: clamp(11px, 0.63vw, 12px);
+  font-weight: 350;
+  vertical-align: middle;
 }

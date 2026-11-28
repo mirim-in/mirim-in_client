@@ -49,11 +49,26 @@
   align-self: stretch;
 }
 
-.questionColumn {
+.questionGrid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 행 구분선: 마지막 행 제외 */
+.questionCell {
   display: flex;
-  flex: 1 1 0;
   min-width: 0;
-  flex-direction: column;
+  border-bottom: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+}
+.questionCell:nth-last-child(-n + 2):nth-child(odd),
+.questionCell:nth-last-child(1) {
+  border-bottom: none;
+}
+
+/* 열 구분선: 왼쪽 열 오른쪽에 */
+.questionCell:nth-child(odd) {
+  border-right: 1px solid var(--10, rgba(0, 0, 0, 0.1));
 }
 
 .pagenationWrap {
@@ -73,6 +88,16 @@
   align-items: center;
 }
 
+/* 빈 상태 안내 문구 (L_14, 다른 회색 안내 문구와 동일) */
+.notExists p {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-style: normal;
+  font-weight: 350;
+  line-height: normal;
+}
+
 .recentQuestionWrap {
   display: flex;
   flex-direction: column;
@@ -80,6 +105,11 @@
   gap: clamp(16px, 1.25vw, 24px);
   align-self: stretch;
   width: 100%;
+}
+
+/* 최근 질문 카테고리 탭은 간격 4px (인기 질문 정렬 탭은 8px) */
+.recentQuestionWrap .categoryTags {
+  gap: clamp(2px, 0.21vw, 4px);
 }
 
 .rqw {
