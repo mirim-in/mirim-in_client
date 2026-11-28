@@ -1,0 +1,81 @@
+.wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* R_16, 흰 바탕 + 연한 테두리 (피그마 "최신순") */
+.button {
+  display: flex;
+  width: clamp(104px, 6.46vw, 124px);
+  padding: clamp(6px, 0.42vw, 8px) clamp(12px, 0.83vw, 16px);
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 19px;
+  background: var(--fff, #fff);
+  cursor: pointer;
+}
+
+.label {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* 아래 화살표 (오른쪽 화살표 아이콘을 90도 회전) */
+.chevron {
+  width: 6px;
+  height: 12px;
+  flex-shrink: 0;
+  background: url("/assets/icon/arrow-right.svg") no-repeat center / contain;
+  transform: rotate(90deg);
+  transition: transform 0.15s;
+}
+
+.chevronOpen {
+  transform: rotate(-90deg);
+}
+
+.menu {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  right: 0;
+  display: flex;
+  min-width: 100%;
+  margin: 0;
+  padding: 4px;
+  flex-direction: column;
+  list-style: none;
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 12px;
+  background: var(--fff, #fff);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.option {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: normal;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: var(--gray, #f8f7f7);
+}
+
+.optionActive {
+  color: var(--green, #007f59);
+}
