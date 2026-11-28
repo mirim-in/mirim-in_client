@@ -1,0 +1,93 @@
+import styles from "@/styles/apps/(main)/question/page.module.css";
+import { TagGroup } from "@/components/common/Tag";
+import { RecentQuestion } from "@/components/common/RecentQuestion";
+import { Pagination } from "@/components/common/Pagination";
+import { SortSelect } from "@/components/common/SortSelect";
+
+// 백엔드 GET /api/questions 의 sort 값과 맞춤
+const SORT_OPTIONS = [
+  { label: "최신순", value: "LATEST" },
+  { label: "조회순", value: "VIEWS" },
+  { label: "답변순", value: "ANSWERS" },
+];
+
+// TODO: GET /api/categories 로 교체
+const CATEGORIES = ["기숙사", "전공", "학교생활", "진로", "입학", "면접", "기타"];
+
+// TODO: GET /api/notices/pinned 로 교체
+const PINNED_NOTICES = [
+  { id: 1, title: "미림iN 이용 안내" },
+  { id: 2, title: "질문 작성 전 꼭 확인해 주세요" },
+];
+
+// TODO: GET /api/questions 로 교체 (응답 content 와 같은 모양)
+const QUESTIONS = Array.from({ length: 10 }, (_, i) => ({
+  id: i + 1,
+  title: "전공 배우려는데 어디에서 배우는게 좋을까요",
+  preview:
+    "현재 마이스터고 입시를 희망하는 예비 고1입니다. 각 학교에 대해 궁금한게 있어요. 성적은 어느정도 돼야 안전한 합격선인지 궁금합니다...",
+  anonymous: false,
+  status: i === 0 ? "RESOLVED" : "OPEN",
+  author: null,
+  categories: [
+    { id: 1, name: "기숙사", official: true },
+    { id: 2, name: "전공", official: true },
+    { id: 6, name: "면접", official: true },
+  ],
+  viewCount: 45,
+  answerCount: i === 0 ? 2 : 0,
+  publishedAt: "2026-09-22T00:00:00",
+  thumbnailUrl: null,
+  imageCount: 0,
+}));
+
+export default function QuestionPage() {
+  return (
+    <div className={styles.wrap}>
+      <h1 className={styles.title}>질문</h1>
+
+      <div className={styles.filterWrap}>
+        <div className={styles.searchRow}>
+          {/* TODO: 검색 기능 연결 (GET /api/questions?keyword=) */}
+          <div className={styles.search}>
+            <input
+              type="text"
+              className={styles.searchInput}
+              placeholder="질문 검색"
+              aria-label="질문 검색"
+            />
+            <button
+              type="button"
+              className={styles.searchIcon}
+              aria-label="검색"
+            />
+          </div>
+          {/* TODO: 정렬 기능 연결 (GET /api/questions?sort=) */}
+          <SortSelect options={SORT_OPTIONS} />
+        </div>
+        {/* TODO: 카테고리 필터 연결 (GET /api/questions?categoryId=) */}
+        <TagGroup
+          tags={["전체", ...CATEGORIES]}
+          className={styles.categoryTags}
+        />
+      </div>
+
+      <div className={styles.list}>
+        {PINNED_NOTICES.map((notice) => (
+          <div key={notice.id} className={styles.noticeRow}>
+            <span className={styles.noticeBadge}>공지</span>
+            <p className={styles.noticeTitle}>{notice.title}</p>
+          </div>
+        ))}
+        {QUESTIONS.map((q) => (
+          <RecentQuestion key={q.id} {...q} />
+        ))}
+      </div>
+
+      {/* TODO: 페이지 이동 연결 (GET /api/questions?page=) */}
+      <div className={styles.paginationWrap}>
+        <Pagination totalPages={5} />
+      </div>
+    </div>
+  );
+}
