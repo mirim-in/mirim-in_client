@@ -29,6 +29,9 @@ interface Props {
   viewCount: number;
   answerCount: number;
   publishedAt: string;
+  // 첨부 이미지 썸네일 (질문 목록에서 사용)
+  thumbnailUrl?: string | null;
+  imageCount?: number;
 }
 export const RecentQuestion = ({
   id,
@@ -41,6 +44,8 @@ export const RecentQuestion = ({
   viewCount,
   answerCount,
   publishedAt,
+  thumbnailUrl,
+  imageCount = 0,
 }: Props) => {
   // "2026-09-22T..." → "26.09.22"
   const publish = publishedAt.slice(2, 10).split("-").join(".");
@@ -80,6 +85,16 @@ export const RecentQuestion = ({
         </div>
       </div>
       <div className={styles.right}>
+        {thumbnailUrl && (
+          <div
+            className={styles.thumbnail}
+            style={{ backgroundImage: `url("${thumbnailUrl}")` }}
+          >
+            {imageCount > 1 && (
+              <span className={styles.imageCount}>{imageCount}+</span>
+            )}
+          </div>
+        )}
         <div className={styles.answerWrap}>
           <p className={styles.answerCount}>{answerCount}</p>
           <p className={styles.answerNote}>답변</p>

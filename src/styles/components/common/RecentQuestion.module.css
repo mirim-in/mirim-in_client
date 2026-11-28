@@ -18,12 +18,36 @@
 
 .right {
   display: flex;
-  width: clamp(52px, 3.75vw, 72px);
-  height: clamp(80px, 5.73vw, 110px);
-  flex-direction: column;
-  justify-content: center;
+  align-self: stretch;
+  flex-shrink: 0;
   align-items: center;
-  gap: clamp(4px, 0.31vw, 6px);
+  gap: clamp(10px, 0.83vw, 16px);
+}
+
+/* 첨부 이미지 썸네일 + 개수 뱃지 */
+.thumbnail {
+  display: flex;
+  width: clamp(80px, 6.15vw, 118px);
+  height: clamp(80px, 6.15vw, 118px);
+  padding: clamp(8px, 0.63vw, 12px);
+  flex-shrink: 0;
+  justify-content: flex-end;
+  align-items: flex-start;
+  border-radius: clamp(14px, 1.25vw, 24px);
+  background-color: var(--gray, #f8f7f7);
+  background-size: cover;
+  background-position: center;
+}
+
+.imageCount {
+  padding: 0 4px 1px 5px;
+  border-radius: 100px;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--fff, #fff);
+  font-family: "Noto Sans KR";
+  font-size: clamp(11px, 0.63vw, 12px);
+  font-weight: 400;
+  line-height: normal;
 }
 
 .titleWrap {
