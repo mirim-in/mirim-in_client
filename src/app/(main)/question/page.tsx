@@ -3,6 +3,7 @@ import { TagGroup } from "@/components/common/Tag";
 import { RecentQuestion } from "@/components/common/RecentQuestion";
 import { Pagination } from "@/components/common/Pagination";
 import { SortSelect } from "@/components/common/SortSelect";
+import { NoticeItem } from "@/components/common/NoticeItem";
 import { API_URL } from "@/constants/api";
 
 // 백엔드 GET /api/questions 의 sort 값과 맞춤
@@ -36,6 +37,30 @@ const getNoticesPinned = async (): Promise<PinnedNotice[]> => {
   } catch (err) {
     console.error("고정 공지 불러오기 에러:", err);
     return [];
+  }
+};
+
+// 공지 상세 (본문 포함). 실패하면 null
+interface NoticeDetail {
+  id: number;
+  content: string;
+  imageUrls: string[];
+}
+const getNoticeDetail = async (id: number): Promise<NoticeDetail | null> => {
+  try {
+    const res = await fetch(`${API_URL}/api/notices/${id}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    if (!res.ok) {
+      throw new Error(`API 요청 실패: ${res.status}`);
+    }
+    return await res.json();
+  } catch (err) {
+    console.error("공지 상세 불러오기 에러:", err);
+    return null;
   }
 };
 
@@ -88,6 +113,10 @@ const QUESTIONS = Array.from({ length: 10 }, (_, i) => ({
 export default async function QuestionPage() {
   const CATEGORIES = await getTags();
   const PINNED_NOTICES = await getNoticesPinned();
+  // 고정 공지는 1~2개라 본문까지 미리 받아 둔다 (펼칠 때 로딩 없음)
+  const noticeDetails = await Promise.all(
+    PINNED_NOTICES.map((notice) => getNoticeDetail(notice.id)),
+  );
   return (
     <div className={styles.wrap}>
       <h1 className={styles.title}>질문</h1>
@@ -119,11 +148,14 @@ export default async function QuestionPage() {
       </div>
 
       <div className={styles.list}>
-        {PINNED_NOTICES.map((notice) => (
-          <div key={notice.id} className={styles.noticeRow}>
-            <span className={styles.noticeBadge}>공지</span>
-            <p className={styles.noticeTitle}>{notice.title}</p>
-          </div>
+        {PINNED_NOTICES.map((notice, i) => (
+          <NoticeItem
+            key={notice.id}
+            title={notice.title}
+            content={noticeDetails[i]?.content ?? null}
+            imageUrls={noticeDetails[i]?.imageUrls ?? []}
+            publishedAt={notice.publishedAt}
+          />
         ))}
         {QUESTIONS.map((q) => (
           <RecentQuestion key={q.id} {...q} />

@@ -83,39 +83,6 @@
   flex-direction: column;
 }
 
-.noticeRow {
-  display: flex;
-  padding: clamp(12px, 0.94vw, 18px) 0;
-  align-items: center;
-  gap: clamp(10px, 0.83vw, 16px);
-  border-bottom: 1px solid var(--10, rgba(0, 0, 0, 0.1));
-}
-
-.noticeBadge {
-  flex-shrink: 0;
-  padding: clamp(4px, 0.31vw, 6px) clamp(6px, 0.42vw, 8px);
-  border-radius: 1000px;
-  background: var(--darkgray, #666);
-  color: var(--fff, #fff);
-  font-family: "Noto Sans KR";
-  font-size: clamp(12px, 0.73vw, 14px);
-  font-weight: 500;
-  line-height: normal;
-}
-
-/* M_20 */
-.noticeTitle {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--000, #000);
-  font-family: "Noto Sans KR";
-  font-size: clamp(16px, 1.04vw, 20px);
-  font-weight: 500;
-  line-height: normal;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .paginationWrap {
   display: flex;
   width: 100%;
