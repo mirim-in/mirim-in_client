@@ -211,7 +211,11 @@ export const Profile = ({
                         >
                           <div className={styles.itemTitleRow}>
                             {notice.pinned && (
-                              <span className={styles.pinned}>고정</span>
+                              <span
+                                className={styles.pinned}
+                                role="img"
+                                aria-label="고정 공지"
+                              />
                             )}
                             <p className={styles.itemTitle}>{notice.title}</p>
                           </div>
