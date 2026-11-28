@@ -3,6 +3,7 @@ import { TagGroup } from "@/components/common/Tag";
 import { RecentQuestion } from "@/components/common/RecentQuestion";
 import { Pagination } from "@/components/common/Pagination";
 import { SortSelect } from "@/components/common/SortSelect";
+import { API_URL } from "@/constants/api";
 
 // 백엔드 GET /api/questions 의 sort 값과 맞춤
 const SORT_OPTIONS = [
@@ -11,21 +12,64 @@ const SORT_OPTIONS = [
   { label: "답변순", value: "ANSWERS" },
 ];
 
-// TODO: GET /api/categories 로 교체
-const CATEGORIES = ["기숙사", "전공", "학교생활", "진로", "입학", "면접", "기타"];
+interface PinnedNotice {
+  id: number;
+  title: string;
+  pinned: boolean;
+  status: string;
+  authorName: string;
+  publishedAt: string;
+  updatedAt: string;
+}
+const getNoticesPinned = async (): Promise<PinnedNotice[]> => {
+  try {
+    const res = await fetch(`${API_URL}/api/notices/pinned`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    if (!res.ok) {
+      throw new Error(`API 요청 실패: ${res.status}`);
+    }
+    return await res.json();
+  } catch (err) {
+    console.error("고정 공지 불러오기 에러:", err);
+    return [];
+  }
+};
 
-// TODO: GET /api/notices/pinned 로 교체
-const PINNED_NOTICES = [
-  { id: 1, title: "미림iN 이용 안내" },
-  { id: 2, title: "질문 작성 전 꼭 확인해 주세요" },
-];
+interface Category {
+  id: number;
+  name: string;
+  official: boolean;
+}
+const getTags = async (): Promise<Category[]> => {
+  try {
+    const res = await fetch(`${API_URL}/api/categories`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    if (!res.ok) {
+      throw new Error(`API 요청 실패: ${res.status}`);
+    }
+    const data = await res.json();
+    // console.log(data);
+    return data;
+  } catch (err) {
+    console.log("태그 불러오기 에러 : ", err);
+    return [];
+  }
+};
 
 // TODO: GET /api/questions 로 교체 (응답 content 와 같은 모양)
 const QUESTIONS = Array.from({ length: 10 }, (_, i) => ({
   id: i + 1,
   title: "전공 배우려는데 어디에서 배우는게 좋을까요",
   preview:
-    "현재 마이스터고 입시를 희망하는 예비 고1입니다. 각 학교에 대해 궁금한게 있어요. 성적은 어느정도 돼야 안전한 합격선인지 궁금합니다...",
+  "현재 마이스터고 입시를 희망하는 예비 고1입니다. 각 학교에 대해 궁금한게 있어요. 성적은 어느정도 돼야 안전한 합격선인지 궁금합니다...",
   anonymous: false,
   status: i === 0 ? "RESOLVED" : "OPEN",
   author: null,
@@ -41,7 +85,9 @@ const QUESTIONS = Array.from({ length: 10 }, (_, i) => ({
   imageCount: 0,
 }));
 
-export default function QuestionPage() {
+export default async function QuestionPage() {
+  const CATEGORIES = await getTags();
+  const PINNED_NOTICES = await getNoticesPinned();
   return (
     <div className={styles.wrap}>
       <h1 className={styles.title}>질문</h1>
@@ -67,7 +113,7 @@ export default function QuestionPage() {
         </div>
         {/* TODO: 카테고리 필터 연결 (GET /api/questions?categoryId=) */}
         <TagGroup
-          tags={["전체", ...CATEGORIES]}
+          tags={["전체", ...CATEGORIES.map((c) => c.name)]}
           className={styles.categoryTags}
         />
       </div>
