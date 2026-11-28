@@ -90,29 +90,52 @@ const getTags = async (): Promise<Category[]> => {
 };
 
 // TODO: GET /api/questions 로 교체 (응답 content 와 같은 모양)
-const QUESTIONS = Array.from({ length: 10 }, (_, i) => ({
-  id: i + 1,
-  title: "전공 배우려는데 어디에서 배우는게 좋을까요",
-  preview:
-  "현재 마이스터고 입시를 희망하는 예비 고1입니다. 각 학교에 대해 궁금한게 있어요. 성적은 어느정도 돼야 안전한 합격선인지 궁금합니다...",
-  anonymous: false,
-  status: i === 0 ? "RESOLVED" : "OPEN",
-  author: null,
-  categories: [
-    { id: 1, name: "기숙사", official: true },
-    { id: 2, name: "전공", official: true },
-    { id: 6, name: "면접", official: true },
-  ],
-  viewCount: 45,
-  answerCount: i === 0 ? 2 : 0,
-  publishedAt: "2026-09-22T00:00:00",
-  thumbnailUrl: null,
-  imageCount: 0,
-}));
+interface Author {
+  id: number;
+  name: string;
+  profileImageUrl: string;
+  memberTypeLabel: string;
+  verified: boolean;
+  departmentLabel: string;
+  withdrawn: boolean;
+}
+interface QuestionItem {
+  id: string | number;
+  title: string;
+  preview: string;
+  anonymous: boolean;
+  status: string;
+  author: Author | null;
+  categories: Category[]; 
+  viewCount: number;
+  answerCount: number;
+  publishedAt: string;
+  thumbnailUrl: string | null;
+  imageCount: number;
+}
+const getQuestions = async (): Promise<QuestionItem[]> => {
+  try {
+    const res = await fetch(`${API_URL}/api/questions`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    if (!res.ok) {
+      throw new Error(`API 요청 실패: ${res.status}`);
+    }
+    const data = await res.json();
+    return data.content ?? [];
+  } catch (err) {
+    console.log("질문 목록 불러오기 실패", err);
+    return [];
+  }
+};
 
 export default async function QuestionPage() {
   const CATEGORIES = await getTags();
   const PINNED_NOTICES = await getNoticesPinned();
+  const QUESTIONS = await getQuestions();
   // 고정 공지는 1~2개라 본문까지 미리 받아 둔다 (펼칠 때 로딩 없음)
   const noticeDetails = await Promise.all(
     PINNED_NOTICES.map((notice) => getNoticeDetail(notice.id)),
