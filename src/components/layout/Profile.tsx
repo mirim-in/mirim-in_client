@@ -3,30 +3,38 @@
 import styles from "@/styles/components/layout/Profile.module.css";
 import Link from "next/link";
 import { useState } from "react";
-import type { Me } from "@/app/(main)/layout";
+import type { Me, Notice, Notification } from "@/app/(main)/layout";
+import { logout } from "@/api/auth";
+import { readNotification } from "@/api/notification";
 
 interface Props {
   user: Me | null;
+  notifications: Notification[];
+  unreadCount: number;
+  notices: Notice[];
 }
 
 type Tab = "alarm" | "notice";
 
-interface LogoutBtnProps {
-  onClick?: () => void;
-}
-const LogoutBtn = ({ onClick }: LogoutBtnProps) => (
-  <div className={styles.btn} onClick={onClick}>
-    <p className={styles.btnTitle}>로그아웃</p>
-  </div>
+// "2026-09-22T..." → "26.09.22"
+const formatDate = (date: string) => date.slice(2, 10).split("-").join(".");
+
+const LogoutBtn = () => (
+  <form action={logout}>
+    <button type="submit" className={styles.btn}>
+      <p className={styles.btnTitle}>로그아웃</p>
+    </button>
+  </form>
 );
 
 interface MenuBtnProps {
   title: string;
   isActive: boolean;
   onClick: () => void;
+  count?: number;
   children?: React.ReactNode;
 }
-const MenuBtn = ({ title, isActive, onClick }: MenuBtnProps) => (
+const MenuBtn = ({ title, isActive, onClick, count }: MenuBtnProps) => (
   <div
     className={`${styles.menuBtn} ${isActive ? styles.menuBtnActive : styles.menuBtnInActive}`}
     onClick={onClick}
@@ -42,16 +50,27 @@ const MenuBtn = ({ title, isActive, onClick }: MenuBtnProps) => (
         <p
           className={`${styles.menuBtnTitle} ${styles.menuBtnCount} ${!isActive ? styles.menuBtnTitleInActive : ""}`}
         >
-          {ALARMS.length}
+          {count ?? 0}
         </p>
       ) : null}
     </div>
   </div>
 );
 
-const ALARMS: unknown[] = [];
+// 알람 → 이동할 주소 (질문 알람이면 질문 상세, 공지 알람이면 공지 상세)
+const notificationHref = (n: Notification) =>
+  n.questionId
+    ? `/question/${n.questionId}`
+    : n.noticeId
+      ? `/notice/${n.noticeId}`
+      : null;
 
-export const Profile = ({ user }: Props) => {
+export const Profile = ({
+  user,
+  notifications,
+  unreadCount,
+  notices,
+}: Props) => {
   const [tab, setTab] = useState<Tab>("alarm");
 
   return (
@@ -77,7 +96,14 @@ export const Profile = ({ user }: Props) => {
         <div className={styles.profileWrap}>
           {user ? (
             <div className={styles.userWrap}>
-              <div className={styles.userProfile}></div>
+              <div
+                className={styles.userProfile}
+                style={
+                  user.profileImageUrl
+                    ? { backgroundImage: `url("${user.profileImageUrl}")` }
+                    : undefined
+                }
+              ></div>
               <div className={styles.userInfoWrap}>
                 <div className={styles.userProfileWrap}>
                   <div className={styles.userNameWrap}>
@@ -97,7 +123,6 @@ export const Profile = ({ user }: Props) => {
               </div>
             </div>
           ) : (
-            // 비로그인 상태 (피그마 UI/UX > Frame 34 > 베리언트2)
             <div className={styles.userWrap}>
               <div className={styles.userProfile}></div>
               <div className={styles.userInfoWrap}>
@@ -120,6 +145,7 @@ export const Profile = ({ user }: Props) => {
                   title={`알람`}
                   isActive={tab === "alarm"}
                   onClick={() => setTab("alarm")}
+                  count={unreadCount}
                 >
                   <div className={styles.alarmIcon}></div>
                 </MenuBtn>
@@ -130,13 +156,77 @@ export const Profile = ({ user }: Props) => {
                 />
               </div>
               <div className={styles.tabWrap}>
-                <div className={styles.tabTextWrap}>
-                  {tab === "alarm" ? (
-                    <p className={styles.tabText}>알람이 없습니다.</p>
+                {tab === "alarm" ? (
+                  notifications.length > 0 ? (
+                    <ul className={styles.list}>
+                      {notifications.map((n) => {
+                        const href = notificationHref(n);
+                        const content = (
+                          <>
+                            <p
+                              className={`${styles.itemTitle} ${n.read ? styles.read : ""}`}
+                            >
+                              {n.message}
+                            </p>
+                            {n.questionTitle && (
+                              <p
+                                className={`${styles.itemSub} ${n.read ? styles.read : ""}`}
+                              >
+                                {n.questionTitle}
+                              </p>
+                            )}
+                          </>
+                        );
+                        return (
+                          <li key={n.id}>
+                            {href ? (
+                              <Link
+                                href={href}
+                                className={styles.item}
+                                onClick={() => {
+                                  if (!n.read) readNotification(n.id);
+                                }}
+                              >
+                                {content}
+                              </Link>
+                            ) : (
+                              <div className={styles.item}>{content}</div>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
                   ) : (
-                    <p className={styles.tabText}>공지사항이 없습니다.</p>
-                  )}
-                </div>
+                    <div className={styles.tabTextWrap}>
+                      <p className={styles.tabText}>알람이 없습니다.</p>
+                    </div>
+                  )
+                ) : notices.length > 0 ? (
+                  <ul className={styles.list}>
+                    {notices.map((notice) => (
+                      <li key={notice.id}>
+                        <Link
+                          href={`/notice/${notice.id}`}
+                          className={styles.item}
+                        >
+                          <p className={styles.itemTitle}>
+                            {notice.pinned && (
+                              <span className={styles.pinned}>고정</span>
+                            )}
+                            {notice.title}
+                          </p>
+                          <p className={styles.itemSub}>
+                            {formatDate(notice.publishedAt)}
+                          </p>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className={styles.tabTextWrap}>
+                    <p className={styles.tabText}>공지 사항이 없습니다.</p>
+                  </div>
+                )}
               </div>
             </>
           )}
