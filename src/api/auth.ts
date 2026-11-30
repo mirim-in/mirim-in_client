@@ -7,8 +7,7 @@ import {
   getRefreshToken,
   setAuthCookies,
 } from "./axios";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+import { API_URL } from "@/constants/api";
 
 export const login = async (
   prevState: { error?: string },

@@ -7,11 +7,16 @@ const PAGE_GROUP = 5;
 
 interface Props {
   totalPages: number;
+  defaultPage?: number;
   onChange?: (page: number) => void;
 }
 
-export const Pagination = ({ totalPages, onChange }: Props) => {
-  const [page, setPage] = useState(1);
+export const Pagination = ({
+  totalPages,
+  defaultPage = 1,
+  onChange,
+}: Props) => {
+  const [page, setPage] = useState(defaultPage);
 
   const start = Math.floor((page - 1) / PAGE_GROUP) * PAGE_GROUP + 1;
   const end = Math.min(start + PAGE_GROUP - 1, totalPages);

@@ -1,0 +1,102 @@
+.wrap {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 1.25vw, 24px);
+}
+
+/* M_28 */
+.title {
+  margin: 0;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(20px, 1.46vw, 28px);
+  font-weight: 500;
+  line-height: normal;
+}
+
+/* 검색 + 정렬 + 카테고리 */
+.filterWrap {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: clamp(10px, 0.83vw, 16px);
+}
+
+.searchRow {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search {
+  display: flex;
+  width: clamp(280px, 20.83vw, 400px);
+  padding: clamp(8px, 0.63vw, 12px) clamp(12px, 0.83vw, 16px);
+  align-items: center;
+  gap: 8px;
+  border-radius: clamp(8px, 0.63vw, 12px);
+  background: var(--gray, #f8f7f7);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: normal;
+}
+
+.searchInput::placeholder {
+  color: var(--darkgray, #666);
+}
+
+.searchIcon {
+  width: clamp(18px, 1.15vw, 22px);
+  height: clamp(18px, 1.15vw, 22px);
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: url("/assets/icon/search-icon.svg") no-repeat center / contain;
+  cursor: pointer;
+}
+
+/* 카테고리 탭 간격 4px */
+.filterWrap .categoryTags {
+  flex-wrap: wrap;
+  gap: clamp(2px, 0.21vw, 4px);
+}
+
+/* 고정 공지 + 질문 목록 */
+.list {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+/* 검색 결과 없음 / 질문 없음 (홈 빈 상태 문구와 동일한 글자 스타일) */
+.empty {
+  padding: clamp(48px, 4.17vw, 80px) 0;
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-weight: 350;
+  line-height: normal;
+  text-align: center;
+}
+
+.paginationWrap {
+  display: flex;
+  width: 100%;
+  padding: clamp(15px, 1.25vw, 24px) 0;
+  justify-content: center;
+}

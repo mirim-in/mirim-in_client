@@ -1,0 +1,106 @@
+.wrap {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 1.25vw, 24px);
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: normal;
+}
+
+.backArrow {
+  width: 6px;
+  height: 10px;
+  background: url("/assets/icon/arrow-right.svg") no-repeat center / contain;
+  transform: rotate(180deg);
+}
+
+/* 제목 영역: 아래 구분선 */
+.header {
+  display: flex;
+  width: 100%;
+  padding-bottom: clamp(16px, 1.25vw, 24px);
+  flex-direction: column;
+  gap: clamp(8px, 0.63vw, 12px);
+  border-bottom: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+}
+
+.titleWrap {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 0.83vw, 16px);
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: clamp(4px, 0.31vw, 6px) clamp(6px, 0.42vw, 8px);
+  border-radius: 1000px;
+  background: var(--darkgray, #666);
+  color: var(--fff, #fff);
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-weight: 500;
+  line-height: normal;
+}
+
+/* M_28 */
+.title {
+  margin: 0;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(20px, 1.46vw, 28px);
+  font-weight: 500;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.meta {
+  display: flex;
+  gap: clamp(10px, 0.83vw, 16px);
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: normal;
+}
+
+.body {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: clamp(16px, 1.25vw, 24px);
+}
+
+.content {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(14px, 0.94vw, 18px);
+  font-weight: 400;
+  line-height: 1.7;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.image {
+  max-width: 100%;
+  max-height: 480px;
+  border-radius: clamp(10px, 0.63vw, 12px);
+  object-fit: contain;
+}

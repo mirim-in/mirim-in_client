@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import styles from "@/styles/apps/(main)/page.module.css";
 import { TagGroup } from "@/components/common/Tag";
 import { RecentQuestion } from "@/components/common/RecentQuestion";
+import { API_URL } from "@/constants/api";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
 const RECENT_SIZE = 5;
 
 interface Author {

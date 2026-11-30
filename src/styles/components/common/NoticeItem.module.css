@@ -1,0 +1,108 @@
+.wrap {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  border-bottom: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+}
+
+/* 피그마 고정 공지 줄: 회색 "공지" 뱃지 + 제목 (M_20) */
+.row {
+  display: flex;
+  width: 100%;
+  padding: clamp(12px, 0.94vw, 18px) 0;
+  align-items: center;
+  gap: clamp(10px, 0.83vw, 16px);
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: clamp(4px, 0.31vw, 6px) clamp(6px, 0.42vw, 8px);
+  border-radius: 1000px;
+  background: var(--darkgray, #666);
+  color: var(--fff, #fff);
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-weight: 500;
+  line-height: normal;
+}
+
+.title {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 500;
+  line-height: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 펼침 표시 화살표 (오른쪽 화살표 아이콘 회전) */
+.chevron {
+  width: 6px;
+  height: 12px;
+  flex-shrink: 0;
+  margin-right: clamp(4px, 0.42vw, 8px);
+  background: url("/assets/icon/arrow-right.svg") no-repeat center / contain;
+  transform: rotate(90deg);
+  transition: transform 0.15s;
+}
+
+.chevronOpen {
+  transform: rotate(-90deg);
+}
+
+/* 펼친 내용 */
+.panel {
+  display: flex;
+  margin-bottom: clamp(12px, 0.94vw, 18px);
+  padding: clamp(14px, 1.04vw, 20px) clamp(16px, 1.25vw, 24px);
+  flex-direction: column;
+  gap: clamp(10px, 0.83vw, 16px);
+  border-radius: clamp(10px, 0.63vw, 12px);
+  background: var(--gray, #f8f7f7);
+}
+
+.content {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.6;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.empty {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-weight: 350;
+}
+
+.images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.image {
+  width: clamp(80px, 6.15vw, 118px);
+  height: clamp(80px, 6.15vw, 118px);
+  border-radius: clamp(10px, 0.63vw, 12px);
+  object-fit: cover;
+}
+
+.date {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-weight: 350;
+  line-height: normal;
+}
