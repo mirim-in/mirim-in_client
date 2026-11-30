@@ -6,6 +6,7 @@ import { SortSelect } from "@/components/common/SortSelect";
 import { NoticeItem } from "@/components/common/NoticeItem";
 import { API_URL } from "@/constants/api";
 import Form from "next/form";
+import { QuestionSort } from "@/components/common/QuestionSort";
 
 // 백엔드 GET /api/questions 의 sort 값과 맞춤
 const SORT_OPTIONS = [
@@ -114,10 +115,14 @@ interface QuestionItem {
   thumbnailUrl: string | null;
   imageCount: number;
 }
-const getQuestions = async (keyword?: string): Promise<QuestionItem[]> => {
+const getQuestions = async (
+  keyword?: string,
+  sort?: string,
+): Promise<QuestionItem[]> => {
   try {
     const params = new URLSearchParams();
     if (keyword) params.set("keyword", keyword);
+    if (sort) params.set("sort", sort);
     const res = await fetch(`${API_URL}/api/questions?${params}`, {
       method: "GET",
       headers: {
@@ -138,12 +143,12 @@ const getQuestions = async (keyword?: string): Promise<QuestionItem[]> => {
 export default async function QuestionPage({
   searchParams,
 }: {
-  searchParams: Promise<{ keyword?: string }>;
+  searchParams: Promise<{ keyword?: string; sort?: string }>;
 }) {
-  const { keyword = "" } = await searchParams;
+  const { keyword = "", sort = "LATEST" } = await searchParams;
   const CATEGORIES = await getTags();
   const PINNED_NOTICES = await getNoticesPinned();
-  const QUESTIONS = await getQuestions(keyword);
+  const QUESTIONS = await getQuestions(keyword, sort);
   // 고정 공지는 1~2개라 본문까지 미리 받아 둔다 (펼칠 때 로딩 없음)
   const noticeDetails = await Promise.all(
     PINNED_NOTICES.map((notice) => getNoticeDetail(notice.id)),
@@ -170,9 +175,10 @@ export default async function QuestionPage({
               className={styles.searchIcon}
               aria-label="검색"
             />
+            <input type="hidden" name="sort" value={sort} />
           </Form>
           {/* TODO: 정렬 기능 연결 (GET /api/questions?sort=) */}
-          <SortSelect options={SORT_OPTIONS} />
+          <QuestionSort options={SORT_OPTIONS} current={sort} />
         </div>
         {/* TODO: 카테고리 필터 연결 (GET /api/questions?categoryId=) */}
         <TagGroup
