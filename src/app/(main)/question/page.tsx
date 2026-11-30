@@ -140,7 +140,7 @@ export default async function QuestionPage({
 }: {
   searchParams: Promise<{ keyword?: string }>;
 }) {
-  const { keyword = "" } = await searchParams
+  const { keyword = "" } = await searchParams;
   const CATEGORIES = await getTags();
   const PINNED_NOTICES = await getNoticesPinned();
   const QUESTIONS = await getQuestions(keyword);
@@ -154,9 +154,10 @@ export default async function QuestionPage({
 
       <div className={styles.filterWrap}>
         <div className={styles.searchRow}>
-          {/* TODO: 검색 기능 연결 (GET /api/questions?keyword=) */}
           <Form action="/question" className={styles.search}>
             <input
+              // 검색어가 바뀌면 입력칸을 새로 만들어 이전 글자가 남지 않게 함
+              key={keyword}
               type="text"
               name="keyword"
               defaultValue={keyword}
@@ -190,9 +191,15 @@ export default async function QuestionPage({
             publishedAt={notice.publishedAt}
           />
         ))}
-        {QUESTIONS.map((q) => (
-          <RecentQuestion key={q.id} {...q} />
-        ))}
+        {QUESTIONS.length > 0 ? (
+          QUESTIONS.map((q) => <RecentQuestion key={q.id} {...q} />)
+        ) : (
+          <p className={styles.empty}>
+            {keyword
+              ? "검색 결과가 없습니다."
+              : "작성된 질문이 존재하지 않습니다."}
+          </p>
+        )}
       </div>
 
       {/* TODO: 페이지 이동 연결 (GET /api/questions?page=) */}

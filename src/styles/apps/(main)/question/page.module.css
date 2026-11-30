@@ -83,6 +83,17 @@
   flex-direction: column;
 }
 
+/* 검색 결과 없음 / 질문 없음 (홈 빈 상태 문구와 동일한 글자 스타일) */
+.empty {
+  padding: clamp(48px, 4.17vw, 80px) 0;
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-weight: 350;
+  line-height: normal;
+  text-align: center;
+}
+
 .paginationWrap {
   display: flex;
   width: 100%;
