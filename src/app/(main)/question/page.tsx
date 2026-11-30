@@ -1,5 +1,5 @@
 import styles from "@/styles/apps/(main)/question/page.module.css";
-import { TagGroup } from "@/components/common/Tag";
+import { QuestionCategory } from "@/components/common/QuestionCategory";
 import { RecentQuestion } from "@/components/common/RecentQuestion";
 import { QuestionPagination } from "@/components/common/QuestionPagination";
 import { NoticeItem } from "@/components/common/NoticeItem";
@@ -118,11 +118,13 @@ const getQuestions = async (
   keyword?: string,
   sort?: string,
   page = 1,
+  categoryId?: number,
 ): Promise<{ content: QuestionItem[]; totalPages: number }> => {
   try {
     const params = new URLSearchParams();
     if (keyword) params.set("keyword", keyword);
     if (sort) params.set("sort", sort);
+    if (categoryId) params.set("categoryId", String(categoryId));
     params.set("page", String(page - 1));
     const res = await fetch(`${API_URL}/api/questions?${params}`, {
       method: "GET",
@@ -144,16 +146,29 @@ const getQuestions = async (
 export default async function QuestionPage({
   searchParams,
 }: {
-  searchParams: Promise<{ keyword?: string; sort?: string; page?: string }>;
+  searchParams: Promise<{
+    keyword?: string;
+    sort?: string;
+    page?: string;
+    categoryId?: string;
+  }>;
 }) {
-  const { keyword = "", sort = "LATEST", page } = await searchParams;
+  const {
+    keyword = "",
+    sort = "LATEST",
+    page,
+    categoryId: categoryParam,
+  } = await searchParams;
   const currentPage = Math.max(1, Math.floor(Number(page)) || 1);
   const CATEGORIES = await getTags();
+  // 실제 있는 카테고리 id 일 때만 필터 적용 (없으면 전체)
+  const categoryId = CATEGORIES.find((c) => String(c.id) === categoryParam)?.id;
   const PINNED_NOTICES = await getNoticesPinned();
   const { content: QUESTIONS, totalPages } = await getQuestions(
     keyword,
     sort,
     currentPage,
+    categoryId,
   );
   // 고정 공지는 1~2개라 본문까지 미리 받아 둔다 (펼칠 때 로딩 없음)
   const noticeDetails = await Promise.all(
@@ -182,12 +197,15 @@ export default async function QuestionPage({
               aria-label="검색"
             />
             <input type="hidden" name="sort" value={sort} />
+            {categoryId && (
+              <input type="hidden" name="categoryId" value={categoryId} />
+            )}
           </Form>
           <QuestionSort options={SORT_OPTIONS} current={sort} />
         </div>
-        {/* TODO: 카테고리 필터 연결 (GET /api/questions?categoryId=) */}
-        <TagGroup
-          tags={["전체", ...CATEGORIES.map((c) => c.name)]}
+        <QuestionCategory
+          categories={CATEGORIES}
+          current={categoryId}
           className={styles.categoryTags}
         />
       </div>
