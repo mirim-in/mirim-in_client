@@ -20,6 +20,7 @@ export const QuestionSort = ({ options, current }: Props) => {
       onChange={(value) => {
         const params = new URLSearchParams(searchParams);
         params.set("sort", value);
+        params.delete("page"); // 정렬을 바꾸면 1페이지부터
         router.push(`/question?${params}`);
       }}
     />

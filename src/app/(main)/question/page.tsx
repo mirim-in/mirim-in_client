@@ -1,8 +1,7 @@
 import styles from "@/styles/apps/(main)/question/page.module.css";
 import { TagGroup } from "@/components/common/Tag";
 import { RecentQuestion } from "@/components/common/RecentQuestion";
-import { Pagination } from "@/components/common/Pagination";
-import { SortSelect } from "@/components/common/SortSelect";
+import { QuestionPagination } from "@/components/common/QuestionPagination";
 import { NoticeItem } from "@/components/common/NoticeItem";
 import { API_URL } from "@/constants/api";
 import Form from "next/form";
@@ -91,7 +90,6 @@ const getTags = async (): Promise<Category[]> => {
   }
 };
 
-// TODO: GET /api/questions 로 교체 (응답 content 와 같은 모양)
 interface Author {
   id: number;
   name: string;
@@ -115,14 +113,17 @@ interface QuestionItem {
   thumbnailUrl: string | null;
   imageCount: number;
 }
+// page 는 화면 기준(1부터), API 는 0부터
 const getQuestions = async (
   keyword?: string,
   sort?: string,
-): Promise<QuestionItem[]> => {
+  page = 1,
+): Promise<{ content: QuestionItem[]; totalPages: number }> => {
   try {
     const params = new URLSearchParams();
     if (keyword) params.set("keyword", keyword);
     if (sort) params.set("sort", sort);
+    params.set("page", String(page - 1));
     const res = await fetch(`${API_URL}/api/questions?${params}`, {
       method: "GET",
       headers: {
@@ -133,22 +134,27 @@ const getQuestions = async (
       throw new Error(`API 요청 실패: ${res.status}`);
     }
     const data = await res.json();
-    return data.content ?? [];
+    return { content: data.content ?? [], totalPages: data.totalPages ?? 0 };
   } catch (err) {
     console.log("질문 목록 불러오기 실패", err);
-    return [];
+    return { content: [], totalPages: 0 };
   }
 };
 
 export default async function QuestionPage({
   searchParams,
 }: {
-  searchParams: Promise<{ keyword?: string; sort?: string }>;
+  searchParams: Promise<{ keyword?: string; sort?: string; page?: string }>;
 }) {
-  const { keyword = "", sort = "LATEST" } = await searchParams;
+  const { keyword = "", sort = "LATEST", page } = await searchParams;
+  const currentPage = Math.max(1, Math.floor(Number(page)) || 1);
   const CATEGORIES = await getTags();
   const PINNED_NOTICES = await getNoticesPinned();
-  const QUESTIONS = await getQuestions(keyword, sort);
+  const { content: QUESTIONS, totalPages } = await getQuestions(
+    keyword,
+    sort,
+    currentPage,
+  );
   // 고정 공지는 1~2개라 본문까지 미리 받아 둔다 (펼칠 때 로딩 없음)
   const noticeDetails = await Promise.all(
     PINNED_NOTICES.map((notice) => getNoticeDetail(notice.id)),
@@ -177,7 +183,6 @@ export default async function QuestionPage({
             />
             <input type="hidden" name="sort" value={sort} />
           </Form>
-          {/* TODO: 정렬 기능 연결 (GET /api/questions?sort=) */}
           <QuestionSort options={SORT_OPTIONS} current={sort} />
         </div>
         {/* TODO: 카테고리 필터 연결 (GET /api/questions?categoryId=) */}
@@ -208,10 +213,11 @@ export default async function QuestionPage({
         )}
       </div>
 
-      {/* TODO: 페이지 이동 연결 (GET /api/questions?page=) */}
-      <div className={styles.paginationWrap}>
-        <Pagination totalPages={5} />
-      </div>
+      {totalPages > 0 && (
+        <div className={styles.paginationWrap}>
+          <QuestionPagination totalPages={totalPages} current={currentPage} />
+        </div>
+      )}
     </div>
   );
 }
