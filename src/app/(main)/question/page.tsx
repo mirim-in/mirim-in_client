@@ -5,6 +5,7 @@ import { Pagination } from "@/components/common/Pagination";
 import { SortSelect } from "@/components/common/SortSelect";
 import { NoticeItem } from "@/components/common/NoticeItem";
 import { API_URL } from "@/constants/api";
+import Form from "next/form";
 
 // 백엔드 GET /api/questions 의 sort 값과 맞춤
 const SORT_OPTIONS = [
@@ -106,16 +107,18 @@ interface QuestionItem {
   anonymous: boolean;
   status: string;
   author: Author | null;
-  categories: Category[]; 
+  categories: Category[];
   viewCount: number;
   answerCount: number;
   publishedAt: string;
   thumbnailUrl: string | null;
   imageCount: number;
 }
-const getQuestions = async (): Promise<QuestionItem[]> => {
+const getQuestions = async (keyword?: string): Promise<QuestionItem[]> => {
   try {
-    const res = await fetch(`${API_URL}/api/questions`, {
+    const params = new URLSearchParams();
+    if (keyword) params.set("keyword", keyword);
+    const res = await fetch(`${API_URL}/api/questions?${params}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -132,10 +135,15 @@ const getQuestions = async (): Promise<QuestionItem[]> => {
   }
 };
 
-export default async function QuestionPage() {
+export default async function QuestionPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ keyword?: string }>;
+}) {
+  const { keyword = "" } = await searchParams
   const CATEGORIES = await getTags();
   const PINNED_NOTICES = await getNoticesPinned();
-  const QUESTIONS = await getQuestions();
+  const QUESTIONS = await getQuestions(keyword);
   // 고정 공지는 1~2개라 본문까지 미리 받아 둔다 (펼칠 때 로딩 없음)
   const noticeDetails = await Promise.all(
     PINNED_NOTICES.map((notice) => getNoticeDetail(notice.id)),
@@ -147,19 +155,21 @@ export default async function QuestionPage() {
       <div className={styles.filterWrap}>
         <div className={styles.searchRow}>
           {/* TODO: 검색 기능 연결 (GET /api/questions?keyword=) */}
-          <div className={styles.search}>
+          <Form action="/question" className={styles.search}>
             <input
               type="text"
+              name="keyword"
+              defaultValue={keyword}
               className={styles.searchInput}
               placeholder="질문 검색"
               aria-label="질문 검색"
             />
             <button
-              type="button"
+              type="submit"
               className={styles.searchIcon}
               aria-label="검색"
             />
-          </div>
+          </Form>
           {/* TODO: 정렬 기능 연결 (GET /api/questions?sort=) */}
           <SortSelect options={SORT_OPTIONS} />
         </div>
