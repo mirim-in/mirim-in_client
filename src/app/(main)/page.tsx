@@ -8,19 +8,19 @@ import { API_URL } from "@/constants/api";
 
 const MAIN_TAGS = [
   {
-    id: "1",
+    id: "3",
     title: ["학교 생활"],
     tags: ["학교", "수업", "기숙사"],
     image: "school",
   },
   {
-    id: "2",
+    id: "5",
     title: ["입학 ", "면접"],
     tags: ["입학", "면접", "자소서"],
     image: "admission",
   },
   {
-    id: "3",
+    id: "2",
     title: ["전공"],
     tags: ["Design", "Software"],
     image: "major",
@@ -57,13 +57,16 @@ const getPopularQuestions = async (
   sort: PopularSort,
 ): Promise<PopularQuestionPage> => {
   try {
-    const res = await fetch(`${API_URL}/api/questions/popular?period=${sort}&page=0&size=6`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
+    const res = await fetch(
+      `${API_URL}/api/questions/popular?period=${sort}&page=0&size=6`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        cache: "no-store",
       },
-      cache: "no-store",
-    });
+    );
     if (!res.ok) {
       throw new Error(`API 요청 실패: ${res.status}`);
     }
@@ -145,6 +148,7 @@ export default async function Home() {
               title={tag.title}
               tags={tag.tags}
               image={tag.image}
+              id={tag.id}
             />
           );
         })}

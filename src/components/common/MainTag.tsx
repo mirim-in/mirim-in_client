@@ -6,6 +6,7 @@ interface Props {
   title: string[];
   tags: string[];
   image: string;
+  id: string;
 }
 
 interface DotProps {
@@ -16,9 +17,9 @@ const Dot = ({ className = "" }: DotProps) => (
   <span className={`${styles.dot} ${className}`} aria-hidden="true" />
 );
 
-export const MainTag = ({ title, tags, image }: Props) => {
+export const MainTag = ({ title, tags, image, id }: Props) => {
   return (
-    <Link href={"/question"} className={styles.mainTag}>
+    <Link href={`/question?categoryId=${id}`} className={styles.mainTag}>
       <div className={styles.wrap}>
         <div className={styles.textWrap}>
           <div className={styles.titleWrap}>
