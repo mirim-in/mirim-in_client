@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isAxiosError } from "axios";
 import { api, getAccessToken } from "@/api/axios";
+import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 
 interface Author {
@@ -209,19 +210,12 @@ export default async function QuestionDetailPage({
                 height={17.5}
               />
             </button>
-            <button
-              type="button"
-              className={`${styles.pill} ${question.curious ? styles.pillActive : ""}`}
-              aria-pressed={question.curious}
-            >
-              <Image
-                src="/assets/icon/curious.svg"
-                alt=""
-                width={13.5}
-                height={17.5}
-              />
-              <span className={styles.pillText}>저도 궁금해요</span>
-            </button>
+            <CuriousButton
+              questionId={question.id}
+              initialCurious={question.curious}
+              mine={question.mine}
+              loggedIn={me !== null}
+            />
           </div>
           <div className={styles.actionGroupRight}>
             <button type="button" className={styles.share} aria-label="공유">
