@@ -1,0 +1,437 @@
+.wrap {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(32px, 2.92vw, 56px);
+}
+
+/* ───── 질문 ───── */
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 2.08vw, 40px);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 0.83vw, 16px);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(24px, 2.08vw, 40px);
+}
+
+/* R_32 */
+.title {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 8px;
+  margin: 0;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(24px, 1.67vw, 32px);
+  font-weight: 500;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.q {
+  flex-shrink: 0;
+  color: var(--green, #007f59);
+}
+
+.status {
+  flex-shrink: 0;
+  margin-top: clamp(6px, 0.42vw, 8px);
+  padding: 4px 8px;
+  border-radius: 1000px;
+  background: var(--gray, #f8f7f7);
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(11px, 0.73vw, 14px);
+  font-weight: 350;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.status.resolved {
+  background: var(--light-green, #e6f1e9);
+  color: var(--green, #007f59);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 0.83vw, 16px);
+}
+
+.metaAuthor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* L_16 */
+.metaText {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.metaAuthor .metaText {
+  margin-right: 2px;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 100px;
+  background: var(--10, rgba(0, 0, 0, 0.1));
+}
+
+.avatar {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 1000px;
+  background: var(--light-green, #e6f1e9);
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 1.67vw, 32px);
+}
+
+/* 본문 (Light 20, 1.6, 2%) */
+.content {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.image {
+  max-width: 100%;
+  max-height: 400px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* B_cartegory (R_16) */
+.category {
+  padding: 8px 12px;
+  border-radius: 1000px;
+  background: var(--gray, #f8f7f7);
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* 댓글 · 궁금해요 · 공유 · 더보기 줄 */
+.actions {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.actionGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.actionGroupRight {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 1000px;
+  background: var(--fff, #fff);
+  cursor: pointer;
+}
+
+.pillActive {
+  border-color: var(--green, #007f59);
+  background: var(--light-green, #e6f1e9);
+}
+
+.pillText {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.share {
+  display: flex;
+  width: 18px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 0 0 clamp(24px, 2.08vw, 40px);
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* ───── 답변 ───── */
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.25vw, 24px);
+}
+
+/* "OO 님! 정보를 공유해 주세요" */
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(16px, 1.25vw, 24px) clamp(24px, 2.08vw, 40px);
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 16px;
+  background: var(--fff, #fff);
+}
+
+.promptText {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.promptSub {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: normal;
+}
+
+.promptMain {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 500;
+  line-height: normal;
+}
+
+.answerButton {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 1000px;
+  background: var(--green, #007f59);
+  color: var(--fff, #fff);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: normal;
+  cursor: pointer;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.25vw, 24px);
+  padding: clamp(24px, 2.08vw, 40px);
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 24px;
+  background: var(--fff, #fff);
+}
+
+/* M_20 */
+.cardHead {
+  padding-bottom: clamp(16px, 1.25vw, 24px);
+  border-bottom: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  color: #000;
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 500;
+  line-height: normal;
+}
+
+.empty {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: normal;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 1.25vw, 24px);
+}
+
+/* 답변 작성자 박스 */
+.profile {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(16px, 1.25vw, 24px);
+  border-radius: 16px;
+  background: var(--gray, #f8f7f7);
+}
+
+.profileInfo {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* R_20 */
+.profileName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 400;
+  line-height: normal;
+}
+
+.profileTags {
+  display: flex;
+  gap: 4px;
+}
+
+/* s_cartegory (L_14) */
+.profileTag {
+  padding: 4px 8px;
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 1000px;
+  background: var(--fff, #fff);
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(11px, 0.73vw, 14px);
+  font-weight: 350;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.accepted {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 200px;
+  background: var(--light-green, #e6f1e9);
+  color: var(--green, #007f59);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: normal;
+}
+
+.answerBody {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: clamp(24px, 2.08vw, 40px);
+}
+
+.date {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: normal;
+}
+
+.answerActions {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* 좋아요 · 싫어요 */
+.vote {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 1000px;
+  background: var(--fff, #fff);
+}
+
+.voteButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.voteCount {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(14px, 0.94vw, 18px);
+  font-weight: 400;
+  line-height: normal;
+}
+
+.thumbDown {
+  transform: scaleY(-1);
+}
