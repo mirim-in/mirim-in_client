@@ -58,7 +58,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(11px, 0.73vw, 14px);
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -85,7 +85,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -154,7 +154,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 /* 댓글 · 궁금해요 · 공유 · 더보기 줄 */
@@ -204,8 +204,8 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 350;
-  /* 피그마 L_16: 줄 높이 100% */
-  line-height: 1;
+  /* 피그마 글자 줄 높이(auto)는 약 1.2배 */
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -283,7 +283,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .promptMain {
@@ -291,7 +291,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(16px, 1.04vw, 20px);
   font-weight: 500;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .answerButton {
@@ -304,7 +304,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
   cursor: pointer;
 }
 
@@ -326,7 +326,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(16px, 1.04vw, 20px);
   font-weight: 500;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .empty {
@@ -334,7 +334,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .cardBody {
@@ -373,7 +373,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(16px, 1.04vw, 20px);
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .profileTags {
@@ -391,7 +391,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(11px, 0.73vw, 14px);
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -406,7 +406,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .answerBody {
@@ -421,7 +421,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .answerActions {
@@ -456,7 +456,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(14px, 0.94vw, 18px);
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .thumbDown {

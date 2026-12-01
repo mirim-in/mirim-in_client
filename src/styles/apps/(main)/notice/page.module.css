@@ -16,7 +16,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .backArrow {
@@ -51,7 +51,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(12px, 0.73vw, 14px);
   font-weight: 500;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 /* M_28 */
@@ -72,7 +72,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .body {

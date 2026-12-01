@@ -27,7 +27,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(12px, 0.73vw, 14px);
   font-weight: 500;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .title {
@@ -38,7 +38,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(16px, 1.04vw, 20px);
   font-weight: 500;
-  line-height: normal;
+  line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -104,5 +104,5 @@
   font-family: "Noto Sans KR";
   font-size: clamp(12px, 0.73vw, 14px);
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }

@@ -42,7 +42,7 @@
   font-size: clamp(16px, 1.04vw, 20px);
   font-style: normal;
   font-weight: 500;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .aboutSub {
@@ -51,7 +51,7 @@
   font-size: clamp(12px, 0.73vw, 14px);
   font-style: normal;
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .questionWrap {
@@ -78,7 +78,7 @@
   font-size: clamp(15px, 0.94vw, 18px);
   font-style: normal;
   font-weight: 500;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .questionIcon {
@@ -150,7 +150,7 @@
   font-size: clamp(16px, 1.04vw, 20px);
   font-style: normal;
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -192,7 +192,7 @@
   font-size: clamp(12px, 0.73vw, 14px);
   font-style: normal;
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .profileLink {
@@ -209,7 +209,7 @@
   font-size: clamp(13px, 0.83vw, 16px);
   font-style: normal;
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .arrowRight {
@@ -228,7 +228,7 @@
   font-size: clamp(12px, 0.73vw, 14px);
   font-style: normal;
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .arrowRightGreen {
@@ -271,7 +271,7 @@
   font-size: clamp(12px, 0.73vw, 14px);
   font-style: normal;
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -349,7 +349,7 @@
   font-size: clamp(12px, 0.73vw, 14px);
   font-style: normal;
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 /* 알람·공지 목록 (피그마 UI/UX > Frame 34 > 베리언트3) */
@@ -395,7 +395,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -406,7 +406,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

@@ -40,7 +40,7 @@
   font-size: clamp(20px, 1.46vw, 28px);
   font-style: normal;
   font-weight: 500;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .questionWrap {
@@ -95,7 +95,7 @@
   font-size: clamp(12px, 0.73vw, 14px);
   font-style: normal;
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .recentQuestionWrap {
