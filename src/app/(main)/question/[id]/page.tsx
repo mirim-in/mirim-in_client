@@ -208,6 +208,7 @@ export default async function QuestionDetailPage({
                 alt=""
                 width={17.5}
                 height={17.5}
+                className={styles.pillIcon}
               />
             </button>
             <CuriousButton
@@ -319,6 +320,7 @@ export default async function QuestionDetailPage({
                           alt=""
                           width={17.5}
                           height={17.5}
+                          className={styles.pillIcon}
                         />
                       </button>
                       <div className={styles.vote}>

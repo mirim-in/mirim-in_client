@@ -194,12 +194,18 @@
 }
 
 
+/* 피그마에서 아이콘 칸은 16px이고 svg(17.5px)는 칸 밖으로 살짝 나오게 그려져 있다 */
+.pillIcon {
+  margin: -0.75px;
+}
+
 .pillText {
   color: var(--darkgray, #666);
   font-family: "Noto Sans KR";
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 350;
-  line-height: normal;
+  /* 피그마 L_16: 줄 높이 100% */
+  line-height: 1;
   white-space: nowrap;
 }
 
@@ -207,12 +213,13 @@
   color: var(--green, #007f59);
 }
 
-/* 저도 궁금해요 아이콘: svg 모양만 따서 색을 CSS로 바꾼다 */
 .curiousIcon {
   display: inline-block;
   width: 13.5px;
   height: 17.5px;
   flex-shrink: 0;
+  /* 칸은 12×16, svg는 13.5×17.5로 살짝 나오게 (댓글 아이콘과 같은 방식) */
+  margin: -0.75px;
   background-color: var(--darkgray, #666);
   -webkit-mask: url("/assets/icon/curious.svg") no-repeat center / 100% 100%;
   mask: url("/assets/icon/curious.svg") no-repeat center / 100% 100%;
