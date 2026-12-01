@@ -188,10 +188,11 @@
   cursor: pointer;
 }
 
-.pillActive {
-  border-color: var(--green, #007f59);
-  background: var(--light-green, #e6f1e9);
+.pill:hover {
+  background: #f1f1f1;
+  transition: 0.2s;
 }
+
 
 .pillText {
   color: var(--darkgray, #666);
@@ -200,6 +201,25 @@
   font-weight: 350;
   line-height: normal;
   white-space: nowrap;
+}
+
+.pillActive {
+  color: var(--green, #007f59);
+}
+
+/* 저도 궁금해요 아이콘: svg 모양만 따서 색을 CSS로 바꾼다 */
+.curiousIcon {
+  display: inline-block;
+  width: 13.5px;
+  height: 17.5px;
+  flex-shrink: 0;
+  background-color: var(--darkgray, #666);
+  -webkit-mask: url("/assets/icon/curious.svg") no-repeat center / 100% 100%;
+  mask: url("/assets/icon/curious.svg") no-repeat center / 100% 100%;
+}
+
+.curiousIconActive {
+  background-color: var(--green, #007f59);
 }
 
 .share {

@@ -3,7 +3,6 @@
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { setCuriosity } from "@/api/question";
 
 interface Props {
@@ -40,13 +39,20 @@ export const CuriousButton = ({
   return (
     <button
       type="button"
-      className={`${styles.pill} ${curious ? styles.pillActive : ""}`}
+      className={`${styles.pill} `}
       aria-pressed={curious}
       disabled={mine || pending}
       onClick={handleClick}
     >
-      <Image src="/assets/icon/curious.svg" alt="" width={13.5} height={17.5} />
-      <span className={styles.pillText}>저도 궁금해요</span>
+      <span
+        className={`${styles.curiousIcon} ${curious ? styles.curiousIconActive : ""}`}
+        aria-hidden="true"
+      />
+      <span
+        className={`${styles.pillText} ${curious ? styles.pillActive : ""}`}
+      >
+        저도 궁금해요
+      </span>
     </button>
   );
 };
