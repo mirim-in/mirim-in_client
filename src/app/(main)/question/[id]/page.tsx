@@ -5,6 +5,7 @@ import { isAxiosError } from "axios";
 import { api, getAccessToken } from "@/api/axios";
 import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
+import { VoteButtons } from "@/components/common/VoteButtons";
 
 interface Author {
   id: number;
@@ -49,7 +50,7 @@ interface Answer {
   accepted: boolean;
   likeCount: number;
   dislikeCount: number;
-  myVote: string | null;
+  myVote: "LIKE" | "DISLIKE" | null;
   mine: boolean;
   createdAt: string;
 }
@@ -108,7 +109,12 @@ const Avatar = ({ author, size }: { author: Author | null; size: number }) =>
 
 const VerifiedBadge = ({ author }: { author: Author | null }) =>
   author?.verified ? (
-    <Image src="/assets/icon/verified.svg" alt="인증됨" width={12} height={12} />
+    <Image
+      src="/assets/icon/verified.svg"
+      alt="인증됨"
+      width={12}
+      height={12}
+    />
   ) : null;
 
 const authorName = (author: Author | null) =>
@@ -323,38 +329,13 @@ export default async function QuestionDetailPage({
                           className={styles.pillIcon}
                         />
                       </button>
-                      <div className={styles.vote}>
-                        <button
-                          type="button"
-                          className={styles.voteButton}
-                          aria-label="좋아요"
-                          aria-pressed={a.myVote === "LIKE"}
-                        >
-                          <Image
-                            src="/assets/icon/thumb-up.svg"
-                            alt=""
-                            width={21.4702}
-                            height={22}
-                          />
-                          <span className={styles.voteCount}>
-                            {a.likeCount}
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          className={styles.voteButton}
-                          aria-label="싫어요"
-                          aria-pressed={a.myVote === "DISLIKE"}
-                        >
-                          <Image
-                            src="/assets/icon/thumb-up.svg"
-                            alt=""
-                            width={21.4702}
-                            height={22}
-                            className={styles.thumbDown}
-                          />
-                        </button>
-                      </div>
+                      <VoteButtons
+                        answerId={a.id}
+                        initialVote={a.myVote}
+                        initialLikeCount={a.likeCount}
+                        mine={a.mine}
+                        loggedIn={me !== null}
+                      />
                     </div>
                     <MoreButton />
                   </div>

@@ -16,3 +16,23 @@ export const setCuriosity = async (questionId: number, curious: boolean) => {
     return false;
   }
 };
+
+export const setVote = async (
+  answerId: number,
+  vote: "LIKE" | "DISLIKE" | null,
+) => {
+  try {
+    if (!Number.isInteger(answerId)) {
+      return false;
+    }
+    if (vote === null) {
+      await api.delete(`/api/answers/${answerId}/vote`);
+    } else {
+      await api.put(`/api/answers/${answerId}/vote`, { type: vote });
+    }
+    return true;
+  } catch (err) {
+    console.error(err);
+    return false;
+  }
+};
