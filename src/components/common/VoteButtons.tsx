@@ -61,7 +61,11 @@ export const VoteButtons = ({
           className={`${styles.thumbIcon} ${vote === "LIKE" ? styles.thumbIconActive : ""}`}
           aria-hidden="true"
         />
-        <span className={styles.voteCount}>{likeCount}</span>
+        <span
+          className={`${styles.voteCount} ${vote === "LIKE" ? styles.voteCountActive : ""}`}
+        >
+          {likeCount}
+        </span>
       </button>
       <button
         type="button"

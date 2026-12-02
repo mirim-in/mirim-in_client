@@ -459,6 +459,10 @@
   line-height: 1.2;
 }
 
+.voteCountActive {
+  color: var(--green, #007f59);
+}
+
 /* 궁금해요 아이콘처럼 mask로 그려서 눌렀을 때 색을 바꾼다 */
 .thumbIcon {
   display: inline-block;
