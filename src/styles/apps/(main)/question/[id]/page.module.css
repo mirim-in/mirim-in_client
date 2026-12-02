@@ -459,6 +459,21 @@
   line-height: 1.2;
 }
 
+/* 궁금해요 아이콘처럼 mask로 그려서 눌렀을 때 색을 바꾼다 */
+.thumbIcon {
+  display: inline-block;
+  width: 21.4702px;
+  height: 22px;
+  flex-shrink: 0;
+  background-color: var(--darkgray, #666);
+  -webkit-mask: url("/assets/icon/thumb-up.svg") no-repeat center / 100% 100%;
+  mask: url("/assets/icon/thumb-up.svg") no-repeat center / 100% 100%;
+}
+
+.thumbIconActive {
+  background-color: var(--green, #007f59);
+}
+
 .thumbDown {
   transform: scaleY(-1);
 }

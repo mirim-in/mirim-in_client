@@ -1,7 +1,6 @@
 "use client";
 
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
-import Image from "next/image";
 import { setVote } from "@/api/question";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -58,11 +57,9 @@ export const VoteButtons = ({
         disabled={mine || pending}
         onClick={() => handleVote("LIKE")}
       >
-        <Image
-          src="/assets/icon/thumb-up.svg"
-          alt=""
-          width={21.4702}
-          height={22}
+        <span
+          className={`${styles.thumbIcon} ${vote === "LIKE" ? styles.thumbIconActive : ""}`}
+          aria-hidden="true"
         />
         <span className={styles.voteCount}>{likeCount}</span>
       </button>
@@ -74,12 +71,9 @@ export const VoteButtons = ({
         disabled={mine || pending}
         onClick={() => handleVote("DISLIKE")}
       >
-        <Image
-          src="/assets/icon/thumb-up.svg"
-          alt=""
-          width={21.4702}
-          height={22}
-          className={styles.thumbDown}
+        <span
+          className={`${styles.thumbIcon} ${styles.thumbDown} ${vote === "DISLIKE" ? styles.thumbIconActive : ""}`}
+          aria-hidden="true"
         />
       </button>
     </div>
