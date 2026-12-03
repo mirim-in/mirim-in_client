@@ -6,6 +6,7 @@ import { api, getAccessToken } from "@/api/axios";
 import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import { VoteButtons } from "@/components/common/VoteButtons";
+import { MoreButton } from "@/components/common/MoreButton";
 
 interface Author {
   id: number;
@@ -120,21 +121,6 @@ const VerifiedBadge = ({ author }: { author: Author | null }) =>
 const authorName = (author: Author | null) =>
   author === null ? "익명" : author.withdrawn ? "탈퇴한 사용자" : author.name;
 
-// 오른쪽 점 3개 (더보기)
-const MoreButton = () => (
-  <button type="button" className={styles.more} aria-label="더보기">
-    {[0, 1, 2].map((i) => (
-      <Image
-        key={i}
-        src="/assets/icon/more-dot.svg"
-        alt=""
-        width={4}
-        height={4}
-      />
-    ))}
-  </button>
-);
-
 export default async function QuestionDetailPage({
   params,
 }: {
@@ -233,7 +219,12 @@ export default async function QuestionDetailPage({
                 height={3.00002}
               />
             </button>
-            <MoreButton />
+            <MoreButton
+              targetType="QUESTION"
+              targetId={question.id}
+              mine={question.mine}
+              loggedIn={me !== null}
+            />
           </div>
         </div>
       </section>
@@ -337,7 +328,12 @@ export default async function QuestionDetailPage({
                         loggedIn={me !== null}
                       />
                     </div>
-                    <MoreButton />
+                    <MoreButton
+                      targetType="ANSWER"
+                      targetId={a.id}
+                      mine={a.mine}
+                      loggedIn={me !== null}
+                    />
                   </div>
                 </div>
               </div>

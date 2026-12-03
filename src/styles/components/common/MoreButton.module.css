@@ -1,0 +1,169 @@
+.wrap {
+  position: relative;
+  display: flex;
+}
+
+.wrap button:disabled {
+  cursor: default;
+}
+
+/* 점 3개 아래로 뜨는 메뉴 */
+.menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  right: 0;
+  display: flex;
+  min-width: 120px;
+  flex-direction: column;
+  padding: 8px;
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 12px;
+  background: var(--fff, #fff);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.menuItem {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menuItem:hover {
+  background: var(--gray, #f8f7f7);
+}
+
+/* 신고 모달 */
+.overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.modal {
+  display: flex;
+  width: 100%;
+  max-width: 440px;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(24px, 2.08vw, 40px);
+  border-radius: 24px;
+  background: var(--fff, #fff);
+}
+
+.title {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.sub {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.2;
+}
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.reason {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.reason input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--green, #007f59);
+  cursor: pointer;
+}
+
+.detail {
+  min-height: 96px;
+  padding: 12px 16px;
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 12px;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.detail:focus {
+  border-color: var(--green, #007f59);
+  outline: none;
+}
+
+.error {
+  color: #e5484d;
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-weight: 350;
+  line-height: 1.2;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cancel,
+.submit {
+  padding: 8px 16px;
+  border-radius: 1000px;
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.cancel {
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  background: var(--fff, #fff);
+  color: var(--darkgray, #666);
+}
+
+.submit {
+  border: none;
+  background: var(--green, #007f59);
+  color: var(--fff, #fff);
+}
+
+.cancel:disabled,
+.submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
