@@ -203,7 +203,12 @@ export const MoreButton = ({ targetType, targetId, mine, loggedIn }: Props) => {
         </div>
       )}
 
-      {showToast && <Toast message="신고되었습니다." />}
+      {showToast && (
+        <Toast
+          message="신고가 접수되었습니다"
+          description="검토 후 처리해 드릴게요."
+        />
+      )}
     </div>
   );
 };
