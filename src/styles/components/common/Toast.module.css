@@ -3,72 +3,28 @@
   z-index: 1000;
   bottom: 40px;
   left: 50%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 24px 14px 16px;
-  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
-  border-radius: 1000px;
-  background: var(--fff, #fff);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: var(--000, #000);
+  color: var(--fff, #fff);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.2;
   white-space: nowrap;
   transform: translateX(-50%);
   /* MoreButton의 TOAST_DURATION(2500ms)과 맞춘다 */
-  animation: toastFadeInOut 2.5s ease-in-out forwards;
+  animation: toastFade 2.5s ease forwards;
 }
 
-/* 연한 초록 동그라미 안의 체크 */
-.icon {
-  display: flex;
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 1000px;
-  background: var(--light-green, #e6f1e9);
-}
-
-.text {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.message {
-  color: var(--000, #000);
-  font-family: "Noto Sans KR";
-  font-size: clamp(14px, 0.83vw, 16px);
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.description {
-  color: var(--darkgray, #666);
-  font-family: "Noto Sans KR";
-  font-size: clamp(12px, 0.73vw, 14px);
-  font-weight: 350;
-  line-height: 1.2;
-}
-
-@keyframes toastFadeInOut {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 20px);
-  }
-
-  12% {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
-  88% {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
+@keyframes toastFade {
+  0%,
   100% {
     opacity: 0;
-    transform: translate(-50%, 20px);
+  }
+
+  10%,
+  90% {
+    opacity: 1;
   }
 }
