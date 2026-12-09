@@ -6,6 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { report, type ReportReason, type ReportTarget } from "@/api/report";
 import pageStyles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import styles from "@/styles/components/common/MoreButton.module.css";
+import { Toast } from "@/components/common/Toast";
+
+const TOAST_DURATION = 2500;
 
 const REASONS: { value: ReportReason; label: string }[] = [
   { value: "SLANDER", label: "비방" },
@@ -33,6 +36,16 @@ export const MoreButton = ({ targetType, targetId, mine, loggedIn }: Props) => {
   const [detail, setDetail] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const [showToast, setShowToast] = useState(false);
+  const toastTimer = useRef<ReturnType<typeof setTimeout>>(null);
+
+  // 토스트가 떠 있는 채로 페이지를 떠나면 타이머 정리
+  useEffect(
+    () => () => {
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+    },
+    [],
+  );
 
   // 메뉴 바깥을 누르거나 Esc를 누르면 닫기
   useEffect(() => {
@@ -78,7 +91,9 @@ export const MoreButton = ({ targetType, targetId, mine, loggedIn }: Props) => {
     setPending(false);
     if (!result.ok) return setError(result.error ?? "신고에 실패했습니다.");
     setReportOpen(false);
-    alert("신고가 접수되었습니다.");
+    setShowToast(true);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setShowToast(false), TOAST_DURATION);
   };
 
   return (
@@ -187,6 +202,8 @@ export const MoreButton = ({ targetType, targetId, mine, loggedIn }: Props) => {
           </div>
         </div>
       )}
+
+      {showToast && <Toast message="신고되었습니다." />}
     </div>
   );
 };
