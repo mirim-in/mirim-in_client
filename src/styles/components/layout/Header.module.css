@@ -32,6 +32,14 @@
   gap: clamp(5px, 0.42vw, 8px);
 }
 
+/* 로고만 눌리도록 (logoWrap은 왼쪽 빈 공간까지 차지한다) */
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  text-decoration: none;
+}
+
 .logo {
   width: clamp(26px, 1.67vw, 32px);
   height: clamp(26px, 1.67vw, 32px);
