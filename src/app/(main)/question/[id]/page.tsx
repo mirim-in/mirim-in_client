@@ -194,15 +194,6 @@ export default async function QuestionDetailPage({
 
         <div className={styles.actions}>
           <div className={styles.actionGroup}>
-            <button type="button" className={styles.pill} aria-label="댓글">
-              <Image
-                src="/assets/icon/comment.svg"
-                alt=""
-                width={17.5}
-                height={17.5}
-                className={styles.pillIcon}
-              />
-            </button>
             <CuriousButton
               questionId={question.id}
               initialCurious={question.curious}
