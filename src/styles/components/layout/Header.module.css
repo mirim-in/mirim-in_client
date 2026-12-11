@@ -32,6 +32,14 @@
   gap: clamp(5px, 0.42vw, 8px);
 }
 
+/* 로고만 눌리도록 (logoWrap은 왼쪽 빈 공간까지 차지한다) */
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+  text-decoration: none;
+}
+
 .logo {
   width: clamp(26px, 1.67vw, 32px);
   height: clamp(26px, 1.67vw, 32px);
@@ -51,7 +59,7 @@
   font-size: clamp(18px, 1.15vw, 22px);
   font-style: normal;
   font-weight: 700;
-  line-height: normal;
+  line-height: 1.2;
   letter-spacing: -0.06em;
 }
 
@@ -61,7 +69,7 @@
   font-size: clamp(18px, 1.15vw, 22px);
   font-style: normal;
   font-weight: 700;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .search {
@@ -152,7 +160,7 @@
   font-family: "Noto Sans KR", sans-serif;
   font-size: clamp(11px, 0.63vw, 12px);
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -163,7 +171,7 @@
   font-size: clamp(13px, 0.83vw, 16px);
   font-style: normal;
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .userEmail {
@@ -173,7 +181,7 @@
   font-size: clamp(11px, 0.63vw, 12px);
   font-style: normal;
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .check {

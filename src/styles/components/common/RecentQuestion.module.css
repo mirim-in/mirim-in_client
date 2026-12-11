@@ -47,7 +47,7 @@
   font-family: "Noto Sans KR";
   font-size: clamp(11px, 0.63vw, 12px);
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .titleWrap {
@@ -63,7 +63,7 @@
   font-size: clamp(14px, 1.04vw, 20px);
   font-style: normal;
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .tag {
@@ -80,7 +80,7 @@
   font-size: clamp(11px, 0.73vw, 14px);
   font-style: normal;
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .preview {
@@ -92,7 +92,7 @@
   font-size: clamp(12px, 0.83vw, 16px);
   font-style: normal;
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .infoWrap {
@@ -116,7 +116,7 @@
   font-size: clamp(12px, 0.83vw, 16px);
   font-style: normal;
   font-weight: 350;
-  line-height: normal;
+  line-height: 1.2;
   color: #666;
 }
 
@@ -138,7 +138,7 @@
   font-size: clamp(16px, 1.25vw, 24px);
   font-style: normal;
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
 }
 
 .answerNote {
@@ -149,5 +149,5 @@
   font-size: clamp(12px, 0.83vw, 16px);
   font-style: normal;
   font-weight: 400;
-  line-height: normal;
+  line-height: 1.2;
 }

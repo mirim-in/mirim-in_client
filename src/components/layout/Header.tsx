@@ -16,11 +16,13 @@ export const Header = ({ user }: headerProps) => {
     <div className={styles.header}>
       <div className={styles.wrap}>
         <div className={styles.logoWrap}>
-          <div className={styles.logo}></div>
-          <div className={styles.logoTextWrap}>
-            <span className={styles.logoText}>미림</span>
-            <span className={styles.logoTextSub}>iN</span>
-          </div>
+          <Link href="/" className={styles.logoLink} aria-label="미림iN 홈">
+            <div className={styles.logo}></div>
+            <div className={styles.logoTextWrap}>
+              <span className={styles.logoText}>미림</span>
+              <span className={styles.logoTextSub}>iN</span>
+            </div>
+          </Link>
         </div>
         <div className={styles.search}>
           <div className={styles.searchWrap}>

@@ -83,10 +83,11 @@ export const PopularQuestions = ({
 
   const load = async (nextSort: PopularSort, nextPage: number) => {
     setSort(nextSort);
-    setPage(nextPage);
     const requestId = ++latestRequest.current;
     const data = await getPopularQuestions(nextSort, nextPage);
     if (requestId === latestRequest.current) {
+      // 번호(page)는 새 질문 목록과 함께 바꿔야 번호만 먼저 바뀌지 않는다
+      setPage(nextPage);
       setQuestions(data.content);
       setTotalPages(data.totalPages);
     }

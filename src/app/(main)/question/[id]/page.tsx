@@ -1,8 +1,327 @@
-// TODO: 질문 상세 페이지 구현
-export default function QuestionDetailPage() {
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { isAxiosError } from "axios";
+import { deleteAnswer } from "@/api/answer";
+import { api, getAccessToken } from "@/api/axios";
+import { deleteQuestion } from "@/api/question";
+import { CuriousButton } from "@/components/common/CuriousButton";
+import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
+import { VoteButtons } from "@/components/common/VoteButtons";
+import { AnswerActions } from "@/components/common/AnswerActions";
+import { AnswerPrompt } from "@/components/common/AnswerPrompt";
+import { MoreButton } from "@/components/common/MoreButton";
+
+interface Author {
+  id: number;
+  name: string;
+  profileImageUrl: string | null;
+  memberTypeLabel: string;
+  verified: boolean;
+  departmentLabel: string | null;
+  withdrawn: boolean;
+}
+
+interface Category {
+  id: number;
+  name: string;
+  official: boolean;
+}
+
+// GET /api/questions/{id}
+interface QuestionDetail {
+  id: number;
+  title: string;
+  content: string;
+  status: string;
+  anonymous: boolean;
+  author: Author | null;
+  categories: Category[];
+  imageUrls: string[];
+  viewCount: number;
+  answerCount: number;
+  curiosityCount: number;
+  publishedAt: string;
+  mine: boolean;
+  curious: boolean;
+  bookmarked: boolean;
+}
+
+// GET /api/questions/{id}/answers 항목
+interface Answer {
+  id: number;
+  content: string;
+  author: Author | null;
+  accepted: boolean;
+  likeCount: number;
+  dislikeCount: number;
+  myVote: "LIKE" | "DISLIKE" | null;
+  mine: boolean;
+  createdAt: string;
+}
+
+interface Me {
+  name: string;
+  verified: boolean;
+}
+
+// 로그인했으면 토큰이 함께 가서 mine·curious 같은 값이 내 기준으로 온다
+const getQuestion = async (id: string): Promise<QuestionDetail | null> => {
+  try {
+    const { data } = await api.get<QuestionDetail>(`/api/questions/${id}`);
+    return data;
+  } catch (err) {
+    if (isAxiosError(err) && err.response?.status === 404) return null;
+    throw err;
+  }
+};
+
+const getAnswers = async (id: string): Promise<Answer[]> => {
+  try {
+    const { data } = await api.get<Answer[]>(`/api/questions/${id}/answers`);
+    return data;
+  } catch (err) {
+    console.error("답변 불러오기 실패", err);
+    return [];
+  }
+};
+
+const getMe = async (): Promise<Me | null> => {
+  if (!(await getAccessToken())) return null;
+  try {
+    const { data } = await api.get<Me>("/api/users/me");
+    return data;
+  } catch {
+    return null;
+  }
+};
+
+// "2026-09-22T..." → "26.09.22"
+const formatDate = (date: string) => date.slice(2, 10).split("-").join(".");
+
+const Avatar = ({ author, size }: { author: Author | null; size: number }) =>
+  author?.profileImageUrl ? (
+    // 외부 이미지 주소라 next/image 대신 img 사용
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={author.profileImageUrl}
+      alt=""
+      className={styles.avatar}
+      style={{ width: size, height: size }}
+    />
+  ) : (
+    <span className={styles.avatar} style={{ width: size, height: size }} />
+  );
+
+const VerifiedBadge = ({ author }: { author: Author | null }) =>
+  author?.verified ? (
+    <Image
+      src="/assets/icon/verified.svg"
+      alt="인증됨"
+      width={12}
+      height={12}
+    />
+  ) : null;
+
+const authorName = (author: Author | null) =>
+  author === null ? "익명" : author.withdrawn ? "탈퇴한 사용자" : author.name;
+
+export default async function QuestionDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  if (!/^\d+$/.test(id)) notFound();
+
+  const [question, answers, me] = await Promise.all([
+    getQuestion(id),
+    getAnswers(id),
+    getMe(),
+  ]);
+  if (!question) notFound();
+
+  const resolved = question.status.toLowerCase() === "resolved";
+
   return (
-    <div>
-      <div></div>
+    <div className={styles.wrap}>
+      {/* 질문 */}
+      <section className={styles.question}>
+        <div className={styles.head}>
+          <div className={styles.titleRow}>
+            <h1 className={styles.title}>
+              <span className={styles.q}>Q.</span>
+              <span>{question.title}</span>
+            </h1>
+            <span
+              className={`${styles.status} ${resolved ? styles.resolved : ""}`}
+            >
+              {resolved ? "채택 완료" : "답변 대기"}
+            </span>
+          </div>
+          <div className={styles.meta}>
+            <div className={styles.metaAuthor}>
+              <Avatar author={question.author} size={32} />
+              <span className={styles.metaText}>
+                {authorName(question.author)}
+              </span>
+              <VerifiedBadge author={question.author} />
+            </div>
+            <span className={styles.dot} />
+            <span className={styles.metaText}>조회 {question.viewCount}</span>
+            <span className={styles.dot} />
+            <span className={styles.metaText}>
+              {formatDate(question.publishedAt)}
+            </span>
+          </div>
+        </div>
+
+        <div className={styles.body}>
+          <p className={styles.content}>{question.content}</p>
+          {question.imageUrls.length > 0 && (
+            <div className={styles.images}>
+              {question.imageUrls.map((url) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={url} src={url} alt="" className={styles.image} />
+              ))}
+            </div>
+          )}
+          {question.categories.length > 0 && (
+            <div className={styles.categories}>
+              {question.categories.map((c) => (
+                <span key={c.id} className={styles.category}>
+                  {c.name}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className={styles.actions}>
+          <div className={styles.actionGroup}>
+            <CuriousButton
+              questionId={question.id}
+              initialCurious={question.curious}
+              mine={question.mine}
+              loggedIn={me !== null}
+            />
+          </div>
+          <div className={styles.actionGroupRight}>
+            <button type="button" className={styles.share} aria-label="공유">
+              <Image
+                src="/assets/icon/share.svg"
+                alt=""
+                width={3.28576}
+                height={3.00002}
+              />
+            </button>
+            <MoreButton
+              targetType="QUESTION"
+              targetId={question.id}
+              mine={question.mine}
+              loggedIn={me !== null}
+              onDelete={
+                question.mine
+                  ? deleteQuestion.bind(null, question.id)
+                  : undefined
+              }
+              redirectTo="/question"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 답변 */}
+      <section className={styles.answers}>
+        <AnswerPrompt questionId={question.id} me={me} />
+
+        {answers.length === 0 ? (
+          <div className={styles.card}>
+            <p className={styles.cardHead}>0개 답변</p>
+            <p className={styles.empty}>아직 작성된 답변이 없습니다.</p>
+          </div>
+        ) : (
+          answers.map((a, i) => (
+            <article key={a.id} className={styles.card}>
+              {i === 0 && (
+                <p className={styles.cardHead}>{answers.length}개 답변</p>
+              )}
+              <div className={styles.cardBody}>
+                <div className={styles.profile}>
+                  <Avatar author={a.author} size={62} />
+                  <div className={styles.profileInfo}>
+                    <div className={styles.profileName}>
+                      <span>{authorName(a.author)}</span>
+                      <VerifiedBadge author={a.author} />
+                    </div>
+                    <div className={styles.profileTags}>
+                      {a.author?.memberTypeLabel && (
+                        <span className={styles.profileTag}>
+                          {a.author.memberTypeLabel}
+                        </span>
+                      )}
+                      {a.author?.departmentLabel && (
+                        <span className={styles.profileTag}>
+                          {a.author.departmentLabel}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <Image
+                    src="/assets/icon/chevron-right-detail.svg"
+                    alt=""
+                    width={10.4142}
+                    height={18}
+                  />
+                </div>
+
+                {a.accepted && (
+                  <span className={styles.accepted}>
+                    채택된 답변
+                    <Image
+                      src="/assets/icon/check-accepted.svg"
+                      alt=""
+                      width={14}
+                      height={10}
+                    />
+                  </span>
+                )}
+
+                <div className={styles.answerBody}>
+                  <p className={styles.content}>{a.content}</p>
+                  <p className={styles.date}>{formatDate(a.createdAt)}</p>
+                  <AnswerActions
+                    answerId={a.id}
+                    loggedIn={me !== null}
+                    vote={
+                      <VoteButtons
+                        answerId={a.id}
+                        initialVote={a.myVote}
+                        initialLikeCount={a.likeCount}
+                        mine={a.mine}
+                        loggedIn={me !== null}
+                      />
+                    }
+                    more={
+                      <MoreButton
+                        targetType="ANSWER"
+                        targetId={a.id}
+                        mine={a.mine}
+                        loggedIn={me !== null}
+                        // 채택된 답변은 작성자가 삭제할 수 없다
+                        onDelete={
+                          a.mine && !a.accepted
+                            ? deleteAnswer.bind(null, question.id, a.id)
+                            : undefined
+                        }
+                      />
+                    }
+                  />
+                </div>
+              </div>
+            </article>
+          ))
+        )}
+      </section>
     </div>
   );
 }

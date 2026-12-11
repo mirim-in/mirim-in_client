@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Profile } from "@/components/layout/Profile";
 import { Footer } from "@/components/layout/Footer";
+import { ToastProvider } from "@/components/common/ToastProvider";
 import { api, getAccessToken } from "@/api/axios";
 
 export interface Me {
@@ -88,20 +89,22 @@ export default async function MainLayout({
     : [[], 0, []];
 
   return (
-    <div className="page">
-      <Header user={me} />
-      <div className="scroll">
-        <div className="pageBody">
-          <div className="content">{children}</div>
-          <Profile
-            user={me}
-            notifications={notifications}
-            unreadCount={unreadCount}
-            notices={notices}
-          />
+    <ToastProvider>
+      <div className="page">
+        <Header user={me} />
+        <div className="scroll">
+          <div className="pageBody">
+            <div className="content">{children}</div>
+            <Profile
+              user={me}
+              notifications={notifications}
+              unreadCount={unreadCount}
+              notices={notices}
+            />
+          </div>
+          <Footer />
         </div>
-        <Footer />
       </div>
-    </div>
+    </ToastProvider>
   );
 }
