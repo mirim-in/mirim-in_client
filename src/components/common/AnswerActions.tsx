@@ -1,0 +1,145 @@
+"use client";
+
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
+import {
+  addAnswerComment,
+  getAnswerComments,
+  type AnswerComment,
+} from "@/api/comment";
+
+interface Props {
+  answerId: number;
+  loggedIn: boolean;
+  vote: React.ReactNode;
+  more: React.ReactNode;
+}
+
+// "2026-09-22T..." → "26.09.22"
+const formatDate = (date: string) => date.slice(2, 10).split("-").join(".");
+
+const commentName = (c: AnswerComment) =>
+  c.anonymous || !c.author
+    ? "익명"
+    : c.author.withdrawn
+      ? "탈퇴한 사용자"
+      : c.author.name;
+
+// 답변의 댓글 버튼 + 눌렀을 때 펼쳐지는 댓글 목록·작성칸
+export const AnswerActions = ({ answerId, loggedIn, vote, more }: Props) => {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [comments, setComments] = useState<AnswerComment[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [text, setText] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
+
+  const load = async () => {
+    setLoading(true);
+    const list = await getAnswerComments(answerId);
+    setFailed(list === null);
+    setComments(list);
+    setLoading(false);
+  };
+
+  const toggle = () => {
+    const next = !open;
+    setOpen(next);
+    if (next && comments === null) load();
+  };
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!loggedIn) return router.push("/login");
+    if (sending || !text.trim()) return;
+    setSending(true);
+    setSendFailed(false);
+    if (await addAnswerComment(answerId, text)) {
+      setText("");
+      await load();
+    } else {
+      setSendFailed(true);
+    }
+    setSending(false);
+  };
+
+  return (
+    <>
+      <div className={styles.actions}>
+        <div className={styles.answerActions}>
+          <button
+            type="button"
+            className={styles.pill}
+            aria-label="댓글"
+            aria-expanded={open}
+            onClick={toggle}
+          >
+            <Image
+              src="/assets/icon/comment.svg"
+              alt=""
+              width={17.5}
+              height={17.5}
+              className={styles.pillIcon}
+            />
+            {comments !== null && (
+              <span className={styles.pillText}>{comments.length}</span>
+            )}
+          </button>
+          {vote}
+        </div>
+        {more}
+      </div>
+
+      {open && (
+        <div className={styles.comments}>
+          {loading && comments === null ? (
+            <p className={styles.empty}>불러오는 중...</p>
+          ) : failed ? (
+            <p className={styles.empty}>댓글을 불러오지 못했어요.</p>
+          ) : comments && comments.length > 0 ? (
+            <ul className={styles.commentList}>
+              {comments.map((c) => (
+                <li key={c.id} className={styles.comment}>
+                  <div className={styles.commentHead}>
+                    <span className={styles.commentName}>{commentName(c)}</span>
+                    <span className={styles.metaText}>
+                      {formatDate(c.createdAt)}
+                    </span>
+                  </div>
+                  <p className={styles.commentText}>{c.content}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={styles.empty}>아직 댓글이 없습니다.</p>
+          )}
+          <form className={styles.commentForm} onSubmit={submit}>
+            <input
+              className={styles.commentInput}
+              value={text}
+              maxLength={1000}
+              placeholder={loggedIn ? "댓글을 입력하세요" : "로그인이 필요해요"}
+              onChange={(e) => setText(e.target.value)}
+            />
+            <button
+              type="submit"
+              className={styles.commentSubmit}
+              disabled={sending || !text.trim()}
+            >
+              등록
+            </button>
+          </form>
+          {sendFailed && (
+            <p className={styles.empty} role="alert">
+              댓글을 등록하지 못했어요. 잠시 후 다시 시도해주세요.
+            </p>
+          )}
+        </div>
+      )}
+    </>
+  );
+};

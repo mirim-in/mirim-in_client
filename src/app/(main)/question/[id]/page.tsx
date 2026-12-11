@@ -6,6 +6,7 @@ import { api, getAccessToken } from "@/api/axios";
 import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import { VoteButtons } from "@/components/common/VoteButtons";
+import { AnswerActions } from "@/components/common/AnswerActions";
 import { MoreButton } from "@/components/common/MoreButton";
 
 interface Author {
@@ -296,21 +297,10 @@ export default async function QuestionDetailPage({
                 <div className={styles.answerBody}>
                   <p className={styles.content}>{a.content}</p>
                   <p className={styles.date}>{formatDate(a.createdAt)}</p>
-                  <div className={styles.actions}>
-                    <div className={styles.answerActions}>
-                      <button
-                        type="button"
-                        className={styles.pill}
-                        aria-label="댓글"
-                      >
-                        <Image
-                          src="/assets/icon/comment.svg"
-                          alt=""
-                          width={17.5}
-                          height={17.5}
-                          className={styles.pillIcon}
-                        />
-                      </button>
+                  <AnswerActions
+                    answerId={a.id}
+                    loggedIn={me !== null}
+                    vote={
                       <VoteButtons
                         answerId={a.id}
                         initialVote={a.myVote}
@@ -318,14 +308,16 @@ export default async function QuestionDetailPage({
                         mine={a.mine}
                         loggedIn={me !== null}
                       />
-                    </div>
-                    <MoreButton
-                      targetType="ANSWER"
-                      targetId={a.id}
-                      mine={a.mine}
-                      loggedIn={me !== null}
-                    />
-                  </div>
+                    }
+                    more={
+                      <MoreButton
+                        targetType="ANSWER"
+                        targetId={a.id}
+                        mine={a.mine}
+                        loggedIn={me !== null}
+                      />
+                    }
+                  />
                 </div>
               </div>
             </article>

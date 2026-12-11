@@ -481,3 +481,86 @@
 .thumbDown {
   transform: scaleY(-1);
 }
+
+/* 답변의 댓글 */
+.comments {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: var(--gray, #f8f7f7);
+}
+
+.commentList {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+}
+
+.comment {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.commentHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.commentName {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.commentText {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(14px, 0.94vw, 18px);
+  font-weight: 300;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.commentForm {
+  display: flex;
+  gap: 8px;
+}
+
+.commentInput {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 1000px;
+  background: var(--fff, #fff);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  outline: none;
+}
+
+.commentSubmit {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 1000px;
+  background: var(--green, #007f59);
+  color: var(--fff, #fff);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  cursor: pointer;
+}
+
+.commentSubmit:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
