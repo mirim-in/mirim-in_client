@@ -419,7 +419,7 @@
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: clamp(24px, 2.08vw, 40px);
+  gap: clamp(12px, 0.83vw, 16px);
 }
 
 .date {
@@ -430,18 +430,19 @@
   line-height: 1.2;
 }
 
+/* 댓글 버튼과 좋아요·싫어요의 높이를 같게 맞춘다 */
 .answerActions {
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: stretch;
+  gap: 8px;
 }
 
 /* 좋아요 · 싫어요 */
 .vote {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 16px 24px;
+  gap: 16px;
+  padding: 8px 16px;
   border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
   border-radius: 1000px;
   background: var(--fff, #fff);
