@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isAxiosError } from "axios";
 import { api, getAccessToken } from "@/api/axios";
@@ -8,6 +7,7 @@ import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import { VoteButtons } from "@/components/common/VoteButtons";
 import { AnswerActions } from "@/components/common/AnswerActions";
+import { AnswerPrompt } from "@/components/common/AnswerPrompt";
 import { MoreButton } from "@/components/common/MoreButton";
 
 interface Author {
@@ -60,6 +60,7 @@ interface Answer {
 
 interface Me {
   name: string;
+  verified: boolean;
 }
 
 // 로그인했으면 토큰이 함께 가서 mine·curious 같은 값이 내 기준으로 온다
@@ -229,24 +230,7 @@ export default async function QuestionDetailPage({
 
       {/* 답변 */}
       <section className={styles.answers}>
-        <div className={styles.prompt}>
-          <span className={styles.avatar} style={{ width: 48, height: 48 }} />
-          <div className={styles.promptText}>
-            <p className={styles.promptSub}>
-              {me ? `${me.name} 님!` : "로그인하고"}
-            </p>
-            <p className={styles.promptMain}>정보를 공유해 주세요</p>
-          </div>
-          {me ? (
-            <button type="button" className={styles.answerButton}>
-              답변
-            </button>
-          ) : (
-            <Link href="/login" className={styles.answerButton}>
-              로그인
-            </Link>
-          )}
-        </div>
+        <AnswerPrompt questionId={question.id} me={me} />
 
         {answers.length === 0 ? (
           <div className={styles.card}>

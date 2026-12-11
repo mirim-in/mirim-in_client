@@ -1,0 +1,38 @@
+"use server";
+
+import { isAxiosError } from "axios";
+import { revalidatePath } from "next/cache";
+import { api } from "./axios";
+
+// POST /api/questions/{questionId}/answers — 학교 구성원 인증을 받은 사용자만 가능
+export const addAnswer = async (
+  questionId: number,
+  content: string,
+): Promise<{ ok: boolean; error?: string }> => {
+  const text = content.trim();
+  if (!Number.isInteger(questionId)) {
+    return { ok: false, error: "잘못된 요청입니다." };
+  }
+  if (!text) {
+    return { ok: false, error: "답변 내용을 입력해 주세요." };
+  }
+  if (text.length > 10000) {
+    return { ok: false, error: "답변은 10000자까지 입력할 수 있습니다." };
+  }
+
+  try {
+    await api.post(`/api/questions/${questionId}/answers`, { content: text });
+  } catch (err) {
+    console.error("답변 작성 에러", err);
+    if (isAxiosError(err) && err.response?.status === 401) {
+      return { ok: false, error: "로그인이 필요합니다." };
+    }
+    const message = isAxiosError(err) ? err.response?.data?.message : null;
+    return {
+      ok: false,
+      error: typeof message === "string" ? message : "답변 등록에 실패했습니다.",
+    };
+  }
+  revalidatePath(`/question/${questionId}`);
+  return { ok: true };
+};

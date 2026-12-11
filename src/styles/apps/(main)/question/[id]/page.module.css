@@ -260,14 +260,20 @@
 }
 
 /* "OO 님! 정보를 공유해 주세요" */
-.prompt {
+.promptCard {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: clamp(16px, 1.25vw, 24px);
   padding: clamp(16px, 1.25vw, 24px) clamp(24px, 2.08vw, 40px);
   border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
   border-radius: 16px;
   background: var(--fff, #fff);
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .promptText {
@@ -563,4 +569,61 @@
 .commentSubmit:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+/* 답변 작성 */
+.answerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.answerInput {
+  width: 100%;
+  min-height: 160px;
+  padding: 16px 24px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--gray, #f8f7f7);
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 300;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+
+.answerInput:focus {
+  border-color: var(--green, #007f59);
+}
+
+.answerFormFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.answerButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cancelButton {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 1000px;
+  background: var(--gray, #f8f7f7);
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.promptError {
+  color: #d93025;
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  line-height: 1.2;
 }
