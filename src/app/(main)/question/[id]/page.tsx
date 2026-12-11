@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isAxiosError } from "axios";
 import { deleteAnswer } from "@/api/answer";
 import { api, getAccessToken } from "@/api/axios";
+import { deleteQuestion } from "@/api/question";
 import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import { VoteButtons } from "@/components/common/VoteButtons";
@@ -218,6 +219,12 @@ export default async function QuestionDetailPage({
               targetId={question.id}
               mine={question.mine}
               loggedIn={me !== null}
+              onDelete={
+                question.mine
+                  ? deleteQuestion.bind(null, question.id)
+                  : undefined
+              }
+              redirectTo="/question"
             />
           </div>
         </div>

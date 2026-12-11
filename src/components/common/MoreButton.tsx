@@ -30,6 +30,8 @@ interface Props {
   loggedIn: boolean;
   /** 내 글을 지우는 함수. 없으면(지울 수 없는 글) 내 글의 버튼은 막아 둔다 */
   onDelete?: () => Promise<{ ok: boolean; error?: string }>;
+  /** 삭제한 뒤 이동할 주소 (질문처럼 지우면 페이지가 없어지는 글) */
+  redirectTo?: string;
   /** 댓글처럼 작은 글에 쓰는 작고 연한 버튼 */
   small?: boolean;
 }
@@ -41,6 +43,7 @@ export const MoreButton = ({
   mine,
   loggedIn,
   onDelete,
+  redirectTo,
   small = false,
 }: Props) => {
   const router = useRouter();
@@ -120,6 +123,8 @@ export const MoreButton = ({
         ? `${TARGET_LABEL[targetType]}이 삭제되었습니다.`
         : (result.error ?? "삭제에 실패했습니다."),
     );
+    // 뒤로 가기로 지운 글에 돌아오지 않도록 replace
+    if (result.ok && redirectTo) router.replace(redirectTo);
   };
 
   return (
