@@ -1,5 +1,6 @@
 "use server";
 
+import { isAxiosError } from "axios";
 import { api } from "./axios";
 
 export interface AnswerComment {
@@ -40,5 +41,28 @@ export const addAnswerComment = async (
   } catch (err) {
     console.error("댓글 작성 에러:", err);
     return false;
+  }
+};
+
+// DELETE /api/comments/{commentId}
+export const deleteComment = async (
+  commentId: number,
+): Promise<{ ok: boolean; error?: string }> => {
+  if (!Number.isInteger(commentId)) {
+    return { ok: false, error: "잘못된 요청입니다." };
+  }
+  try {
+    await api.delete(`/api/comments/${commentId}`);
+    return { ok: true };
+  } catch (err) {
+    console.error("댓글 삭제 에러:", err);
+    if (isAxiosError(err) && err.response?.status === 401) {
+      return { ok: false, error: "로그인이 필요합니다." };
+    }
+    const message = isAxiosError(err) ? err.response?.data?.message : null;
+    return {
+      ok: false,
+      error: typeof message === "string" ? message : "삭제에 실패했습니다.",
+    };
   }
 };

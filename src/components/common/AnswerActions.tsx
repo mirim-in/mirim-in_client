@@ -6,9 +6,11 @@ import { useState } from "react";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import {
   addAnswerComment,
+  deleteComment,
   getAnswerComments,
   type AnswerComment,
 } from "@/api/comment";
+import { MoreButton } from "@/components/common/MoreButton";
 
 interface Props {
   answerId: number;
@@ -67,6 +69,14 @@ export const AnswerActions = ({ answerId, loggedIn, vote, more }: Props) => {
     setSending(false);
   };
 
+  const remove = async (commentId: number) => {
+    const result = await deleteComment(commentId);
+    if (result.ok) {
+      setComments((prev) => prev?.filter((c) => c.id !== commentId) ?? null);
+    }
+    return result;
+  };
+
   return (
     <>
       <div className={styles.actions}>
@@ -106,6 +116,16 @@ export const AnswerActions = ({ answerId, loggedIn, vote, more }: Props) => {
                     <span className={styles.metaText}>
                       {formatDate(c.createdAt)}
                     </span>
+                    <div className={styles.commentMore}>
+                      <MoreButton
+                        targetType="COMMENT"
+                        targetId={c.id}
+                        mine={c.mine}
+                        loggedIn={loggedIn}
+                        onDelete={() => remove(c.id)}
+                        small
+                      />
+                    </div>
                   </div>
                   <p className={styles.commentText}>{c.content}</p>
                 </li>

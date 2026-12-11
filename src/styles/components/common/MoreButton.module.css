@@ -7,6 +7,18 @@
   cursor: default;
 }
 
+/* 댓글용 작은 버튼 */
+.wrap .small {
+  gap: 3px;
+  padding: 4px 8px;
+  opacity: 0.5;
+}
+
+.wrap .small:hover,
+.wrap .small[aria-expanded="true"] {
+  opacity: 1;
+}
+
 /* 점 3개 아래로 뜨는 메뉴 */
 .menu {
   position: absolute;

@@ -521,6 +521,10 @@
   gap: 8px;
 }
 
+.commentMore {
+  margin-left: auto;
+}
+
 .commentName {
   color: var(--000, #000);
   font-family: "Noto Sans KR";

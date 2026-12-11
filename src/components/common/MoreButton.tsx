@@ -30,6 +30,8 @@ interface Props {
   loggedIn: boolean;
   /** 내 글을 지우는 함수. 없으면(지울 수 없는 글) 내 글의 버튼은 막아 둔다 */
   onDelete?: () => Promise<{ ok: boolean; error?: string }>;
+  /** 댓글처럼 작은 글에 쓰는 작고 연한 버튼 */
+  small?: boolean;
 }
 
 // 오른쪽 점 3개 (더보기) — 내 글이면 삭제, 남의 글이면 신고
@@ -39,6 +41,7 @@ export const MoreButton = ({
   mine,
   loggedIn,
   onDelete,
+  small = false,
 }: Props) => {
   const router = useRouter();
   const showToast = useToast();
@@ -123,7 +126,7 @@ export const MoreButton = ({
     <div className={styles.wrap} ref={wrapRef}>
       <button
         type="button"
-        className={pageStyles.more}
+        className={`${pageStyles.more} ${small ? styles.small : ""}`}
         aria-label="더보기"
         aria-haspopup="menu"
         aria-expanded={menuOpen}
@@ -135,8 +138,8 @@ export const MoreButton = ({
             key={i}
             src="/assets/icon/more-dot.svg"
             alt=""
-            width={4}
-            height={4}
+            width={small ? 3 : 4}
+            height={small ? 3 : 4}
           />
         ))}
       </button>
