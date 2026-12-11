@@ -13,7 +13,7 @@
   line-height: 1.2;
   white-space: nowrap;
   transform: translateX(-50%);
-  /* MoreButton의 TOAST_DURATION(2500ms)과 맞춘다 */
+  /* ToastProvider의 TOAST_DURATION(2500ms)과 맞춘다 */
   animation: toastFade 2.5s ease forwards;
 }
 
