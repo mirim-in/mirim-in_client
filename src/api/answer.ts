@@ -36,3 +36,28 @@ export const addAnswer = async (
   revalidatePath(`/question/${questionId}`);
   return { ok: true };
 };
+
+// DELETE /api/answers/{answerId} — 채택된 답변은 작성자가 삭제할 수 없다
+export const deleteAnswer = async (
+  questionId: number,
+  answerId: number,
+): Promise<{ ok: boolean; error?: string }> => {
+  if (!Number.isInteger(questionId) || !Number.isInteger(answerId)) {
+    return { ok: false, error: "잘못된 요청입니다." };
+  }
+  try {
+    await api.delete(`/api/answers/${answerId}`);
+  } catch (err) {
+    console.error("답변 삭제 에러", err);
+    if (isAxiosError(err) && err.response?.status === 401) {
+      return { ok: false, error: "로그인이 필요합니다." };
+    }
+    const message = isAxiosError(err) ? err.response?.data?.message : null;
+    return {
+      ok: false,
+      error: typeof message === "string" ? message : "삭제에 실패했습니다.",
+    };
+  }
+  revalidatePath(`/question/${questionId}`);
+  return { ok: true };
+};

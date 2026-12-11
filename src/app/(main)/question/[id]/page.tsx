@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { isAxiosError } from "axios";
+import { deleteAnswer } from "@/api/answer";
 import { api, getAccessToken } from "@/api/axios";
 import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
@@ -299,6 +300,12 @@ export default async function QuestionDetailPage({
                         targetId={a.id}
                         mine={a.mine}
                         loggedIn={me !== null}
+                        // 채택된 답변은 작성자가 삭제할 수 없다
+                        onDelete={
+                          a.mine && !a.accepted
+                            ? deleteAnswer.bind(null, question.id, a.id)
+                            : undefined
+                        }
                       />
                     }
                   />

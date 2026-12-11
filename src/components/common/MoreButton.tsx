@@ -17,20 +17,35 @@ const REASONS: { value: ReportReason; label: string }[] = [
   { value: "ETC", label: "기타" },
 ];
 
+const TARGET_LABEL: Record<ReportTarget, string> = {
+  QUESTION: "질문",
+  ANSWER: "답변",
+  COMMENT: "댓글",
+};
+
 interface Props {
   targetType: ReportTarget;
   targetId: number;
   mine: boolean;
   loggedIn: boolean;
+  /** 내 글을 지우는 함수. 없으면(지울 수 없는 글) 내 글의 버튼은 막아 둔다 */
+  onDelete?: () => Promise<{ ok: boolean; error?: string }>;
 }
 
-// 오른쪽 점 3개 (더보기) — 지금은 신고만 있다
-export const MoreButton = ({ targetType, targetId, mine, loggedIn }: Props) => {
+// 오른쪽 점 3개 (더보기) — 내 글이면 삭제, 남의 글이면 신고
+export const MoreButton = ({
+  targetType,
+  targetId,
+  mine,
+  loggedIn,
+  onDelete,
+}: Props) => {
   const router = useRouter();
   const showToast = useToast();
   const wrapRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const [reasons, setReasons] = useState<ReportReason[]>([]);
   const [detail, setDetail] = useState("");
   const [error, setError] = useState("");
@@ -38,14 +53,17 @@ export const MoreButton = ({ targetType, targetId, mine, loggedIn }: Props) => {
 
   // 메뉴 바깥을 누르거나 Esc를 누르면 닫기
   useEffect(() => {
-    if (!menuOpen && !reportOpen) return;
+    if (!menuOpen && !reportOpen && !deleteOpen) return;
     const onClick = (e: MouseEvent) => {
       if (!wrapRef.current?.contains(e.target as Node)) setMenuOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setMenuOpen(false);
-      if (!pending) setReportOpen(false);
+      if (!pending) {
+        setReportOpen(false);
+        setDeleteOpen(false);
+      }
     };
     document.addEventListener("mousedown", onClick);
     document.addEventListener("keydown", onKey);
@@ -53,7 +71,7 @@ export const MoreButton = ({ targetType, targetId, mine, loggedIn }: Props) => {
       document.removeEventListener("mousedown", onClick);
       document.removeEventListener("keydown", onKey);
     };
-  }, [menuOpen, reportOpen, pending]);
+  }, [menuOpen, reportOpen, deleteOpen, pending]);
 
   const openReport = () => {
     setMenuOpen(false);
@@ -83,6 +101,24 @@ export const MoreButton = ({ targetType, targetId, mine, loggedIn }: Props) => {
     showToast("신고가 접수되었습니다.");
   };
 
+  const handleDelete = async () => {
+    if (!onDelete || pending) return;
+    setPending(true);
+    let result: { ok: boolean; error?: string };
+    try {
+      result = await onDelete();
+    } catch {
+      result = { ok: false };
+    }
+    setPending(false);
+    setDeleteOpen(false);
+    showToast(
+      result.ok
+        ? `${TARGET_LABEL[targetType]}이 삭제되었습니다.`
+        : (result.error ?? "삭제에 실패했습니다."),
+    );
+  };
+
   return (
     <div className={styles.wrap} ref={wrapRef}>
       <button
@@ -91,8 +127,7 @@ export const MoreButton = ({ targetType, targetId, mine, loggedIn }: Props) => {
         aria-label="더보기"
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        // 내 글은 아직 넣을 메뉴(수정·삭제)가 없어서 막아 둔다
-        disabled={mine}
+        disabled={mine && !onDelete}
         onClick={() => setMenuOpen((v) => !v)}
       >
         {[0, 1, 2].map((i) => (
@@ -112,10 +147,59 @@ export const MoreButton = ({ targetType, targetId, mine, loggedIn }: Props) => {
             type="button"
             role="menuitem"
             className={styles.menuItem}
-            onClick={openReport}
+            onClick={
+              mine
+                ? () => {
+                    setMenuOpen(false);
+                    setDeleteOpen(true);
+                  }
+                : openReport
+            }
           >
-            신고하기
+            {mine ? "삭제하기" : "신고하기"}
           </button>
+        </div>
+      )}
+
+      {deleteOpen && (
+        <div
+          className={styles.overlay}
+          onClick={() => !pending && setDeleteOpen(false)}
+        >
+          <div
+            className={styles.modal}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby={`delete-title-${targetType}-${targetId}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p
+              id={`delete-title-${targetType}-${targetId}`}
+              className={styles.title}
+            >
+              {TARGET_LABEL[targetType]}을 삭제할까요?
+            </p>
+            <p className={styles.sub}>삭제하면 되돌릴 수 없어요.</p>
+            <div className={styles.buttons}>
+              <button
+                type="button"
+                className={styles.cancel}
+                disabled={pending}
+                autoFocus
+                onClick={() => setDeleteOpen(false)}
+              >
+                취소
+              </button>
+              <button
+                type="button"
+                className={styles.submit}
+                disabled={pending}
+                onClick={handleDelete}
+              >
+                {pending ? "삭제 중..." : "삭제"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
