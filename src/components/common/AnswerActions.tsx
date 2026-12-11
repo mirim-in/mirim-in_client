@@ -12,6 +12,8 @@ import {
 
 interface Props {
   answerId: number;
+  /** 미리 불러온 댓글. 불러오지 못했으면 null → 펼칠 때 다시 시도 */
+  initialComments: AnswerComment[] | null;
   loggedIn: boolean;
   vote: React.ReactNode;
   more: React.ReactNode;
@@ -28,10 +30,16 @@ const commentName = (c: AnswerComment) =>
       : c.author.name;
 
 // 답변의 댓글 버튼 + 눌렀을 때 펼쳐지는 댓글 목록·작성칸
-export const AnswerActions = ({ answerId, loggedIn, vote, more }: Props) => {
+export const AnswerActions = ({
+  answerId,
+  initialComments,
+  loggedIn,
+  vote,
+  more,
+}: Props) => {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [comments, setComments] = useState<AnswerComment[] | null>(null);
+  const [comments, setComments] = useState(initialComments);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
   const [text, setText] = useState("");

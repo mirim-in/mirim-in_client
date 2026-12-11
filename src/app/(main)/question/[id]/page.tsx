@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isAxiosError } from "axios";
 import { api, getAccessToken } from "@/api/axios";
+import { getAnswerComments } from "@/api/comment";
 import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import { VoteButtons } from "@/components/common/VoteButtons";
@@ -136,6 +137,11 @@ export default async function QuestionDetailPage({
     getMe(),
   ]);
   if (!question) notFound();
+
+  // 답변 응답에는 댓글 수가 없어서, 답변마다 댓글을 미리 불러와 버튼에 개수를 보여준다
+  const comments = await Promise.all(
+    answers.map((a) => getAnswerComments(a.id)),
+  );
 
   const resolved = question.status.toLowerCase() === "resolved";
 
@@ -299,6 +305,7 @@ export default async function QuestionDetailPage({
                   <p className={styles.date}>{formatDate(a.createdAt)}</p>
                   <AnswerActions
                     answerId={a.id}
+                    initialComments={comments[i]}
                     loggedIn={me !== null}
                     vote={
                       <VoteButtons
