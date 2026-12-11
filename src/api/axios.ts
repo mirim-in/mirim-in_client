@@ -3,25 +3,12 @@ import "server-only";
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { cookies } from "next/headers";
 import { API_URL } from "@/constants/api";
-
-export const ACCESS_TOKEN_COOKIE = "accessToken";
-export const REFRESH_TOKEN_COOKIE = "refreshToken";
-
-// 백엔드 TokenResponse
-export interface TokenResponse {
-  accessToken: string;
-  refreshToken: string;
-  accessTokenExpiresIn: number;
-}
-
-const COOKIE_OPTIONS = {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax" as const,
-  path: "/",
-  // accessToken이 먼저 만료돼도 401 → 재발급으로 처리되므로 두 쿠키 모두 refresh 기준으로 유지
-  maxAge: 60 * 60 * 24 * 14, // 14일
-};
+import {
+  ACCESS_TOKEN_COOKIE,
+  COOKIE_OPTIONS,
+  REFRESH_TOKEN_COOKIE,
+  type TokenResponse,
+} from "@/constants/auth";
 
 /** 로그인/재발급 후 토큰을 쿠키에 저장 (Server Action, Route Handler에서만 호출 가능) */
 export const setAuthCookies = async (tokens: TokenResponse) => {
@@ -44,6 +31,16 @@ export const getAccessToken = async () =>
 export const getRefreshToken = async () =>
   (await cookies()).get(REFRESH_TOKEN_COOKIE)?.value;
 
+// 지금 쿠키를 저장할 수 있는 곳인지 (Server Component 렌더링 중에는 set이 에러를 던진다)
+const canSaveCookies = async (refreshToken: string) => {
+  try {
+    (await cookies()).set(REFRESH_TOKEN_COOKIE, refreshToken, COOKIE_OPTIONS);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 export const api = axios.create({
   baseURL: API_URL,
   headers: {
@@ -65,6 +62,7 @@ interface RetryConfig extends InternalAxiosRequestConfig {
 }
 
 // 응답 인터셉터: 401이면 토큰 재발급 후 1회 재시도
+// 만료된 토큰은 보통 proxy.ts가 먼저 재발급하고, 여기는 Server Action 도중 만료된 경우를 처리한다
 api.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
@@ -76,7 +74,8 @@ api.interceptors.response.use(
     original._retry = true;
 
     const refreshToken = await getRefreshToken();
-    if (!refreshToken) {
+    // refreshToken은 한 번 쓰면 폐기되므로, 새 토큰을 저장할 수 없는 곳에서는 재발급하지 않는다
+    if (!refreshToken || !(await canSaveCookies(refreshToken))) {
       return Promise.reject(error);
     }
 
@@ -88,23 +87,13 @@ api.interceptors.response.use(
         { headers: { "Content-Type": "application/json" } },
       );
 
-      // 쿠키 저장은 Server Action / Route Handler에서만 가능.
-      // Server Component 렌더링 중에는 저장에 실패하지만, 이번 요청은 새 토큰으로 계속 진행한다.
-      try {
-        await setAuthCookies(data);
-      } catch {
-        // Server Component에서 호출된 경우 — 무시
-      }
+      await setAuthCookies(data);
 
       original.headers.Authorization = `Bearer ${data.accessToken}`;
       return api(original);
     } catch (refreshError) {
       // refreshToken도 만료/무효 → 로그아웃 상태로 처리
-      try {
-        await clearAuthCookies();
-      } catch {
-        // Server Component에서 호출된 경우 — 무시
-      }
+      await clearAuthCookies();
       return Promise.reject(refreshError);
     }
   },
