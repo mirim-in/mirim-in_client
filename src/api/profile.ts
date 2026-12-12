@@ -248,3 +248,19 @@ export const getAnswers = async (
     return null;
   }
 };
+
+// GET /api/users/me/bookmarks (최근에 담은 순)
+export const getBookmarks = async (
+  page = 0,
+): Promise<PageResponse<questionContentData> | null> => {
+  try {
+    const { data } = await api.get<PageResponse<questionContentData>>(
+      "/api/users/me/bookmarks",
+      { params: { page, size: 10 } },
+    );
+    return data;
+  } catch (err) {
+    console.error("즐겨찾기 불러오기 에러:", err);
+    return null;
+  }
+};
