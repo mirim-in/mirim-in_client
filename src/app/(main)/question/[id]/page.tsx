@@ -212,14 +212,6 @@ export default async function QuestionDetailPage({
               initialBookmarked={question.bookmarked}
               loggedIn={me !== null}
             />
-            <button type="button" className={styles.share} aria-label="공유">
-              <Image
-                src="/assets/icon/share.svg"
-                alt=""
-                width={3.28576}
-                height={3.00002}
-              />
-            </button>
             <MoreButton
               targetType="QUESTION"
               targetId={question.id}
