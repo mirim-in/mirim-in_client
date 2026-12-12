@@ -1,0 +1,178 @@
+/* 프로필 (피그마 Profile 237:17918) — 사이드바 없이 가로 1520px */
+.wrap {
+  display: flex;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: clamp(40px, 4.17vw, 80px) clamp(140px, 10.42vw, 200px)
+    clamp(80px, 8.33vw, 160px);
+  flex-direction: column;
+  gap: clamp(40px, 4.17vw, 80px);
+}
+
+.empty {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.2;
+}
+
+/* ───── 위쪽 카드 ───── */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 2.08vw, 40px);
+  padding: clamp(16px, 1.25vw, 24px) clamp(24px, 2.08vw, 40px);
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 24px;
+  background: var(--fff, #fff);
+}
+
+.userRow {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.25vw, 24px);
+}
+
+/* 사진 오른쪽 아래에 "변경" 배지가 겹친다 */
+.avatarWrap {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+
+.avatar {
+  width: clamp(72px, 5.21vw, 100px);
+  height: clamp(72px, 5.21vw, 100px);
+  margin-right: clamp(-32px, -1.67vw, -24px);
+  border-radius: 1000px;
+  background: var(--light-green, #e6f1e9) center / cover no-repeat;
+}
+
+/* L_14 */
+.avatarButton {
+  position: relative;
+  padding: 2px 8px;
+  border: none;
+  border-radius: 1000px;
+  background: var(--green, #007f59);
+  color: var(--fff, #fff);
+  font-family: "Noto Sans KR";
+  font-size: clamp(11px, 0.73vw, 14px);
+  font-weight: 350;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.avatarButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.userInfo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.userNameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* M_28 */
+.userName {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(22px, 1.46vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* R_16 */
+.userEmail {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.stats {
+  display: flex;
+  gap: clamp(12px, 1.25vw, 24px);
+}
+
+.stat {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  height: clamp(64px, 4.17vw, 80px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 24px;
+  background: var(--gray, #f8f7f7);
+  font-family: "Noto Sans KR";
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.statValue {
+  color: var(--000, #000);
+  font-size: clamp(18px, 1.25vw, 24px);
+}
+
+.statLabel {
+  color: var(--darkgray, #666);
+  font-size: clamp(13px, 0.83vw, 16px);
+}
+
+/* ───── 탭 ───── */
+.tabSection {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.25vw, 24px);
+}
+
+.tabs {
+  display: flex;
+  gap: clamp(16px, 1.25vw, 24px);
+}
+
+/* R_20, 선택되면 M_20 + 초록 밑줄 */
+.tab {
+  display: flex;
+  height: clamp(52px, 3.75vw, 72px);
+  padding: 0 clamp(16px, 1.25vw, 24px);
+  align-items: center;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: var(--fff, #fff);
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabActive {
+  border-bottom-color: var(--green, #007f59);
+  color: var(--000, #000);
+  font-weight: 500;
+}
+
+.card {
+  padding: clamp(24px, 2.08vw, 40px);
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 24px;
+  background: var(--fff, #fff);
+}
