@@ -9,7 +9,14 @@ import { useToast } from "@/components/common/ToastProvider";
 import styles from "@/styles/apps/(profile)/profile/page.module.css";
 
 // 위쪽 카드: 사진·이름·이메일 + 질문/답변/채택/채택률/좋아요
-export const ProfileSummary = ({ profile }: { profile: ProfileData }) => {
+// 다른 사람 프로필(editable=false)은 사진 변경 버튼 없이, 이메일 자리에 구분·학과를 보여준다
+export const ProfileSummary = ({
+  profile,
+  editable = true,
+}: {
+  profile: ProfileData;
+  editable?: boolean;
+}) => {
   const router = useRouter();
   const showToast = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -61,22 +68,26 @@ export const ProfileSummary = ({ profile }: { profile: ProfileData }) => {
                 : undefined
             }
           />
-          <button
-            type="button"
-            className={styles.avatarButton}
-            disabled={uploading}
-            onClick={() => fileRef.current?.click()}
-            aria-label="프로필 사진 변경"
-          >
-            {uploading ? "변경 중" : "변경"}
-          </button>
-          <input
-            ref={fileRef}
-            type="file"
-            accept={IMAGE_TYPES.join(",")}
-            hidden
-            onChange={handleFile}
-          />
+          {editable && (
+            <>
+              <button
+                type="button"
+                className={styles.avatarButton}
+                disabled={uploading}
+                onClick={() => fileRef.current?.click()}
+                aria-label="프로필 사진 변경"
+              >
+                {uploading ? "변경 중" : "변경"}
+              </button>
+              <input
+                ref={fileRef}
+                type="file"
+                accept={IMAGE_TYPES.join(",")}
+                hidden
+                onChange={handleFile}
+              />
+            </>
+          )}
         </div>
         <div className={styles.userInfo}>
           <div className={styles.userNameRow}>
@@ -90,7 +101,13 @@ export const ProfileSummary = ({ profile }: { profile: ProfileData }) => {
               />
             )}
           </div>
-          <p className={styles.userEmail}>{profile.email}</p>
+          <p className={styles.userEmail}>
+            {editable
+              ? profile.email
+              : [profile.memberTypeLabel, profile.departmentLabel]
+                  .filter(Boolean)
+                  .join(" · ")}
+          </p>
         </div>
       </div>
 
