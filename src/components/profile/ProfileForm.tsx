@@ -45,8 +45,10 @@ const categoryChips = (ids: number[], all: ProfileCategory[]) => ({
 export const ProfileForm = ({ profile, categories }: Props) => {
   const router = useRouter();
   const showToast = useToast();
-  // 학과·학년·반은 재학생만 (백엔드도 재학생 정보로만 쓴다)
+  // 재학생: 학과·학년은 바꿀 수 없고 반만 바꾼다 (백엔드 규칙)
+  // 졸업생: 학과만 고른다
   const isStudent = profile.memberType === "STUDENT";
+  const isGraduate = profile.memberType === "GRADUATE";
 
   // 공식 목록에 없는 분야(사용자가 만든 분야)를 이미 골라 뒀을 수도 있어서 합쳐 둔다
   const allCategories = [...categories];
@@ -55,8 +57,8 @@ export const ProfileForm = ({ profile, categories }: Props) => {
   }
 
   const [name, setName] = useState(profile.name);
-  const [department, setDepartment] = useState<Department>(
-    profile.department ?? "SOFTWARE",
+  const [department, setDepartment] = useState<Department | null>(
+    profile.department,
   );
   const [classNo, setClassNo] = useState(profile.classNo ?? 1);
   const [answerableIds, setAnswerableIds] = useState(
@@ -68,6 +70,9 @@ export const ProfileForm = ({ profile, categories }: Props) => {
   const [techStacks, setTechStacks] = useState(profile.techStacks);
   const [bio, setBio] = useState(profile.bio ?? "");
   const [pending, setPending] = useState(false);
+
+  const departmentLabel =
+    DEPARTMENTS.find((d) => d.value === profile.department)?.label ?? "-";
 
   const answerable = categoryChips(answerableIds, allCategories);
   const interest = categoryChips(interestIds, allCategories);
@@ -81,7 +86,8 @@ export const ProfileForm = ({ profile, categories }: Props) => {
       const result = await saveProfile({
         name,
         bio,
-        ...(isStudent && { department, classNo }),
+        ...(isStudent && { classNo }),
+        ...(isGraduate && department && { department }),
         interestIds,
         answerableIds,
         techStacks,
@@ -116,21 +122,35 @@ export const ProfileForm = ({ profile, categories }: Props) => {
         </div>
       </div>
 
-      {isStudent && (
+      {isGraduate && (
         <div className={styles.selects}>
           <div className={styles.field}>
             <p className={styles.label}>학과</p>
             <SortSelect
               large
               aria-label="학과"
-              options={DEPARTMENTS}
-              defaultValue={department}
-              onChange={(v) => setDepartment(v as Department)}
+              // 아직 학과가 없으면 "선택"부터 보여준다
+              options={
+                department
+                  ? DEPARTMENTS
+                  : [{ label: "선택", value: "" }, ...DEPARTMENTS]
+              }
+              defaultValue={department ?? ""}
+              onChange={(v) => setDepartment((v || null) as Department | null)}
             />
+          </div>
+        </div>
+      )}
+
+      {isStudent && (
+        <div className={styles.selects}>
+          <div className={styles.field}>
+            <p className={styles.label}>학과</p>
+            <p className={styles.staticSelect}>{departmentLabel}</p>
           </div>
           <div className={styles.field}>
             <p className={styles.label}>학년</p>
-            {/* 학년은 백엔드에서 바꿀 수 없어서 보여주기만 한다 */}
+            {/* 학과·학년은 백엔드에서 바꿀 수 없어서 보여주기만 한다 */}
             <p className={styles.staticSelect}>
               {profile.grade ? `${profile.grade}학년` : "-"}
             </p>
