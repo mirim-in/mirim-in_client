@@ -12,10 +12,19 @@ interface Props {
   options: Option[];
   defaultValue?: string;
   onChange?: (value: string) => void;
+  /** 프로필 학과·반 선택처럼 큰 크기 (피그마 "순서" 큰 버전) */
+  large?: boolean;
+  "aria-label"?: string;
 }
 
 // 정렬 드롭다운 (피그마: 질문 목록 "최신순")
-export const SortSelect = ({ options, defaultValue, onChange }: Props) => {
+export const SortSelect = ({
+  options,
+  defaultValue,
+  onChange,
+  large = false,
+  "aria-label": ariaLabel,
+}: Props) => {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState(defaultValue ?? options[0]?.value);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -33,13 +42,17 @@ export const SortSelect = ({ options, defaultValue, onChange }: Props) => {
   const selected = options.find((o) => o.value === value) ?? options[0];
 
   return (
-    <div className={styles.wrap} ref={wrapRef}>
+    <div
+      className={`${styles.wrap} ${large ? styles.large : ""}`}
+      ref={wrapRef}
+    >
       <button
         type="button"
         className={styles.button}
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-label={ariaLabel}
       >
         <span className={styles.label}>{selected?.label}</span>
         <span
