@@ -17,14 +17,12 @@ const REASONS: ReportReason[] = [
   "ETC",
 ];
 
-// POST /api/reports — 본인 글은 불가, 같은 글은 한 번만, 기타(ETC)는 detail 필요
 export const report = async (
   targetType: ReportTarget,
   targetId: number,
   reasons: ReportReason[],
   detail: string,
 ): Promise<{ ok: boolean; error?: string }> => {
-  // 서버 액션은 누구나 호출할 수 있어서 값 검사를 한 번 더 한다
   if (!TARGETS.includes(targetType) || !Number.isInteger(targetId)) {
     return { ok: false, error: "잘못된 요청입니다." };
   }
