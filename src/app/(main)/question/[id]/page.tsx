@@ -9,6 +9,7 @@ import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import { VoteButtons } from "@/components/common/VoteButtons";
 import { AnswerActions } from "@/components/common/AnswerActions";
 import { AnswerPrompt } from "@/components/common/AnswerPrompt";
+import { BookmarkButton } from "@/components/common/BookmarkButton";
 import { MoreButton } from "@/components/common/MoreButton";
 
 interface Author {
@@ -206,6 +207,11 @@ export default async function QuestionDetailPage({
             />
           </div>
           <div className={styles.actionGroupRight}>
+            <BookmarkButton
+              questionId={question.id}
+              initialBookmarked={question.bookmarked}
+              loggedIn={me !== null}
+            />
             <button type="button" className={styles.share} aria-label="공유">
               <Image
                 src="/assets/icon/share.svg"

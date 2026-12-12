@@ -195,3 +195,19 @@ export const uploadQuestionImage = async (
     return { ok: false, error: apiError(err, "사진을 올리지 못했습니다.") };
   }
 };
+
+// PUT·DELETE /api/questions/{questionId}/bookmark
+export const setBookmark = async (questionId: number, bookmarked: boolean) => {
+  try {
+    if (!Number.isInteger(questionId)) return false;
+    if (bookmarked) {
+      await api.put(`/api/questions/${questionId}/bookmark`);
+    } else {
+      await api.delete(`/api/questions/${questionId}/bookmark`);
+    }
+    return true;
+  } catch (err) {
+    console.error("즐겨찾기 에러", err);
+    return false;
+  }
+};

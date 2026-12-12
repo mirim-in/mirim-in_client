@@ -229,6 +229,33 @@
   background-color: var(--green, #007f59);
 }
 
+/* 즐겨찾기 */
+.bookmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: clamp(20px, 1.67vw, 32px);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.bookmarkIcon {
+  display: block;
+  width: 14px;
+  height: 18px;
+  background-color: var(--darkgray, #666);
+  -webkit-mask: url("/assets/icon/bookmark.svg") no-repeat center / 100% 100%;
+  mask: url("/assets/icon/bookmark.svg") no-repeat center / 100% 100%;
+}
+
+.bookmarkIconActive {
+  background-color: var(--green, #007f59);
+  -webkit-mask-image: url("/assets/icon/bookmark-filled.svg");
+  mask-image: url("/assets/icon/bookmark-filled.svg");
+}
+
 .share {
   display: flex;
   width: 18px;
