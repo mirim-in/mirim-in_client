@@ -232,7 +232,7 @@ export default async function QuestionDetailPage({
 
       {/* 답변 */}
       <section className={styles.answers}>
-        <AnswerPrompt questionId={question.id} me={me} />
+        {!question.mine && <AnswerPrompt questionId={question.id} me={me} />}
 
         {answers.length === 0 ? (
           <div className={styles.card}>
