@@ -16,7 +16,7 @@ interface NavPage {
 const NAV_PAGES: NavPage[] = [
   { label: "홈", href: "/" },
   { label: "질문", href: "/question" },
-  { label: "멘토", href: "/mento" },
+  { label: "멘토", href: "/mentor" },
   { label: "FAQ", href: "/faq" },
   { label: "관리자", href: "/admin", isAdmin: true },
 ];
