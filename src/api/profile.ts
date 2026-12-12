@@ -181,7 +181,7 @@ interface Author {
 }
 
 // GET /api/users/{userId}/questions, GET /api/users/me/bookmarks 항목
-interface questionContentData {
+export interface questionContentData {
   id: number;
   title: string;
   preview: string;
@@ -198,7 +198,7 @@ interface questionContentData {
 }
 
 // GET /api/users/{userId}/answers 항목
-interface answerContentData {
+export interface answerContentData {
   answerId: number;
   questionId: number;
   questionTitle: string;
@@ -209,7 +209,7 @@ interface answerContentData {
 }
 
 // 목록 응답 공통 (page는 0부터)
-interface PageResponse<T> {
+export interface PageResponse<T> {
   content: T[];
   page: number;
   size: number;

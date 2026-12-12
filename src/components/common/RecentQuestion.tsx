@@ -5,10 +5,10 @@ import Link from "next/link";
 interface Author {
   id: number;
   name: string;
-  profileImageUrl: string;
+  profileImageUrl: string | null;
   memberTypeLabel: string;
   verified: boolean;
-  departmentLabel: string;
+  departmentLabel: string | null;
   withdrawn: boolean;
 }
 

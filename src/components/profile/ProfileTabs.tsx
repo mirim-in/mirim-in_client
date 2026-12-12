@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { ProfileCategory, ProfileData } from "@/api/profile";
+import { ProfileActivity } from "@/components/profile/ProfileActivity";
 import { ProfileForm } from "@/components/profile/ProfileForm";
 import styles from "@/styles/apps/(profile)/profile/page.module.css";
 
@@ -35,8 +36,12 @@ export const ProfileTabs = ({ profile, categories }: Props) => {
 
       {tab === "기본 정보" ? (
         <ProfileForm profile={profile} categories={categories} />
+      ) : tab === "최근 활동" ? (
+        <div className={styles.card}>
+          <ProfileActivity userId={profile.id} />
+        </div>
       ) : (
-        // 피그마에 아직 디자인이 없다
+        // 즐겨 찾기는 피그마에 아직 디자인이 없다
         <div className={styles.card}>
           <p className={styles.empty}>준비 중이에요.</p>
         </div>
