@@ -25,6 +25,8 @@ export interface ProfileData {
   grade: number | null;
   classNo: number | null;
   bio: string | null;
+  mentorEnabled: boolean;
+  mentorIntro: string | null;
   interests: ProfileCategory[];
   answerables: ProfileCategory[];
   techStacks: string[];

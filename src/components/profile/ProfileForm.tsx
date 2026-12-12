@@ -8,6 +8,7 @@ import {
   type ProfileCategory,
   type ProfileData,
 } from "@/api/profile";
+import { setMentor } from "@/api/mentor";
 import { SortSelect } from "@/components/common/SortSelect";
 import { useToast } from "@/components/common/ToastProvider";
 import { ChipField } from "@/components/profile/ChipField";
@@ -53,6 +54,12 @@ export const ProfileForm = ({ profile, categories }: Props) => {
   // 졸업생: 학과만 고른다
   const isStudent = profile.memberType === "STUDENT";
   const isGraduate = profile.memberType === "GRADUATE";
+  // 멘토는 2학년 이상 재학생, 졸업생, 교직원만 켤 수 있다 (이미 켜져 있으면 끌 수는 있게 보여준다)
+  const canMentor =
+    (isStudent && (profile.grade ?? 0) >= 2) ||
+    isGraduate ||
+    profile.memberType === "TEACHER" ||
+    profile.mentorEnabled;
 
   // 공식 목록에 없는 분야(사용자가 만든 분야)를 이미 골라 뒀을 수도 있어서 합쳐 둔다
   const allCategories = [...categories];
@@ -73,11 +80,16 @@ export const ProfileForm = ({ profile, categories }: Props) => {
   );
   const [techStacks, setTechStacks] = useState(profile.techStacks);
   const [bio, setBio] = useState(profile.bio ?? "");
+  const [mentorEnabled, setMentorEnabled] = useState(profile.mentorEnabled);
+  const [mentorIntro, setMentorIntro] = useState(profile.mentorIntro ?? "");
   const [pending, setPending] = useState(false);
 
   // 저장된 값(profile)과 하나라도 다르면 저장 버튼을 켠다.
   // 저장 후 router.refresh()로 profile이 새 값이 되면 다시 꺼진다
-  const changed =
+  const mentorChanged =
+    mentorEnabled !== profile.mentorEnabled ||
+    mentorIntro !== (profile.mentorIntro ?? "");
+  const profileChanged =
     name !== profile.name ||
     bio !== (profile.bio ?? "") ||
     (isStudent && classNo !== (profile.classNo ?? 1)) ||
@@ -85,6 +97,7 @@ export const ProfileForm = ({ profile, categories }: Props) => {
     !sameItems(answerableIds, profile.answerables.map((c) => c.id)) ||
     !sameItems(interestIds, profile.interests.map((c) => c.id)) ||
     !sameItems(techStacks, profile.techStacks);
+  const changed = profileChanged || mentorChanged;
 
   const departmentLabel =
     DEPARTMENTS.find((d) => d.value === profile.department)?.label ?? "-";
@@ -98,15 +111,22 @@ export const ProfileForm = ({ profile, categories }: Props) => {
     if (!name.trim()) return showToast("이름을 입력해 주세요.");
     setPending(true);
     try {
-      const result = await saveProfile({
-        name,
-        bio,
-        ...(isStudent && { classNo }),
-        ...(isGraduate && department && { department }),
-        interestIds,
-        answerableIds,
-        techStacks,
-      });
+      // 멘토 설정은 엔드포인트가 따로라서, 바뀐 쪽만 저장한다
+      let result: { ok: boolean; error?: string } = { ok: true };
+      if (profileChanged) {
+        result = await saveProfile({
+          name,
+          bio,
+          ...(isStudent && { classNo }),
+          ...(isGraduate && department && { department }),
+          interestIds,
+          answerableIds,
+          techStacks,
+        });
+      }
+      if (result.ok && mentorChanged) {
+        result = await setMentor(mentorEnabled, mentorIntro);
+      }
       showToast(
         result.ok ? "저장되었습니다." : (result.error ?? "저장에 실패했습니다."),
       );
@@ -233,6 +253,34 @@ export const ProfileForm = ({ profile, categories }: Props) => {
           onChange={(e) => setBio(e.target.value)}
         />
       </label>
+
+      {canMentor && (
+        <div className={styles.field}>
+          <p className={styles.label}>멘토 활동</p>
+          <label className={styles.mentorToggle}>
+            <input
+              type="checkbox"
+              className={styles.checkbox}
+              checked={mentorEnabled}
+              onChange={(e) => setMentorEnabled(e.target.checked)}
+            />
+            멘토로 활동하기
+            <span className={styles.hint}>
+              켜면 멘토 페이지에 소개와 답변 가능 분야가 보여요.
+            </span>
+          </label>
+          {mentorEnabled && (
+            <textarea
+              className={`${styles.input} ${styles.mentorIntro}`}
+              value={mentorIntro}
+              maxLength={200}
+              placeholder="어떤 질문에 답해 줄 수 있는지 소개해 주세요. (200자)"
+              aria-label="멘토 소개"
+              onChange={(e) => setMentorIntro(e.target.value)}
+            />
+          )}
+        </div>
+      )}
 
       <div className={styles.submitRow}>
         <button
