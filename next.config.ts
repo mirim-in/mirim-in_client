@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    serverActions: {
+      // 프로필 사진(백엔드 최대 5MB)을 Server Action으로 보낸다. 기본값은 1MB
+      bodySizeLimit: "6mb",
+    },
+  },
   // 모든 페이지 응답에 보안 헤더 추가
   async headers() {
     return [
