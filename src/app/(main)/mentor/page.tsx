@@ -1,5 +1,6 @@
 import Form from "next/form";
 import Image from "next/image";
+import Link from "next/link";
 import { getMentors, type Mentor, type MentorSort } from "@/api/mentor";
 import { getCategories } from "@/api/profile";
 import { QuestionCategory } from "@/components/common/QuestionCategory";
@@ -15,7 +16,7 @@ const SORT_OPTIONS: { label: string; value: MentorSort }[] = [
 ];
 
 const MentorCard = ({ mentor }: { mentor: Mentor }) => (
-  <article className={styles.card}>
+  <Link href={`/profile/${mentor.id}`} className={styles.card}>
     <div className={styles.cardTop}>
       <div className={styles.user}>
         <div
@@ -57,7 +58,7 @@ const MentorCard = ({ mentor }: { mentor: Mentor }) => (
         ))}
       </div>
     )}
-  </article>
+  </Link>
 );
 
 export default async function MentorPage({

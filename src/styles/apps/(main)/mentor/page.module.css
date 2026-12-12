@@ -20,6 +20,10 @@
   background: var(--fff, #fff);
 }
 
+.card:hover {
+  border-color: var(--green, #007f59);
+}
+
 .cardTop {
   display: flex;
   flex-direction: column;
