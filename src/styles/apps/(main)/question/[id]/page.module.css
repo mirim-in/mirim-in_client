@@ -173,7 +173,12 @@
 .actionGroupRight {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 16px;
+}
+
+/* 즐겨찾기 옆에 붙도록 점 3개의 왼쪽 여백을 뺀다 */
+.actionGroupRight .more {
+  padding-left: 0;
 }
 
 .pill {
@@ -234,7 +239,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: clamp(20px, 1.67vw, 32px);
   padding: 0;
   border: none;
   background: none;
