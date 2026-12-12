@@ -20,14 +20,20 @@ export interface ProfileData {
   email: string;
   profileImageUrl: string | null;
   memberType: "GENERAL" | "STUDENT" | "GRADUATE" | "TEACHER";
+  memberTypeLabel: string;
   verified: boolean;
   department: Department | null;
+  departmentLabel: string | null;
   grade: number | null;
   classNo: number | null;
   bio: string | null;
+  mentorEnabled: boolean;
+  mentorIntro: string | null;
   interests: ProfileCategory[];
   answerables: ProfileCategory[];
   techStacks: string[];
+  // 내 프로필이면 true (email도 내 프로필에서만 온다)
+  mine: boolean;
   stats: {
     questionCount: number;
     answerCount: number;

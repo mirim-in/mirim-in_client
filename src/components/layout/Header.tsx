@@ -35,7 +35,12 @@ export const Header = ({ user }: headerProps) => {
           </div>
         </div>
         <div className={styles.user}>
-          <div className={styles.userWrap}>
+          {/* 로그인했으면 내 프로필, 아니면 로그인으로 */}
+          <Link
+            href={user ? "/profile" : "/login"}
+            className={styles.userWrap}
+            aria-label={user ? "내 프로필" : "로그인"}
+          >
             <div className={styles.userInfo}>
               {user ? (
                 <>
@@ -61,20 +66,16 @@ export const Header = ({ user }: headerProps) => {
                   <p className={styles.userEmail}>{user.email}</p>
                 </>
               ) : (
-                <Link
-                  href="/login"
-                  style={{
-                    textDecoration: "none",
-                    color: "var(--darkgray, #666)",
-                  }}
+                <span
+                  style={{ color: "var(--darkgray, #666)" }}
                   className={styles.userName}
                 >
                   로그인
-                </Link>
+                </span>
               )}
             </div>
             <div className={styles.userProfile}></div>
-          </div>
+          </Link>
         </div>
       </div>
       <PageNav isAdmin={user?.role === "ADMIN"} />

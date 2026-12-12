@@ -7,9 +7,15 @@ interface Props {
   categories: { id: number; name: string }[];
   current?: number; // 선택된 categoryId, 없으면 "전체"
   className?: string;
+  basePath?: string; // 목록 페이지 주소 (기본 /question, 멘토는 /mentor)
 }
 
-export const QuestionCategory = ({ categories, current, className }: Props) => {
+export const QuestionCategory = ({
+  categories,
+  current,
+  className,
+  basePath = "/question",
+}: Props) => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -27,7 +33,7 @@ export const QuestionCategory = ({ categories, current, className }: Props) => {
         if (i === 0) params.delete("categoryId");
         else params.set("categoryId", String(categories[i - 1].id));
         params.delete("page"); // 카테고리를 바꾸면 1페이지부터
-        router.push(`/question?${params}`);
+        router.push(`${basePath}?${params}`);
       }}
     />
   );
