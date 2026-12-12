@@ -14,7 +14,6 @@ const getMe = async (): Promise<Me | null> => {
   }
 };
 
-// 프로필은 오른쪽 사이드바 없이 넓게 쓴다
 export default async function ProfileLayout({
   children,
 }: {

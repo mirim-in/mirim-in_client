@@ -173,7 +173,7 @@
 .actionGroupRight {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 32px;
 }
 
 /* 즐겨찾기 옆에 붙도록 점 3개의 왼쪽 여백을 뺀다 */

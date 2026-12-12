@@ -25,15 +25,12 @@ type Loaded =
 // "2026-09-22T..." → "26.09.22"
 const formatDate = (date: string) => date.slice(2, 10).split("-").join(".");
 
-// 프로필 > 최근 활동: 내가 쓴 질문 / 답변 목록
-// (피그마에 디자인이 없어서 프로필 기본 정보와 비슷하게 만들었다)
 export const ProfileActivity = ({ userId }: { userId: number }) => {
   const [kind, setKind] = useState<Kind>("질문");
   const [page, setPage] = useState(0);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
 
   useEffect(() => {
-    // 탭을 빠르게 바꿨을 때 늦게 도착한 이전 응답이 덮어쓰지 않도록
     let cancelled = false;
     (async () => {
       const result: Loaded =
