@@ -176,6 +176,11 @@
   gap: 32px;
 }
 
+/* 즐겨찾기 옆에 붙도록 점 3개의 왼쪽 여백을 뺀다 */
+.actionGroupRight .more {
+  padding-left: 0;
+}
+
 .pill {
   display: flex;
   align-items: center;
@@ -229,16 +234,30 @@
   background-color: var(--green, #007f59);
 }
 
-.share {
+/* 즐겨찾기 */
+.bookmark {
   display: flex;
-  width: 18px;
-  height: 14px;
   align-items: center;
   justify-content: center;
   padding: 0;
   border: none;
   background: none;
   cursor: pointer;
+}
+
+.bookmarkIcon {
+  display: block;
+  width: 14px;
+  height: 18px;
+  background-color: var(--darkgray, #666);
+  -webkit-mask: url("/assets/icon/bookmark.svg") no-repeat center / 100% 100%;
+  mask: url("/assets/icon/bookmark.svg") no-repeat center / 100% 100%;
+}
+
+.bookmarkIconActive {
+  background-color: var(--green, #007f59);
+  -webkit-mask-image: url("/assets/icon/bookmark-filled.svg");
+  mask-image: url("/assets/icon/bookmark-filled.svg");
 }
 
 .more {

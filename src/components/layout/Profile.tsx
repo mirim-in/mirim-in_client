@@ -86,7 +86,7 @@ export const Profile = ({
           </div>
         </div>
 
-        <Link href="/question" className={styles.questionWrap}>
+        <Link href="/question/write" className={styles.questionWrap}>
           <div className={styles.questionTextWrap}>
             <div className={styles.questionIcon}></div>
             <p className={styles.questionText}>질문하기</p>

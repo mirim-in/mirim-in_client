@@ -50,6 +50,11 @@
   cursor: pointer;
 }
 
+/* 삭제하기 */
+.danger {
+  color: #e5484d;
+}
+
 .menuItem:hover {
   background: var(--gray, #f8f7f7);
 }

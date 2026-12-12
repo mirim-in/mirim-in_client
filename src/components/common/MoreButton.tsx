@@ -154,7 +154,7 @@ export const MoreButton = ({
           <button
             type="button"
             role="menuitem"
-            className={styles.menuItem}
+            className={`${styles.menuItem} ${mine ? styles.danger : ""}`}
             onClick={
               mine
                 ? () => {

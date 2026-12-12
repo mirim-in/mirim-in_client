@@ -1,0 +1,227 @@
+/* 프로필 > 기본 정보 */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 1.67vw, 32px);
+  padding: clamp(24px, 2.08vw, 40px);
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 24px;
+  background: var(--fff, #fff);
+}
+
+/* 이름 · 이메일 (피그마에서 두 칸 합쳐 1000px) */
+.row {
+  display: flex;
+  max-width: 1000px;
+  gap: clamp(16px, 1.25vw, 24px);
+}
+
+.row > .field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(10px, 0.83vw, 16px);
+}
+
+/* R_16 */
+.label {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* R_20 회색 입력칸 */
+.input {
+  width: 100%;
+  padding: clamp(12px, 0.83vw, 16px) clamp(16px, 1.25vw, 24px);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--gray, #f8f7f7);
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 400;
+  line-height: 1.2;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--green, #007f59);
+}
+
+.readOnly {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+/* 학과 · 학년 · 반 */
+.selects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: clamp(16px, 1.25vw, 24px);
+}
+
+.selects > .field {
+  align-items: flex-start;
+}
+
+/* 바꿀 수 없는 학년: 드롭다운과 같은 모양, 화살표 없이 */
+.staticSelect {
+  padding: clamp(10px, 0.83vw, 16px) clamp(16px, 1.25vw, 24px);
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 1000px;
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* 답변 가능 분야 · 관심 분야 · 기술 스택 */
+.chipRow {
+  display: flex;
+  gap: clamp(20px, 1.67vw, 32px);
+}
+
+.chipRow > .field {
+  flex: 1 1 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* B_cartegory, R_18 */
+.chip {
+  display: flex;
+  height: clamp(34px, 2.19vw, 42px);
+  padding: 0 clamp(12px, 0.83vw, 16px);
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  border-radius: 1000px;
+  background: var(--gray, #f8f7f7);
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(14px, 0.94vw, 18px);
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* 누르면 빠진다는 걸 마우스를 올렸을 때 알려준다 */
+.chip:not(.addChip):hover,
+.chip:not(.addChip):focus-visible {
+  background: #f1f1f1;
+}
+
+.chip:not(.addChip):hover::after,
+.chip:not(.addChip):focus-visible::after {
+  content: "×";
+  color: var(--darkgray, #666);
+}
+
+.addChip {
+  color: var(--30, rgba(0, 0, 0, 0.3));
+}
+
+.addWrap {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  min-width: 100%;
+  max-height: 280px;
+  margin: 0;
+  padding: 4px;
+  flex-direction: column;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 12px;
+  background: var(--fff, #fff);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.menuItem {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menuItem:hover {
+  background: var(--gray, #f8f7f7);
+}
+
+.chipInput {
+  width: 140px;
+  height: clamp(34px, 2.19vw, 42px);
+  padding: 0 clamp(12px, 0.83vw, 16px);
+  border: 1px solid var(--green, #007f59);
+  border-radius: 1000px;
+  font-family: "Noto Sans KR";
+  font-size: clamp(14px, 0.94vw, 18px);
+  outline: none;
+}
+
+.submitRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* M_20 */
+.submit {
+  padding: clamp(12px, 0.83vw, 16px) clamp(28px, 2.08vw, 40px);
+  border: none;
+  border-radius: 1000px;
+  background: var(--green, #007f59);
+  color: var(--fff, #fff);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+/* 바뀐 게 없으면 회색 */
+.submit:disabled {
+  background: var(--gray, #f8f7f7);
+  color: var(--30, rgba(0, 0, 0, 0.3));
+  cursor: default;
+}

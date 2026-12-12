@@ -9,6 +9,7 @@ import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import { VoteButtons } from "@/components/common/VoteButtons";
 import { AnswerActions } from "@/components/common/AnswerActions";
 import { AnswerPrompt } from "@/components/common/AnswerPrompt";
+import { BookmarkButton } from "@/components/common/BookmarkButton";
 import { MoreButton } from "@/components/common/MoreButton";
 
 interface Author {
@@ -206,14 +207,11 @@ export default async function QuestionDetailPage({
             />
           </div>
           <div className={styles.actionGroupRight}>
-            <button type="button" className={styles.share} aria-label="공유">
-              <Image
-                src="/assets/icon/share.svg"
-                alt=""
-                width={3.28576}
-                height={3.00002}
-              />
-            </button>
+            <BookmarkButton
+              questionId={question.id}
+              initialBookmarked={question.bookmarked}
+              loggedIn={me !== null}
+            />
             <MoreButton
               targetType="QUESTION"
               targetId={question.id}
@@ -232,7 +230,7 @@ export default async function QuestionDetailPage({
 
       {/* 답변 */}
       <section className={styles.answers}>
-        <AnswerPrompt questionId={question.id} me={me} />
+        {!question.mine && <AnswerPrompt questionId={question.id} me={me} />}
 
         {answers.length === 0 ? (
           <div className={styles.card}>

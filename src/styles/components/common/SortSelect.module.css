@@ -79,3 +79,29 @@
 .optionActive {
   color: var(--green, #007f59);
 }
+
+/* 큰 크기 (프로필 학과·반): R_20, 화살표도 피그마의 굵은 화살표 */
+.large .button {
+  width: auto;
+  gap: clamp(10px, 0.83vw, 16px);
+  padding: clamp(10px, 0.83vw, 16px) clamp(16px, 1.25vw, 24px);
+  border-radius: 1000px;
+}
+
+.large .label,
+.large .option {
+  font-size: clamp(16px, 1.04vw, 20px);
+}
+
+.large .chevron {
+  width: 6px;
+  height: 12px;
+  background-image: url("/assets/icon/chevron-select.svg");
+}
+
+.large .menu {
+  left: 0;
+  right: auto;
+  max-height: 320px;
+  overflow-y: auto;
+}
