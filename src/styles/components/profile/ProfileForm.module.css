@@ -219,7 +219,9 @@
   cursor: pointer;
 }
 
+/* 바뀐 게 없으면 회색 */
 .submit:disabled {
-  opacity: 0.6;
+  background: var(--gray, #f8f7f7);
+  color: var(--30, rgba(0, 0, 0, 0.3));
   cursor: default;
 }

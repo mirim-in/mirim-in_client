@@ -31,6 +31,10 @@ interface Props {
   categories: ProfileCategory[];
 }
 
+// 순서와 상관없이 같은 목록인지
+const sameItems = <T,>(a: T[], b: T[]) =>
+  a.length === b.length && a.every((x) => b.includes(x));
+
 // 고른 분야 칩 + 아직 안 고른 분야 목록
 const categoryChips = (ids: number[], all: ProfileCategory[]) => ({
   chips: ids.map((id) => ({
@@ -71,6 +75,17 @@ export const ProfileForm = ({ profile, categories }: Props) => {
   const [bio, setBio] = useState(profile.bio ?? "");
   const [pending, setPending] = useState(false);
 
+  // 저장된 값(profile)과 하나라도 다르면 저장 버튼을 켠다.
+  // 저장 후 router.refresh()로 profile이 새 값이 되면 다시 꺼진다
+  const changed =
+    name !== profile.name ||
+    bio !== (profile.bio ?? "") ||
+    (isStudent && classNo !== (profile.classNo ?? 1)) ||
+    (isGraduate && department !== profile.department) ||
+    !sameItems(answerableIds, profile.answerables.map((c) => c.id)) ||
+    !sameItems(interestIds, profile.interests.map((c) => c.id)) ||
+    !sameItems(techStacks, profile.techStacks);
+
   const departmentLabel =
     DEPARTMENTS.find((d) => d.value === profile.department)?.label ?? "-";
 
@@ -79,7 +94,7 @@ export const ProfileForm = ({ profile, categories }: Props) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pending) return;
+    if (pending || !changed) return;
     if (!name.trim()) return showToast("이름을 입력해 주세요.");
     setPending(true);
     try {
@@ -220,7 +235,11 @@ export const ProfileForm = ({ profile, categories }: Props) => {
       </label>
 
       <div className={styles.submitRow}>
-        <button type="submit" className={styles.submit} disabled={pending}>
+        <button
+          type="submit"
+          className={styles.submit}
+          disabled={pending || !changed}
+        >
           {pending ? "저장 중..." : "저장"}
         </button>
       </div>
