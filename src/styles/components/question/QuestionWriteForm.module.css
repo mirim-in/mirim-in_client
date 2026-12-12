@@ -1,0 +1,313 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 1.67vw, 32px);
+  padding: clamp(24px, 2.08vw, 40px);
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 24px;
+  background: var(--fff, #fff);
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(10px, 0.83vw, 16px);
+}
+
+/* M_20 */
+.label {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* R_20 회색 입력칸 */
+.input {
+  width: 100%;
+  padding: clamp(12px, 0.83vw, 16px) clamp(16px, 1.25vw, 24px);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--gray, #f8f7f7);
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 400;
+  line-height: 1.2;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--30, rgba(0, 0, 0, 0.3));
+}
+
+.input:focus {
+  border-color: var(--green, #007f59);
+}
+
+.textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* B_cartegory, R_18 */
+.chip {
+  display: flex;
+  height: clamp(34px, 2.19vw, 42px);
+  padding: 0 clamp(12px, 0.83vw, 16px);
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  border-radius: 1000px;
+  background: var(--gray, #f8f7f7);
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(14px, 0.94vw, 18px);
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chipOn {
+  background: var(--light-green, #e6f1e9);
+  color: var(--green, #007f59);
+}
+
+.addChip {
+  color: var(--30, rgba(0, 0, 0, 0.3));
+}
+
+.chipInput {
+  height: clamp(34px, 2.19vw, 42px);
+  width: 160px;
+  padding: 0 clamp(12px, 0.83vw, 16px);
+  border: 1px solid var(--green, #007f59);
+  border-radius: 1000px;
+  outline: none;
+  font-family: "Noto Sans KR";
+  font-size: clamp(14px, 0.94vw, 18px);
+}
+
+/* 사진 */
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.attach,
+.thumb {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+}
+
+.attach {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 4px;
+  border: 1.5px solid var(--10, rgba(0, 0, 0, 0.1));
+  background: transparent;
+  color: var(--30, rgba(0, 0, 0, 0.3));
+  font-family: "Noto Sans KR";
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.attach:disabled {
+  cursor: default;
+}
+
+.thumb {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbRemove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 익명 */
+.anonRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.anon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.checkbox {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 8px;
+  background: #fff center / 14px no-repeat;
+  cursor: pointer;
+}
+
+.checkbox:checked {
+  border-color: var(--green, #007f59);
+  background-color: var(--green, #007f59);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2 7.5l3.2 3L12 3.5' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* L_14 */
+.note {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-weight: 350;
+  line-height: 1.2;
+}
+
+/* 아래 버튼 줄 */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ghost,
+.submit {
+  padding: clamp(12px, 0.83vw, 16px) clamp(28px, 2.08vw, 40px);
+  border: none;
+  border-radius: 1000px;
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.ghost {
+  background: var(--gray, #f8f7f7);
+  color: var(--darkgray, #666);
+  font-weight: 400;
+}
+
+.submit {
+  background: var(--green, #007f59);
+  color: #fff;
+  font-weight: 500;
+}
+
+.ghost:disabled,
+.submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* 임시 보관함 목록 */
+.draftWrap {
+  position: relative;
+}
+
+.draftMenu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  width: 360px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.draftEmpty {
+  padding: 16px;
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: 14px;
+}
+
+.draftItem {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  font-family: "Noto Sans KR";
+  cursor: pointer;
+}
+
+.draftItem:hover {
+  background: var(--gray, #f8f7f7);
+}
+
+.draftTitle {
+  overflow: hidden;
+  color: var(--000, #000);
+  font-size: 16px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.draftPreview {
+  overflow: hidden;
+  color: var(--darkgray, #666);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

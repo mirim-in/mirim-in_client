@@ -1,0 +1,36 @@
+/* 질문 작성 (피그마 Write_Question 279:6914) — 사이드바 없이 가로 1520px */
+.wrap {
+  display: flex;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: clamp(40px, 4.17vw, 80px) clamp(140px, 10.42vw, 200px)
+    clamp(80px, 8.33vw, 160px);
+  flex-direction: column;
+  gap: clamp(24px, 2.08vw, 40px);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 0.83vw, 16px);
+}
+
+/* M_28 */
+.title {
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(22px, 1.46vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* R_20 */
+.sub {
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(15px, 1.04vw, 20px);
+  font-weight: 400;
+  line-height: 1.2;
+}
