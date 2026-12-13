@@ -214,3 +214,40 @@ export const setBookmark = async (questionId: number, bookmarked: boolean) => {
     return false;
   }
 };
+
+// GET /api/questions/similar 항목 (필요한 것만)
+export interface SimilarQuestion {
+  id: number;
+  title: string;
+  status: "DRAFT" | "OPEN" | "RESOLVED";
+  answerCount: number;
+}
+
+// 질문을 쓰는 동안 제목(2자 이상)·카테고리로 비슷한 기존 질문을 찾는다. 실패하면 빈 목록
+export const getSimilarQuestions = async (
+  title: string,
+  categoryIds: number[],
+  excludeId?: number,
+): Promise<SimilarQuestion[]> => {
+  const text = title.trim().slice(0, 200);
+  if (text.length < 2) return [];
+  try {
+    const { data } = await api.get<SimilarQuestion[]>(
+      "/api/questions/similar",
+      {
+        params: {
+          title: text,
+          categoryIds: categoryIds.filter(Number.isInteger),
+          excludeId: Number.isInteger(excludeId) ? excludeId : undefined,
+          size: 5,
+        },
+        // Spring은 categoryIds=1&categoryIds=2 꼴로 받는다
+        paramsSerializer: { indexes: null },
+      },
+    );
+    return data;
+  } catch (err) {
+    console.error("유사 질문 에러:", err);
+    return [];
+  }
+};
