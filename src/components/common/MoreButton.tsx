@@ -6,16 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { report, type ReportReason, type ReportTarget } from "@/api/report";
 import pageStyles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import styles from "@/styles/components/common/MoreButton.module.css";
+import { REPORT_REASON_LABEL, REPORT_REASONS } from "@/constants/report";
 import { useToast } from "@/components/common/ToastProvider";
-
-const REASONS: { value: ReportReason; label: string }[] = [
-  { value: "SLANDER", label: "비방" },
-  { value: "PROFANITY", label: "욕설" },
-  { value: "RUDE", label: "무례한 표현" },
-  { value: "OBSCENE", label: "음란성" },
-  { value: "ADVERTISEMENT", label: "광고" },
-  { value: "ETC", label: "기타" },
-];
 
 const TARGET_LABEL: Record<ReportTarget, string> = {
   QUESTION: "질문",
@@ -277,14 +269,14 @@ export const MoreButton = ({
             </p>
 
             <div className={styles.reasons}>
-              {REASONS.map((r) => (
-                <label key={r.value} className={styles.reason}>
+              {REPORT_REASONS.map((r) => (
+                <label key={r} className={styles.reason}>
                   <input
                     type="checkbox"
-                    checked={reasons.includes(r.value)}
-                    onChange={() => toggleReason(r.value)}
+                    checked={reasons.includes(r)}
+                    onChange={() => toggleReason(r)}
                   />
-                  {r.label}
+                  {REPORT_REASON_LABEL[r]}
                 </label>
               ))}
             </div>
