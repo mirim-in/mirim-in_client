@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isAxiosError } from "axios";
 import { api, getAccessToken } from "@/api/axios";
+import { deleteQuestionByAdmin } from "@/api/admin";
 import { deleteQuestion } from "@/api/question";
 import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
@@ -64,6 +65,7 @@ interface Answer {
 interface Me {
   name: string;
   verified: boolean;
+  role?: "USER" | "ADMIN";
 }
 
 // 로그인했으면 토큰이 함께 가서 mine·curious 같은 값이 내 기준으로 온다
@@ -159,6 +161,8 @@ export default async function QuestionDetailPage({
     getMe(),
   ]);
   if (!question) notFound();
+  // 관리자는 남의 질문·답변·댓글도 더보기에서 바로 지울 수 있다
+  const isAdmin = me?.role === "ADMIN";
 
   const resolved = question.status.toLowerCase() === "resolved";
   // 내 질문이고 아직 채택한 답변이 없으면 남의 답변에 채택 버튼을 단다
@@ -247,6 +251,11 @@ export default async function QuestionDetailPage({
                   ? deleteQuestion.bind(null, question.id)
                   : undefined
               }
+              adminDelete={
+                isAdmin && !question.mine
+                  ? deleteQuestionByAdmin.bind(null, question.id)
+                  : undefined
+              }
               redirectTo="/question"
               editHref={
                 question.mine
@@ -328,6 +337,7 @@ export default async function QuestionDetailPage({
                     mine={a.mine}
                     accepted={a.accepted}
                     loggedIn={me !== null}
+                    admin={isAdmin}
                     vote={
                       <VoteButtons
                         answerId={a.id}

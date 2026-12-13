@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
+import { deleteAnswerByAdmin, deleteCommentByAdmin } from "@/api/admin";
 import { deleteAnswer, updateAnswer } from "@/api/answer";
 import {
   addAnswerComment,
@@ -24,6 +25,8 @@ interface Props {
   mine: boolean;
   accepted: boolean;
   loggedIn: boolean;
+  /** 관리자면 남의 답변·댓글도 그 자리에서 지울 수 있다 */
+  admin?: boolean;
   vote: React.ReactNode;
 }
 
@@ -47,6 +50,7 @@ export const AnswerActions = ({
   mine,
   accepted,
   loggedIn,
+  admin = false,
   vote,
 }: Props) => {
   const router = useRouter();
@@ -128,8 +132,10 @@ export const AnswerActions = ({
     showToast("댓글을 수정했어요.");
   };
 
-  const remove = async (commentId: number) => {
-    const result = await deleteComment(commentId);
+  const remove = async (commentId: number, byAdmin = false) => {
+    const result = await (byAdmin
+      ? deleteCommentByAdmin(commentId)
+      : deleteComment(commentId));
     if (result.ok) {
       setComments((prev) => prev?.filter((c) => c.id !== commentId) ?? null);
     }
@@ -204,6 +210,9 @@ export const AnswerActions = ({
               ? () => deleteAnswer(questionId, answerId)
               : undefined
           }
+          adminDelete={
+            admin && !mine ? () => deleteAnswerByAdmin(answerId) : undefined
+          }
         />
       </div>
 
@@ -244,6 +253,11 @@ export const AnswerActions = ({
                           setEditingCommentId(c.id);
                         }}
                         onDelete={() => remove(c.id)}
+                        adminDelete={
+                          admin && !c.mine
+                            ? () => remove(c.id, true)
+                            : undefined
+                        }
                         small
                       />
                     </div>

@@ -35,6 +35,8 @@ interface Props {
   /** 내 글 수정 — 질문처럼 다른 화면에서 고치면 editHref, 그 자리에서 고치면 onEdit */
   editHref?: string;
   onEdit?: () => void;
+  /** 관리자가 남의 글을 지우는 함수 — 있으면 신고하기 아래에 "삭제하기"가 붙는다 */
+  adminDelete?: () => Promise<{ ok: boolean; error?: string }>;
   /** 댓글처럼 작은 글에 쓰는 작고 연한 버튼 */
   small?: boolean;
 }
@@ -49,6 +51,7 @@ export const MoreButton = ({
   redirectTo,
   editHref,
   onEdit,
+  adminDelete,
   small = false,
 }: Props) => {
   const router = useRouter();
@@ -113,11 +116,12 @@ export const MoreButton = ({
   };
 
   const handleDelete = async () => {
-    if (!onDelete || pending) return;
+    const remove = mine ? onDelete : adminDelete;
+    if (!remove || pending) return;
     setPending(true);
     let result: { ok: boolean; error?: string };
     try {
-      result = await onDelete();
+      result = await remove();
     } catch {
       result = { ok: false };
     }
@@ -130,6 +134,7 @@ export const MoreButton = ({
     );
     // 뒤로 가기로 지운 글에 돌아오지 않도록 replace
     if (result.ok && redirectTo) router.replace(redirectTo);
+    else if (result.ok) router.refresh();
   };
 
   return (
@@ -187,6 +192,19 @@ export const MoreButton = ({
               {mine ? "삭제하기" : "신고하기"}
             </button>
           )}
+          {!mine && adminDelete && (
+            <button
+              type="button"
+              role="menuitem"
+              className={`${styles.menuItem} ${styles.danger}`}
+              onClick={() => {
+                setMenuOpen(false);
+                setDeleteOpen(true);
+              }}
+            >
+              삭제하기
+            </button>
+          )}
         </div>
       )}
 
@@ -208,7 +226,11 @@ export const MoreButton = ({
             >
               {TARGET_LABEL[targetType]}을 삭제할까요?
             </p>
-            <p className={styles.sub}>삭제하면 되돌릴 수 없어요.</p>
+            <p className={styles.sub}>
+              {mine
+                ? "삭제하면 되돌릴 수 없어요."
+                : "관리자 권한으로 삭제해요. 삭제하면 되돌릴 수 없어요."}
+            </p>
             <div className={styles.buttons}>
               <button
                 type="button"
