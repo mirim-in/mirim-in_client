@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isAxiosError } from "axios";
-import { deleteAnswer } from "@/api/answer";
 import { api, getAccessToken } from "@/api/axios";
 import { deleteQuestion } from "@/api/question";
 import { CuriousButton } from "@/components/common/CuriousButton";
@@ -321,10 +320,13 @@ export default async function QuestionDetailPage({
                 )}
 
                 <div className={styles.answerBody}>
-                  <p className={styles.content}>{a.content}</p>
-                  <p className={styles.date}>{formatDate(a.createdAt)}</p>
                   <AnswerActions
+                    questionId={question.id}
                     answerId={a.id}
+                    content={a.content}
+                    createdAt={a.createdAt}
+                    mine={a.mine}
+                    accepted={a.accepted}
                     loggedIn={me !== null}
                     vote={
                       <VoteButtons
@@ -333,20 +335,6 @@ export default async function QuestionDetailPage({
                         initialLikeCount={a.likeCount}
                         mine={a.mine}
                         loggedIn={me !== null}
-                      />
-                    }
-                    more={
-                      <MoreButton
-                        targetType="ANSWER"
-                        targetId={a.id}
-                        mine={a.mine}
-                        loggedIn={me !== null}
-                        // 채택된 답변은 작성자가 삭제할 수 없다
-                        onDelete={
-                          a.mine && !a.accepted
-                            ? deleteAnswer.bind(null, question.id, a.id)
-                            : undefined
-                        }
                       />
                     }
                   />
