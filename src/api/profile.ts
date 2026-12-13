@@ -270,3 +270,89 @@ export const getBookmarks = async (
     return null;
   }
 };
+
+// GET /api/users/me/points 항목 (최근 순). 누적 포인트는 /api/users/me 의 point
+export interface PointHistory {
+  id: number;
+  amount: number;
+  reason:
+    | "QUESTION_CREATED"
+    | "ANSWER_CREATED"
+    | "ANSWER_ACCEPTED"
+    | "QUESTION_DELETED"
+    | "ANSWER_DELETED"
+    | "ADMIN_ADJUSTED";
+  reasonLabel: string;
+  referenceId: number | null;
+  memo: string | null;
+  createdAt: string;
+}
+
+export const getMyPoints = async (
+  page = 0,
+): Promise<PageResponse<PointHistory> | null> => {
+  try {
+    const { data } = await api.get<PageResponse<PointHistory>>(
+      "/api/users/me/points",
+      { params: { page, size: 20 } },
+    );
+    return data;
+  } catch (err) {
+    console.error("포인트 내역 에러:", err);
+    return null;
+  }
+};
+
+export type MemberType = ProfileData["memberType"];
+
+// GET /api/users/me/verification-requests 항목 (최근 신청 순)
+export interface MyVerification {
+  id: number;
+  requestedType: MemberType;
+  requestedTypeLabel: string;
+  message: string | null;
+  status: "PENDING" | "APPROVED" | "REJECTED";
+  rejectReason: string | null;
+  createdAt: string;
+  reviewedAt: string | null;
+}
+
+export const getMyVerifications = async (): Promise<
+  MyVerification[] | null
+> => {
+  try {
+    const { data } = await api.get<MyVerification[]>(
+      "/api/users/me/verification-requests",
+    );
+    return data;
+  } catch (err) {
+    console.error("미림인 승인 신청 내역 에러:", err);
+    return null;
+  }
+};
+
+const REQUEST_TYPES: MemberType[] = ["STUDENT", "GRADUATE", "TEACHER"];
+
+// POST /api/users/me/verification-requests — 심사 중인 신청은 하나만
+export const requestVerification = async (
+  requestedType: MemberType,
+  message: string,
+): Promise<Result> => {
+  if (!REQUEST_TYPES.includes(requestedType)) {
+    return { ok: false, error: "신청할 유형을 골라 주세요." };
+  }
+  const text = message.trim();
+  if (text.length > 500) {
+    return { ok: false, error: "남길 말은 500자까지 쓸 수 있어요." };
+  }
+  try {
+    await api.post("/api/users/me/verification-requests", {
+      requestedType,
+      message: text || undefined,
+    });
+    return { ok: true };
+  } catch (err) {
+    console.error("미림인 승인 신청 에러:", err);
+    return { ok: false, error: errorMessage(err, "신청하지 못했어요.") };
+  }
+};
