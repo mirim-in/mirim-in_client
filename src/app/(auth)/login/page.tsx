@@ -71,9 +71,6 @@ export default function LoginPage() {
             회원가입
           </Link>
         </div>
-        <Link href="/password-reset" className={styles.findPassword}>
-          비밀번호를 잊으셨나요?
-        </Link>
       </div>
     </>
   );
