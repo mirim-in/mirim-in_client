@@ -61,3 +61,28 @@ export const deleteAnswer = async (
   revalidatePath(`/question/${questionId}`);
   return { ok: true };
 };
+
+// POST /api/answers/{answerId}/accept — 질문 작성자만, 질문당 한 번, 본인 답변은 안 된다
+export const acceptAnswer = async (
+  questionId: number,
+  answerId: number,
+): Promise<{ ok: boolean; error?: string }> => {
+  if (!Number.isInteger(questionId) || !Number.isInteger(answerId)) {
+    return { ok: false, error: "잘못된 요청입니다." };
+  }
+  try {
+    await api.post(`/api/answers/${answerId}/accept`);
+  } catch (err) {
+    console.error("답변 채택 에러", err);
+    if (isAxiosError(err) && err.response?.status === 401) {
+      return { ok: false, error: "로그인이 필요합니다." };
+    }
+    const message = isAxiosError(err) ? err.response?.data?.message : null;
+    return {
+      ok: false,
+      error: typeof message === "string" ? message : "채택에 실패했습니다.",
+    };
+  }
+  revalidatePath(`/question/${questionId}`);
+  return { ok: true };
+};

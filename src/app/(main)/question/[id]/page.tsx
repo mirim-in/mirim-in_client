@@ -9,6 +9,7 @@ import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import { VoteButtons } from "@/components/common/VoteButtons";
 import { AnswerActions } from "@/components/common/AnswerActions";
+import { AcceptButton } from "@/components/common/AcceptButton";
 import { AnswerPrompt } from "@/components/common/AnswerPrompt";
 import { BookmarkButton } from "@/components/common/BookmarkButton";
 import { MoreButton } from "@/components/common/MoreButton";
@@ -161,6 +162,9 @@ export default async function QuestionDetailPage({
   if (!question) notFound();
 
   const resolved = question.status.toLowerCase() === "resolved";
+  // 내 질문이고 아직 채택한 답변이 없으면 남의 답변에 채택 버튼을 단다
+  const canAccept =
+    question.mine && !resolved && !answers.some((a) => a.accepted);
 
   return (
     <div className={styles.wrap}>
@@ -294,7 +298,7 @@ export default async function QuestionDetailPage({
                   />
                 </AuthorLink>
 
-                {a.accepted && (
+                {a.accepted ? (
                   <span className={styles.accepted}>
                     채택된 답변
                     <Image
@@ -304,6 +308,11 @@ export default async function QuestionDetailPage({
                       height={10}
                     />
                   </span>
+                ) : (
+                  canAccept &&
+                  !a.mine && (
+                    <AcceptButton questionId={question.id} answerId={a.id} />
+                  )
                 )}
 
                 <div className={styles.answerBody}>
