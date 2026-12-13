@@ -1,13 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isAxiosError } from "axios";
-import { deleteAnswer } from "@/api/answer";
 import { api, getAccessToken } from "@/api/axios";
 import { deleteQuestion } from "@/api/question";
 import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
 import { VoteButtons } from "@/components/common/VoteButtons";
 import { AnswerActions } from "@/components/common/AnswerActions";
+import { AcceptButton } from "@/components/common/AcceptButton";
 import { AnswerPrompt } from "@/components/common/AnswerPrompt";
 import { BookmarkButton } from "@/components/common/BookmarkButton";
 import { MoreButton } from "@/components/common/MoreButton";
@@ -126,6 +127,24 @@ const VerifiedBadge = ({ author }: { author: Author | null }) =>
 const authorName = (author: Author | null) =>
   author === null ? "익명" : author.withdrawn ? "탈퇴한 사용자" : author.name;
 
+// 익명·탈퇴한 사용자는 프로필로 가지 않는다
+const AuthorLink = ({
+  author,
+  className,
+  children,
+}: {
+  author: Author | null;
+  className: string;
+  children: React.ReactNode;
+}) =>
+  author && !author.withdrawn ? (
+    <Link href={`/profile/${author.id}`} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <div className={className}>{children}</div>
+  );
+
 export default async function QuestionDetailPage({
   params,
 }: {
@@ -142,6 +161,9 @@ export default async function QuestionDetailPage({
   if (!question) notFound();
 
   const resolved = question.status.toLowerCase() === "resolved";
+  // 내 질문이고 아직 채택한 답변이 없으면 남의 답변에 채택 버튼을 단다
+  const canAccept =
+    question.mine && !resolved && !answers.some((a) => a.accepted);
 
   return (
     <div className={styles.wrap}>
@@ -160,13 +182,16 @@ export default async function QuestionDetailPage({
             </span>
           </div>
           <div className={styles.meta}>
-            <div className={styles.metaAuthor}>
+            <AuthorLink
+              author={question.anonymous ? null : question.author}
+              className={styles.metaAuthor}
+            >
               <Avatar author={question.author} size={32} />
               <span className={styles.metaText}>
-                {authorName(question.author)}
+                {authorName(question.anonymous ? null : question.author)}
               </span>
               <VerifiedBadge author={question.author} />
-            </div>
+            </AuthorLink>
             <span className={styles.dot} />
             <span className={styles.metaText}>조회 {question.viewCount}</span>
             <span className={styles.dot} />
@@ -223,6 +248,11 @@ export default async function QuestionDetailPage({
                   : undefined
               }
               redirectTo="/question"
+              editHref={
+                question.mine
+                  ? `/question/write?edit=${question.id}`
+                  : undefined
+              }
             />
           </div>
         </div>
@@ -244,7 +274,7 @@ export default async function QuestionDetailPage({
                 <p className={styles.cardHead}>{answers.length}개 답변</p>
               )}
               <div className={styles.cardBody}>
-                <div className={styles.profile}>
+                <AuthorLink author={a.author} className={styles.profile}>
                   <Avatar author={a.author} size={62} />
                   <div className={styles.profileInfo}>
                     <div className={styles.profileName}>
@@ -270,9 +300,9 @@ export default async function QuestionDetailPage({
                     width={10.4142}
                     height={18}
                   />
-                </div>
+                </AuthorLink>
 
-                {a.accepted && (
+                {a.accepted ? (
                   <span className={styles.accepted}>
                     채택된 답변
                     <Image
@@ -282,13 +312,21 @@ export default async function QuestionDetailPage({
                       height={10}
                     />
                   </span>
+                ) : (
+                  canAccept &&
+                  !a.mine && (
+                    <AcceptButton questionId={question.id} answerId={a.id} />
+                  )
                 )}
 
                 <div className={styles.answerBody}>
-                  <p className={styles.content}>{a.content}</p>
-                  <p className={styles.date}>{formatDate(a.createdAt)}</p>
                   <AnswerActions
+                    questionId={question.id}
                     answerId={a.id}
+                    content={a.content}
+                    createdAt={a.createdAt}
+                    mine={a.mine}
+                    accepted={a.accepted}
                     loggedIn={me !== null}
                     vote={
                       <VoteButtons
@@ -297,20 +335,6 @@ export default async function QuestionDetailPage({
                         initialLikeCount={a.likeCount}
                         mine={a.mine}
                         loggedIn={me !== null}
-                      />
-                    }
-                    more={
-                      <MoreButton
-                        targetType="ANSWER"
-                        targetId={a.id}
-                        mine={a.mine}
-                        loggedIn={me !== null}
-                        // 채택된 답변은 작성자가 삭제할 수 없다
-                        onDelete={
-                          a.mine && !a.accepted
-                            ? deleteAnswer.bind(null, question.id, a.id)
-                            : undefined
-                        }
                       />
                     }
                   />

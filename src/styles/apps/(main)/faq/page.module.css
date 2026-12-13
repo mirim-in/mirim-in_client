@@ -1,0 +1,82 @@
+/* FAQ (피그마 FAQ 237:17515) — 제목·카테고리는 질문 목록 스타일을 같이 쓴다 */
+
+.list {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: clamp(10px, 0.83vw, 16px);
+  list-style: none;
+}
+
+/* 질문 한 칸 — 누르면 답이 아래로 펼쳐진다 */
+.item {
+  padding: 0 clamp(16px, 1.25vw, 24px);
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  border-radius: 12px;
+  background: var(--fff, #fff);
+}
+
+.item:hover {
+  border-color: var(--green, #007f59);
+}
+
+/* R_20 */
+.question {
+  display: flex;
+  padding: clamp(16px, 1.25vw, 24px) 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(16px, 1.04vw, 20px);
+  font-weight: 400;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.question::-webkit-details-marker {
+  display: none;
+}
+
+/* 아래 화살표, 펼치면 위로 */
+.chevron {
+  width: 6px;
+  height: 12px;
+  flex-shrink: 0;
+  margin-right: 3px;
+  background: url("/assets/icon/arrow-right.svg") no-repeat center / contain;
+  transform: rotate(90deg);
+  transition: transform 0.2s;
+}
+
+.item[open] .chevron {
+  transform: rotate(-90deg);
+}
+
+/* R_18 */
+.answer {
+  margin: 0;
+  padding-bottom: clamp(16px, 1.25vw, 24px);
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(14px, 0.94vw, 18px);
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.empty {
+  width: 100%;
+  padding: clamp(48px, 4.17vw, 80px) 0;
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.2;
+  text-align: center;
+}

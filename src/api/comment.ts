@@ -7,7 +7,7 @@ export interface AnswerComment {
   id: number;
   content: string;
   anonymous: boolean;
-  author: { name: string; withdrawn: boolean } | null;
+  author: { id: number; name: string; withdrawn: boolean } | null;
   mine: boolean;
   createdAt: string;
 }
@@ -63,6 +63,35 @@ export const deleteComment = async (
     return {
       ok: false,
       error: typeof message === "string" ? message : "삭제에 실패했습니다.",
+    };
+  }
+};
+
+// PUT /api/comments/{commentId} — 작성자만
+export const updateComment = async (
+  commentId: number,
+  content: string,
+): Promise<{ ok: boolean; error?: string }> => {
+  const text = content.trim();
+  if (!Number.isInteger(commentId)) {
+    return { ok: false, error: "잘못된 요청입니다." };
+  }
+  if (!text) return { ok: false, error: "댓글 내용을 입력해 주세요." };
+  if (text.length > 1000) {
+    return { ok: false, error: "댓글은 1000자까지 입력할 수 있습니다." };
+  }
+  try {
+    await api.put(`/api/comments/${commentId}`, { content: text });
+    return { ok: true };
+  } catch (err) {
+    console.error("댓글 수정 에러:", err);
+    if (isAxiosError(err) && err.response?.status === 401) {
+      return { ok: false, error: "로그인이 필요합니다." };
+    }
+    const message = isAxiosError(err) ? err.response?.data?.message : null;
+    return {
+      ok: false,
+      error: typeof message === "string" ? message : "수정에 실패했습니다.",
     };
   }
 };

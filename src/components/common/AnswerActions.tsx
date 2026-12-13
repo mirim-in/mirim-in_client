@@ -1,22 +1,30 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
+import { deleteAnswer, updateAnswer } from "@/api/answer";
 import {
   addAnswerComment,
   deleteComment,
   getAnswerComments,
+  updateComment,
   type AnswerComment,
 } from "@/api/comment";
 import { MoreButton } from "@/components/common/MoreButton";
+import { useToast } from "@/components/common/ToastProvider";
 
 interface Props {
+  questionId: number;
   answerId: number;
+  content: string;
+  createdAt: string;
+  mine: boolean;
+  accepted: boolean;
   loggedIn: boolean;
   vote: React.ReactNode;
-  more: React.ReactNode;
 }
 
 // "2026-09-22T..." → "26.09.22"
@@ -29,9 +37,25 @@ const commentName = (c: AnswerComment) =>
       ? "탈퇴한 사용자"
       : c.author.name;
 
-// 답변의 댓글 버튼 + 눌렀을 때 펼쳐지는 댓글 목록·작성칸
-export const AnswerActions = ({ answerId, loggedIn, vote, more }: Props) => {
+// 답변 본문·날짜 + 댓글 버튼(눌렀을 때 펼쳐지는 댓글 목록·작성칸) + 더보기
+// 내 답변·댓글은 더보기의 "수정하기"로 그 자리에서 고친다
+export const AnswerActions = ({
+  questionId,
+  answerId,
+  content,
+  createdAt,
+  mine,
+  accepted,
+  loggedIn,
+  vote,
+}: Props) => {
   const router = useRouter();
+  const showToast = useToast();
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(content);
+  const [saving, setSaving] = useState(false);
+  const [editingCommentId, setEditingCommentId] = useState<number | null>(null);
+  const [commentDraft, setCommentDraft] = useState("");
   const [open, setOpen] = useState(false);
   const [comments, setComments] = useState<AnswerComment[] | null>(null);
   const [loading, setLoading] = useState(false);
@@ -69,6 +93,41 @@ export const AnswerActions = ({ answerId, loggedIn, vote, more }: Props) => {
     setSending(false);
   };
 
+  const startEdit = () => {
+    setDraft(content);
+    setEditing(true);
+  };
+
+  const saveAnswer = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (saving) return;
+    if (draft.trim() === content.trim()) return setEditing(false);
+    setSaving(true);
+    const result = await updateAnswer(questionId, answerId, draft);
+    setSaving(false);
+    if (!result.ok) return showToast(result.error ?? "수정에 실패했습니다.");
+    setEditing(false);
+    showToast("답변을 수정했어요.");
+    router.refresh();
+  };
+
+  const saveComment = async (e: React.FormEvent, c: AnswerComment) => {
+    e.preventDefault();
+    if (saving) return;
+    const text = commentDraft.trim();
+    if (text === c.content.trim()) return setEditingCommentId(null);
+    setSaving(true);
+    const result = await updateComment(c.id, text);
+    setSaving(false);
+    if (!result.ok) return showToast(result.error ?? "수정에 실패했습니다.");
+    setComments(
+      (prev) =>
+        prev?.map((v) => (v.id === c.id ? { ...v, content: text } : v)) ?? null,
+    );
+    setEditingCommentId(null);
+    showToast("댓글을 수정했어요.");
+  };
+
   const remove = async (commentId: number) => {
     const result = await deleteComment(commentId);
     if (result.ok) {
@@ -79,6 +138,41 @@ export const AnswerActions = ({ answerId, loggedIn, vote, more }: Props) => {
 
   return (
     <>
+      {editing ? (
+        <form className={styles.answerForm} onSubmit={saveAnswer}>
+          <textarea
+            className={styles.answerInput}
+            value={draft}
+            maxLength={10000}
+            aria-label="답변 수정"
+            autoFocus
+            onChange={(e) => setDraft(e.target.value)}
+          />
+          <div className={styles.answerFormFoot}>
+            <span className={styles.date}>{draft.length} / 10000</span>
+            <div className={styles.actionGroup}>
+              <button
+                type="button"
+                className={styles.cancelButton}
+                disabled={saving}
+                onClick={() => setEditing(false)}
+              >
+                취소
+              </button>
+              <button
+                type="submit"
+                className={styles.answerButton}
+                disabled={saving || !draft.trim()}
+              >
+                {saving ? "저장 중..." : "저장"}
+              </button>
+            </div>
+          </div>
+        </form>
+      ) : (
+        <p className={styles.content}>{content}</p>
+      )}
+      <p className={styles.date}>{formatDate(createdAt)}</p>
       <div className={styles.actions}>
         <div className={styles.answerActions}>
           <button
@@ -98,7 +192,19 @@ export const AnswerActions = ({ answerId, loggedIn, vote, more }: Props) => {
           </button>
           {vote}
         </div>
-        {more}
+        <MoreButton
+          targetType="ANSWER"
+          targetId={answerId}
+          mine={mine}
+          loggedIn={loggedIn}
+          onEdit={mine ? startEdit : undefined}
+          // 채택된 답변은 작성자가 삭제할 수 없다
+          onDelete={
+            mine && !accepted
+              ? () => deleteAnswer(questionId, answerId)
+              : undefined
+          }
+        />
       </div>
 
       {open && (
@@ -112,7 +218,18 @@ export const AnswerActions = ({ answerId, loggedIn, vote, more }: Props) => {
               {comments.map((c) => (
                 <li key={c.id} className={styles.comment}>
                   <div className={styles.commentHead}>
-                    <span className={styles.commentName}>{commentName(c)}</span>
+                    {!c.anonymous && c.author && !c.author.withdrawn ? (
+                      <Link
+                        href={`/profile/${c.author.id}`}
+                        className={`${styles.commentName} ${styles.authorLink}`}
+                      >
+                        {commentName(c)}
+                      </Link>
+                    ) : (
+                      <span className={styles.commentName}>
+                        {commentName(c)}
+                      </span>
+                    )}
                     <span className={styles.metaText}>
                       {formatDate(c.createdAt)}
                     </span>
@@ -122,12 +239,47 @@ export const AnswerActions = ({ answerId, loggedIn, vote, more }: Props) => {
                         targetId={c.id}
                         mine={c.mine}
                         loggedIn={loggedIn}
+                        onEdit={() => {
+                          setCommentDraft(c.content);
+                          setEditingCommentId(c.id);
+                        }}
                         onDelete={() => remove(c.id)}
                         small
                       />
                     </div>
                   </div>
-                  <p className={styles.commentText}>{c.content}</p>
+                  {editingCommentId === c.id ? (
+                    <form
+                      className={styles.commentForm}
+                      onSubmit={(e) => saveComment(e, c)}
+                    >
+                      <input
+                        className={styles.commentInput}
+                        value={commentDraft}
+                        maxLength={1000}
+                        aria-label="댓글 수정"
+                        autoFocus
+                        onChange={(e) => setCommentDraft(e.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className={styles.cancelButton}
+                        disabled={saving}
+                        onClick={() => setEditingCommentId(null)}
+                      >
+                        취소
+                      </button>
+                      <button
+                        type="submit"
+                        className={styles.commentSubmit}
+                        disabled={saving || !commentDraft.trim()}
+                      >
+                        저장
+                      </button>
+                    </form>
+                  ) : (
+                    <p className={styles.commentText}>{c.content}</p>
+                  )}
                 </li>
               ))}
             </ul>

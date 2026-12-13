@@ -32,6 +32,9 @@ interface Props {
   onDelete?: () => Promise<{ ok: boolean; error?: string }>;
   /** 삭제한 뒤 이동할 주소 (질문처럼 지우면 페이지가 없어지는 글) */
   redirectTo?: string;
+  /** 내 글 수정 — 질문처럼 다른 화면에서 고치면 editHref, 그 자리에서 고치면 onEdit */
+  editHref?: string;
+  onEdit?: () => void;
   /** 댓글처럼 작은 글에 쓰는 작고 연한 버튼 */
   small?: boolean;
 }
@@ -44,6 +47,8 @@ export const MoreButton = ({
   loggedIn,
   onDelete,
   redirectTo,
+  editHref,
+  onEdit,
   small = false,
 }: Props) => {
   const router = useRouter();
@@ -135,7 +140,7 @@ export const MoreButton = ({
         aria-label="더보기"
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        disabled={mine && !onDelete}
+        disabled={mine && !onDelete && !onEdit && !editHref}
         onClick={() => setMenuOpen((v) => !v)}
       >
         {[0, 1, 2].map((i) => (
@@ -151,21 +156,37 @@ export const MoreButton = ({
 
       {menuOpen && (
         <div className={styles.menu} role="menu">
-          <button
-            type="button"
-            role="menuitem"
-            className={`${styles.menuItem} ${mine ? styles.danger : ""}`}
-            onClick={
-              mine
-                ? () => {
-                    setMenuOpen(false);
-                    setDeleteOpen(true);
-                  }
-                : openReport
-            }
-          >
-            {mine ? "삭제하기" : "신고하기"}
-          </button>
+          {mine && (editHref || onEdit) && (
+            <button
+              type="button"
+              role="menuitem"
+              className={styles.menuItem}
+              onClick={() => {
+                setMenuOpen(false);
+                if (editHref) router.push(editHref);
+                else onEdit?.();
+              }}
+            >
+              수정하기
+            </button>
+          )}
+          {(!mine || onDelete) && (
+            <button
+              type="button"
+              role="menuitem"
+              className={`${styles.menuItem} ${mine ? styles.danger : ""}`}
+              onClick={
+                mine
+                  ? () => {
+                      setMenuOpen(false);
+                      setDeleteOpen(true);
+                    }
+                  : openReport
+              }
+            >
+              {mine ? "삭제하기" : "신고하기"}
+            </button>
+          )}
         </div>
       )}
 

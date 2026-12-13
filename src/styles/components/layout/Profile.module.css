@@ -334,6 +334,24 @@
   gap: clamp(5px, 0.42vw, 8px);
 }
 
+/* 알람 탭 위 오른쪽 "모두 읽음" */
+.readAll {
+  align-self: flex-end;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--green, #007f59);
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-weight: 350;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.readAll:hover {
+  text-decoration: underline;
+}
+
 .tabTextWrap {
   padding: clamp(12px, 0.83vw, 16px) clamp(14px, 1.25vw, 24px);
   display: flex;

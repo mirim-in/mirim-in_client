@@ -93,6 +93,23 @@
   margin-right: 2px;
 }
 
+/* 작성자 프로필 링크 */
+a.metaAuthor,
+a.profile,
+.authorLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.metaAuthor:hover .metaText,
+.authorLink:hover {
+  text-decoration: underline;
+}
+
+a.profile:hover {
+  background: var(--light-green, #e6f1e9);
+}
+
 .dot {
   width: 4px;
   height: 4px;
@@ -432,6 +449,24 @@
   font-size: clamp(13px, 0.83vw, 16px);
   font-weight: 350;
   line-height: 1.2;
+}
+
+/* 질문 작성자에게만 보이는 채택 버튼 */
+.acceptButton {
+  padding: 8px 16px;
+  border: 1px solid var(--green, #007f59);
+  border-radius: 200px;
+  background: var(--fff, #fff);
+  color: var(--green, #007f59);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.acceptButton:hover {
+  background: var(--light-green, #e6f1e9);
 }
 
 .answerBody {

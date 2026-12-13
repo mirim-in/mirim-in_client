@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Me, Notice, Notification } from "@/app/(main)/layout";
 import { logout } from "@/api/auth";
-import { readNotification } from "@/api/notification";
+import { readAllNotifications, readNotification } from "@/api/notification";
 
 interface Props {
   user: Me | null;
@@ -156,6 +156,15 @@ export const Profile = ({
                 />
               </div>
               <div className={styles.tabWrap}>
+                {tab === "alarm" && unreadCount > 0 && (
+                  <button
+                    type="button"
+                    className={styles.readAll}
+                    onClick={() => readAllNotifications()}
+                  >
+                    모두 읽음
+                  </button>
+                )}
                 {tab === "alarm" ? (
                   notifications.length > 0 ? (
                     <ul className={styles.list}>
