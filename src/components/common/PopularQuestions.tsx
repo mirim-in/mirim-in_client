@@ -125,7 +125,8 @@ export const PopularQuestions = ({
           </div>
         )}
       </div>
-      {totalPages > 0 && (
+      {/* 1페이지뿐이면 번호를 숨긴다 */}
+      {totalPages > 1 && (
         <div className={styles.pagenationWrap}>
           {/* 정렬이 바뀌면 key가 바뀌어 Pagination이 1페이지로 초기화됨 */}
           <Pagination
