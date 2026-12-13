@@ -13,3 +13,13 @@ export const readNotification = async (notificationId: number) => {
   }
   revalidatePath("/", "layout");
 };
+
+/** 알람 모두 읽음 처리 */
+export const readAllNotifications = async () => {
+  try {
+    await api.patch("/api/notifications/read-all");
+  } catch (err) {
+    console.error("알람 모두 읽음 처리 에러:", err);
+  }
+  revalidatePath("/", "layout");
+};
