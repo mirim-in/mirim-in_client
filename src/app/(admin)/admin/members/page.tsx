@@ -4,8 +4,6 @@ import {
   getAdminUsers,
   getVerificationRequests,
   rejectVerification,
-  unsuspendUser,
-  withdrawUser,
   type AdminUser,
   type MemberType,
 } from "@/api/admin";
@@ -17,7 +15,7 @@ import {
   ParamSort,
   type ChipOption,
 } from "@/components/admin/ParamControls";
-import { UserSuspend } from "@/components/admin/UserSuspend";
+import { UserActions } from "@/components/admin/UserActions";
 import styles from "@/styles/components/admin/Admin.module.css";
 
 // 회원 관리 (피그마 관리자 > 회원관리 599:12622) — 회원 목록 + 미림인 승인
@@ -142,30 +140,11 @@ export default async function AdminMembersPage({
                     {u.suspended ? suspendLabel(u) : "정상"}
                   </span>
                   {u.role !== "ADMIN" && (
-                    <>
-                      {u.suspended ? (
-                        <AdminButton
-                          label="정지 해제"
-                          action={unsuspendUser.bind(null, u.id)}
-                          success={`${u.name}님의 정지를 풀었어요.`}
-                          confirm={{ title: `${u.name}님의 정지를 풀까요?` }}
-                        />
-                      ) : (
-                        <UserSuspend userId={u.id} name={u.name} />
-                      )}
-                      <AdminButton
-                        label="강제 탈퇴"
-                        className={`${styles.outline} ${styles.outlineDanger}`}
-                        action={withdrawUser.bind(null, u.id)}
-                        success={`${u.name}님을 탈퇴 처리했어요.`}
-                        confirm={{
-                          title: `${u.name}님을 강제 탈퇴할까요?`,
-                          sub: "개인정보가 지워지고 쓴 글은 '탈퇴한 사용자'로 남아요. 되돌릴 수 없어요.",
-                          submit: "탈퇴",
-                        }}
-                        danger
-                      />
-                    </>
+                    <UserActions
+                      userId={u.id}
+                      name={u.name}
+                      suspended={u.suspended}
+                    />
                   )}
                 </div>
               </li>

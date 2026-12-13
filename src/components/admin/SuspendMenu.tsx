@@ -12,6 +12,12 @@ export const SUSPEND_OPTIONS: { label: string; days: number | null }[] = [
   { label: "영구 정지", days: null },
 ];
 
+export interface MenuAction {
+  label: string;
+  onClick: () => void;
+  danger?: boolean;
+}
+
 interface Props {
   /** 고른 값 표시 (신고 처리처럼 고른 뒤 버튼으로 보낼 때) */
   value?: number | null | undefined;
@@ -20,6 +26,10 @@ interface Props {
   onSelect: (days: number | null | undefined) => void;
   disabled?: boolean;
   alignRight?: boolean;
+  /** 기간 목록 위에 붙는 항목 (정지 해제 등) */
+  before?: MenuAction[];
+  /** 구분선 아래 붙는 항목 (강제 탈퇴 등) */
+  after?: MenuAction[];
 }
 
 export const SuspendMenu = ({
@@ -28,6 +38,8 @@ export const SuspendMenu = ({
   onSelect,
   disabled,
   alignRight = false,
+  before = [],
+  after = [],
 }: Props) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -63,6 +75,9 @@ export const SuspendMenu = ({
           className={`${styles.menu} ${alignRight ? styles.menuRight : ""}`}
           role="menu"
         >
+          {before.map((a) => (
+            <ActionItem key={a.label} action={a} close={() => setOpen(false)} />
+          ))}
           {allowNone && (
             <button
               type="button"
@@ -90,8 +105,32 @@ export const SuspendMenu = ({
               {o.label}
             </button>
           ))}
+          {after.length > 0 && <hr className={styles.menuDivider} />}
+          {after.map((a) => (
+            <ActionItem key={a.label} action={a} close={() => setOpen(false)} />
+          ))}
         </div>
       )}
     </div>
   );
 };
+
+const ActionItem = ({
+  action,
+  close,
+}: {
+  action: MenuAction;
+  close: () => void;
+}) => (
+  <button
+    type="button"
+    role="menuitem"
+    className={`${styles.menuItem} ${action.danger ? styles.menuItemDanger : ""}`}
+    onClick={() => {
+      close();
+      action.onClick();
+    }}
+  >
+    {action.label}
+  </button>
+);
