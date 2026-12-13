@@ -164,12 +164,6 @@
   text-underline-position: from-font;
 }
 
-.findPassword {
-  color: var(--darkgray, #666);
-  font-size: clamp(12px, 0.73vw, 14px);
-  font-weight: 350;
-  line-height: 1.2;
-}
 .error {
   color: #e5484d;
   font-size: clamp(13px, 0.78vw, 15px);
