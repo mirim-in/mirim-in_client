@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
@@ -112,7 +113,18 @@ export const AnswerActions = ({ answerId, loggedIn, vote, more }: Props) => {
               {comments.map((c) => (
                 <li key={c.id} className={styles.comment}>
                   <div className={styles.commentHead}>
-                    <span className={styles.commentName}>{commentName(c)}</span>
+                    {!c.anonymous && c.author && !c.author.withdrawn ? (
+                      <Link
+                        href={`/profile/${c.author.id}`}
+                        className={`${styles.commentName} ${styles.authorLink}`}
+                      >
+                        {commentName(c)}
+                      </Link>
+                    ) : (
+                      <span className={styles.commentName}>
+                        {commentName(c)}
+                      </span>
+                    )}
                     <span className={styles.metaText}>
                       {formatDate(c.createdAt)}
                     </span>

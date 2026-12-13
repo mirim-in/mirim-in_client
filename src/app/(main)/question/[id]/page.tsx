@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isAxiosError } from "axios";
 import { deleteAnswer } from "@/api/answer";
@@ -126,6 +127,24 @@ const VerifiedBadge = ({ author }: { author: Author | null }) =>
 const authorName = (author: Author | null) =>
   author === null ? "익명" : author.withdrawn ? "탈퇴한 사용자" : author.name;
 
+// 익명·탈퇴한 사용자는 프로필로 가지 않는다
+const AuthorLink = ({
+  author,
+  className,
+  children,
+}: {
+  author: Author | null;
+  className: string;
+  children: React.ReactNode;
+}) =>
+  author && !author.withdrawn ? (
+    <Link href={`/profile/${author.id}`} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <div className={className}>{children}</div>
+  );
+
 export default async function QuestionDetailPage({
   params,
 }: {
@@ -160,13 +179,16 @@ export default async function QuestionDetailPage({
             </span>
           </div>
           <div className={styles.meta}>
-            <div className={styles.metaAuthor}>
+            <AuthorLink
+              author={question.anonymous ? null : question.author}
+              className={styles.metaAuthor}
+            >
               <Avatar author={question.author} size={32} />
               <span className={styles.metaText}>
-                {authorName(question.author)}
+                {authorName(question.anonymous ? null : question.author)}
               </span>
               <VerifiedBadge author={question.author} />
-            </div>
+            </AuthorLink>
             <span className={styles.dot} />
             <span className={styles.metaText}>조회 {question.viewCount}</span>
             <span className={styles.dot} />
@@ -244,7 +266,7 @@ export default async function QuestionDetailPage({
                 <p className={styles.cardHead}>{answers.length}개 답변</p>
               )}
               <div className={styles.cardBody}>
-                <div className={styles.profile}>
+                <AuthorLink author={a.author} className={styles.profile}>
                   <Avatar author={a.author} size={62} />
                   <div className={styles.profileInfo}>
                     <div className={styles.profileName}>
@@ -270,7 +292,7 @@ export default async function QuestionDetailPage({
                     width={10.4142}
                     height={18}
                   />
-                </div>
+                </AuthorLink>
 
                 {a.accepted && (
                   <span className={styles.accepted}>

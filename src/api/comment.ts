@@ -7,7 +7,7 @@ export interface AnswerComment {
   id: number;
   content: string;
   anonymous: boolean;
-  author: { name: string; withdrawn: boolean } | null;
+  author: { id: number; name: string; withdrawn: boolean } | null;
   mine: boolean;
   createdAt: string;
 }
