@@ -19,7 +19,7 @@ const MY_TABS = [
 ] as const;
 // 다른 사람 프로필: 즐겨 찾기는 본인만 볼 수 있다
 const OTHER_TABS = ["기본 정보", "최근 활동"] as const;
-type Tab = (typeof MY_TABS)[number];
+export type Tab = (typeof MY_TABS)[number];
 
 interface Props {
   profile: ProfileData;
@@ -28,6 +28,8 @@ interface Props {
   editable?: boolean;
   /** 내 프로필의 지금 포인트 (포인트 탭 위에 보여 준다) */
   point?: number | null;
+  /** 처음 열 탭 */
+  initialTab?: Tab;
 }
 
 export const ProfileTabs = ({
@@ -35,8 +37,9 @@ export const ProfileTabs = ({
   categories,
   editable = true,
   point = null,
+  initialTab = "기본 정보",
 }: Props) => {
-  const [tab, setTab] = useState<Tab>("기본 정보");
+  const [tab, setTab] = useState<Tab>(initialTab);
   const tabs: readonly Tab[] = editable ? MY_TABS : OTHER_TABS;
 
   return (
