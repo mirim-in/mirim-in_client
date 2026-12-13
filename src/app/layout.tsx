@@ -15,7 +15,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        {/* 모바일은 아직 지원하지 않아서 안내만 보여 준다 (globals.css) */}
+        <div className="desktopOnly">{children}</div>
+        <p className="mobileNotice">모바일 버전은 준비 중이에요.</p>
+      </body>
     </html>
   );
 }

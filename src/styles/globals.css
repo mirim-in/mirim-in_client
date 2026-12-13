@@ -64,3 +64,31 @@ body {
   align-items: center;
   gap: clamp(6px, 0.52vw, 10px);
 }
+
+/* 모바일(세로 폭이 좁거나, 가로로 눕힌 휴대폰)은 안내 문구만 */
+.desktopOnly {
+  display: contents;
+}
+
+.mobileNotice {
+  display: none;
+}
+
+@media (max-width: 767px),
+  (pointer: coarse) and (hover: none) and (max-height: 500px) {
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileNotice {
+    display: flex;
+    min-height: 100dvh;
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+    color: var(--darkgray, #666);
+    font-size: 18px;
+    text-align: center;
+    word-break: keep-all;
+  }
+}
