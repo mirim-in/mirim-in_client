@@ -13,6 +13,7 @@ import { AcceptButton } from "@/components/common/AcceptButton";
 import { AnswerPrompt } from "@/components/common/AnswerPrompt";
 import { BookmarkButton } from "@/components/common/BookmarkButton";
 import { MoreButton } from "@/components/common/MoreButton";
+import { QuestionActions } from "@/components/common/QuestionActions";
 
 interface Author {
   id: number;
@@ -226,45 +227,50 @@ export default async function QuestionDetailPage({
           )}
         </div>
 
-        <div className={styles.actions}>
-          <div className={styles.actionGroup}>
+        <QuestionActions
+          questionId={question.id}
+          loggedIn={me !== null}
+          admin={isAdmin}
+          left={
             <CuriousButton
               questionId={question.id}
               initialCurious={question.curious}
               mine={question.mine}
               loggedIn={me !== null}
             />
-          </div>
-          <div className={styles.actionGroupRight}>
-            <BookmarkButton
-              questionId={question.id}
-              initialBookmarked={question.bookmarked}
-              loggedIn={me !== null}
-            />
-            <MoreButton
-              targetType="QUESTION"
-              targetId={question.id}
-              mine={question.mine}
-              loggedIn={me !== null}
-              onDelete={
-                question.mine
-                  ? deleteQuestion.bind(null, question.id)
-                  : undefined
-              }
-              adminDelete={
-                isAdmin && !question.mine
-                  ? deleteQuestionByAdmin.bind(null, question.id)
-                  : undefined
-              }
-              redirectTo="/question"
-              editHref={
-                question.mine
-                  ? `/question/write?edit=${question.id}`
-                  : undefined
-              }
-            />
-          </div>
-        </div>
+          }
+          right={
+            <>
+              <BookmarkButton
+                questionId={question.id}
+                initialBookmarked={question.bookmarked}
+                loggedIn={me !== null}
+              />
+              <MoreButton
+                targetType="QUESTION"
+                targetId={question.id}
+                mine={question.mine}
+                loggedIn={me !== null}
+                onDelete={
+                  question.mine
+                    ? deleteQuestion.bind(null, question.id)
+                    : undefined
+                }
+                adminDelete={
+                  isAdmin && !question.mine
+                    ? deleteQuestionByAdmin.bind(null, question.id)
+                    : undefined
+                }
+                redirectTo="/question"
+                editHref={
+                  question.mine
+                    ? `/question/write?edit=${question.id}`
+                    : undefined
+                }
+              />
+            </>
+          }
+        />
       </section>
 
       {/* 답변 */}
