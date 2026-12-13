@@ -46,7 +46,6 @@
 .avatar {
   width: clamp(72px, 5.21vw, 100px);
   height: clamp(72px, 5.21vw, 100px);
-  margin-right: clamp(-32px, -1.67vw, -24px);
   border-radius: 1000px;
   background: var(--light-green, #e6f1e9) center / cover no-repeat;
 }
@@ -54,6 +53,8 @@
 /* L_14 */
 .avatarButton {
   position: relative;
+  /* 사진 오른쪽 아래에 겹치게 당긴다 (버튼이 없는 남의 프로필은 겹칠 게 없다) */
+  margin-left: clamp(-32px, -1.67vw, -24px);
   padding: 2px 8px;
   border: none;
   border-radius: 1000px;
