@@ -55,7 +55,7 @@ export const SuspendMenu = ({
         disabled={disabled}
         onClick={() => setOpen((v) => !v)}
       >
-        {current?.label ?? "정지"}
+        {current?.label ?? (allowNone ? "정지 안 함" : "정지")}
         <span className={styles.chevron} />
       </button>
       {open && (
