@@ -88,6 +88,9 @@ export interface DraftDetail {
   anonymous: boolean;
   categories: { id: number; name: string; official: boolean }[];
   imageUrls: string[];
+  // 내 글인지 (수정 화면에서 남의 글을 막는 데 쓴다)
+  mine?: boolean;
+  status?: string;
 }
 
 const apiError = (err: unknown, fallback: string) => {

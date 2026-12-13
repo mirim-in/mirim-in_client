@@ -8,6 +8,7 @@ import {
   getDrafts,
   saveQuestion,
   uploadQuestionImage,
+  type DraftDetail,
   type DraftSummary,
 } from "@/api/question";
 import type { ProfileCategory } from "@/api/profile";
@@ -17,22 +18,32 @@ import styles from "@/styles/components/question/QuestionWriteForm.module.css";
 const MAX_IMAGES = 10;
 const MAX_CATEGORIES = 10;
 
+// initial이 있으면 등록된 질문 수정 — 임시 보관은 쓰지 않는다
 export const QuestionWriteForm = ({
   categories,
+  initial = null,
 }: {
   categories: ProfileCategory[];
+  initial?: DraftDetail | null;
 }) => {
+  const editing = initial !== null;
   const router = useRouter();
   const showToast = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
-  const [categoryIds, setCategoryIds] = useState<number[]>([]);
-  const [newCategories, setNewCategories] = useState<string[]>([]);
-  const [imageUrls, setImageUrls] = useState<string[]>([]);
-  const [anonymous, setAnonymous] = useState(false);
-  const [draftId, setDraftId] = useState<number | null>(null);
+  const [title, setTitle] = useState(initial?.title ?? "");
+  const [content, setContent] = useState(initial?.content ?? "");
+  const [categoryIds, setCategoryIds] = useState<number[]>(
+    initial?.categories.filter((c) => c.official).map((c) => c.id) ?? [],
+  );
+  const [newCategories, setNewCategories] = useState<string[]>(
+    initial?.categories.filter((c) => !c.official).map((c) => c.name) ?? [],
+  );
+  const [imageUrls, setImageUrls] = useState<string[]>(
+    initial?.imageUrls ?? [],
+  );
+  const [anonymous, setAnonymous] = useState(initial?.anonymous ?? false);
+  const [draftId, setDraftId] = useState<number | null>(initial?.id ?? null);
 
   const [adding, setAdding] = useState(false);
   const [newText, setNewText] = useState("");
@@ -93,7 +104,10 @@ export const QuestionWriteForm = ({
       showToast("임시 보관했어요.");
       return;
     }
-    router.push(`/question/${res.id}`);
+    if (editing) showToast("질문을 수정했어요.");
+    // 수정이면 뒤로 가기로 수정 화면에 돌아오지 않게 replace
+    if (editing) router.replace(`/question/${res.id}`);
+    else router.push(`/question/${res.id}`);
     router.refresh();
   };
 
@@ -136,7 +150,9 @@ export const QuestionWriteForm = ({
     setContent(d.content);
     setAnonymous(d.anonymous);
     setCategoryIds(d.categories.filter((c) => c.official).map((c) => c.id));
-    setNewCategories(d.categories.filter((c) => !c.official).map((c) => c.name));
+    setNewCategories(
+      d.categories.filter((c) => !c.official).map((c) => c.name),
+    );
     setImageUrls(d.imageUrls ?? []);
     setDraftId(d.id);
     setDrafts(null);
@@ -220,7 +236,12 @@ export const QuestionWriteForm = ({
               className={`${styles.chip} ${styles.addChip}`}
               onClick={() => setAdding(true)}
             >
-              <Image src="/assets/icon/plus.svg" alt="" width={12} height={12} />
+              <Image
+                src="/assets/icon/plus.svg"
+                alt=""
+                width={12}
+                height={12}
+              />
               추가
             </button>
           )}
@@ -263,7 +284,12 @@ export const QuestionWriteForm = ({
               disabled={uploading}
               onClick={() => fileRef.current?.click()}
             >
-              <Image src="/assets/icon/plus.svg" alt="" width={12} height={12} />
+              <Image
+                src="/assets/icon/plus.svg"
+                alt=""
+                width={12}
+                height={12}
+              />
               {uploading ? "올리는 중" : "파일 첨부"}
             </button>
           )}
@@ -295,49 +321,64 @@ export const QuestionWriteForm = ({
       </div>
 
       <div className={styles.footer}>
-        <div className={styles.draftWrap}>
-          <button
-            type="button"
-            className={styles.ghost}
-            aria-expanded={drafts !== null}
-            onClick={toggleDrafts}
-          >
-            임시 보관함
-          </button>
-          {drafts && (
-            <ul className={styles.draftMenu}>
-              {drafts.length === 0 ? (
-                <li className={styles.draftEmpty}>보관한 글이 없어요.</li>
-              ) : (
-                drafts.map((d) => (
-                  <li key={d.id}>
-                    <button
-                      type="button"
-                      className={styles.draftItem}
-                      onClick={() => loadDraft(d.id)}
-                    >
-                      <span className={styles.draftTitle}>
-                        {d.title || "(제목 없음)"}
-                      </span>
-                      <span className={styles.draftPreview}>{d.preview}</span>
-                    </button>
-                  </li>
-                ))
-              )}
-            </ul>
-          )}
-        </div>
+        {editing ? (
+          <div />
+        ) : (
+          <div className={styles.draftWrap}>
+            <button
+              type="button"
+              className={styles.ghost}
+              aria-expanded={drafts !== null}
+              onClick={toggleDrafts}
+            >
+              임시 보관함
+            </button>
+            {drafts && (
+              <ul className={styles.draftMenu}>
+                {drafts.length === 0 ? (
+                  <li className={styles.draftEmpty}>보관한 글이 없어요.</li>
+                ) : (
+                  drafts.map((d) => (
+                    <li key={d.id}>
+                      <button
+                        type="button"
+                        className={styles.draftItem}
+                        onClick={() => loadDraft(d.id)}
+                      >
+                        <span className={styles.draftTitle}>
+                          {d.title || "(제목 없음)"}
+                        </span>
+                        <span className={styles.draftPreview}>{d.preview}</span>
+                      </button>
+                    </li>
+                  ))
+                )}
+              </ul>
+            )}
+          </div>
+        )}
         <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.ghost}
-            disabled={busy}
-            onClick={() => save(true)}
-          >
-            임시 보관
-          </button>
+          {editing ? (
+            <button
+              type="button"
+              className={styles.ghost}
+              disabled={busy}
+              onClick={() => router.back()}
+            >
+              취소
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={styles.ghost}
+              disabled={busy}
+              onClick={() => save(true)}
+            >
+              임시 보관
+            </button>
+          )}
           <button type="submit" className={styles.submit} disabled={busy}>
-            질문 등록
+            {editing ? "수정 완료" : "질문 등록"}
           </button>
         </div>
       </div>

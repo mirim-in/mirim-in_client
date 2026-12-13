@@ -249,6 +249,11 @@ export default async function QuestionDetailPage({
                   : undefined
               }
               redirectTo="/question"
+              editHref={
+                question.mine
+                  ? `/question/write?edit=${question.id}`
+                  : undefined
+              }
             />
           </div>
         </div>
