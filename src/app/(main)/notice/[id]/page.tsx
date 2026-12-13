@@ -3,8 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { API_URL } from "@/constants/api";
 
-// 피그마에 공지 상세 디자인이 없어 질문 페이지 스타일에 맞춘 간단한 페이지
-// (프로필 공지 사항 탭, 공지 알람에서 들어온다)
 
 interface NoticeDetail {
   id: number;
