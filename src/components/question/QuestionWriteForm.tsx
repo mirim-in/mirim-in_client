@@ -104,7 +104,6 @@ export const QuestionWriteForm = ({
       showToast("임시 보관했어요.");
       return;
     }
-    if (editing) showToast("질문을 수정했어요.");
     // 수정이면 뒤로 가기로 수정 화면에 돌아오지 않게 replace
     if (editing) router.replace(`/question/${res.id}`);
     else router.push(`/question/${res.id}`);
