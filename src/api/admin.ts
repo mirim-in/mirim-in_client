@@ -361,6 +361,13 @@ export const deleteAnswerByAdmin = async (answerId: number) =>
       )
     : BAD;
 
+export const deleteCommentByAdmin = async (commentId: number) =>
+  isId(commentId)
+    ? run("댓글을 삭제하지 못했어요.", () =>
+        api.delete(`/api/admin/comments/${commentId}`),
+      )
+    : BAD;
+
 const checkName = (name: string) => {
   const text = name?.trim() ?? "";
   if (!text) return { error: "이름을 입력해 주세요." };

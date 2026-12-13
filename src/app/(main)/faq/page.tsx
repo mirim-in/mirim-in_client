@@ -2,6 +2,9 @@ import { getFaqs } from "@/api/faq";
 import { QuestionCategory } from "@/components/common/QuestionCategory";
 import listStyles from "@/styles/apps/(main)/question/page.module.css";
 import styles from "@/styles/apps/(main)/faq/page.module.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "FAQ" };
 
 // FAQ (피그마 FAQ 237:17515) — 카테고리 칩 + 눌러서 펼치는 질문 목록
 export default async function FaqPage({

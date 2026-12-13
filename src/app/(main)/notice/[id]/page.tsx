@@ -1,4 +1,5 @@
 import styles from "@/styles/apps/(main)/notice/page.module.css";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { API_URL } from "@/constants/api";
@@ -35,6 +36,17 @@ const getNoticeDetail = async (id: string): Promise<NoticeDetail | null> => {
 
 // "2026-10-27T..." → "26.10.27"
 const formatDate = (date: string) => date.slice(2, 10).split("-").join(".");
+
+// fetch는 같은 요청 안에서 한 번만 나간다 (페이지와 같이 써도 됨)
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> => {
+  const { id } = await params;
+  const notice = /^\d+$/.test(id) ? await getNoticeDetail(id) : null;
+  return { title: notice?.title ?? "공지" };
+};
 
 export default async function NoticeDetailPage({
   params,

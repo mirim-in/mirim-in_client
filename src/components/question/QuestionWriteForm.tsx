@@ -14,6 +14,7 @@ import {
 import type { ProfileCategory } from "@/api/profile";
 import { useToast } from "@/components/common/ToastProvider";
 import styles from "@/styles/components/question/QuestionWriteForm.module.css";
+import { SimilarQuestions } from "@/components/question/SimilarQuestions";
 
 const MAX_IMAGES = 10;
 const MAX_CATEGORIES = 10;
@@ -176,6 +177,11 @@ export const QuestionWriteForm = ({
           maxLength={200}
           placeholder="질문 제목"
           onChange={(e) => setTitle(e.target.value)}
+        />
+        <SimilarQuestions
+          title={title}
+          categoryIds={categoryIds}
+          excludeId={editing ? initial.id : undefined}
         />
       </div>
 

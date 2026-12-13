@@ -6,6 +6,7 @@ import {
   type ReportStatus,
   type ReportTargetType,
 } from "@/api/admin";
+import { REPORT_REASON_LABEL } from "@/constants/report";
 import { ReportActions } from "@/components/admin/ReportActions";
 import {
   ParamChips,
@@ -22,12 +23,15 @@ const CHIPS: ChipOption[] = [
   { label: "답변", set: { target: "ANSWER" } },
   { label: "질문", set: { target: "QUESTION" } },
   { label: "댓글", set: { target: "COMMENT" } },
-  { label: "비방", set: { reason: "SLANDER" } },
-  { label: "욕설", set: { reason: "PROFANITY" } },
-  { label: "불친절", set: { reason: "RUDE" } },
-  { label: "불건전", set: { reason: "OBSCENE" } },
-  { label: "홍보", set: { reason: "ADVERTISEMENT" } },
-  { label: "기타", set: { reason: "ETC" } },
+  { label: REPORT_REASON_LABEL.SLANDER, set: { reason: "SLANDER" } },
+  { label: REPORT_REASON_LABEL.PROFANITY, set: { reason: "PROFANITY" } },
+  { label: REPORT_REASON_LABEL.RUDE, set: { reason: "RUDE" } },
+  { label: REPORT_REASON_LABEL.OBSCENE, set: { reason: "OBSCENE" } },
+  {
+    label: REPORT_REASON_LABEL.ADVERTISEMENT,
+    set: { reason: "ADVERTISEMENT" },
+  },
+  { label: REPORT_REASON_LABEL.ETC, set: { reason: "ETC" } },
   { label: "대기", set: { status: "PENDING" } },
   { label: "보류", set: { status: "ON_HOLD" } },
   { label: "완료", set: { status: "DONE" } },
@@ -60,11 +64,11 @@ const ReportItem = ({ r }: { r: AdminReport }) => (
           {STATUS_LABEL[r.status]}
         </span>
       </div>
-      {r.reasonLabels.length > 0 && (
+      {r.reasons.length > 0 && (
         <div className={styles.reasonChips}>
-          {r.reasonLabels.map((label) => (
-            <span key={label} className={`${styles.badge} ${styles.badgeGray}`}>
-              {label}
+          {r.reasons.map((code) => (
+            <span key={code} className={`${styles.badge} ${styles.badgeGray}`}>
+              {REPORT_REASON_LABEL[code]}
             </span>
           ))}
         </div>

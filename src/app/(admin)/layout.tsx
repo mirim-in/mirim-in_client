@@ -6,6 +6,9 @@ import { AdminTabs } from "@/components/admin/AdminTabs";
 import { api, getAccessToken } from "@/api/axios";
 import type { Me } from "@/app/(main)/layout";
 import styles from "@/styles/apps/(admin)/admin/layout.module.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "관리자" };
 
 const getMe = async (): Promise<Me | null> => {
   if (!(await getAccessToken())) return null;

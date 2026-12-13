@@ -1,5 +1,6 @@
 "use client";
 import styles from "@/styles/components/layout/Header.module.css";
+import Form from "next/form";
 import Link from "next/link";
 import { PageNav } from "@/components/layout/PageNav";
 import type { Me } from "@/app/(main)/layout";
@@ -11,7 +12,6 @@ interface headerProps {
 
 
 export const Header = ({ user }: headerProps) => {
-  const search = () => {};
   return (
     <div className={styles.header}>
       <div className={styles.wrap}>
@@ -25,14 +25,22 @@ export const Header = ({ user }: headerProps) => {
           </Link>
         </div>
         <div className={styles.search}>
-          <div className={styles.searchWrap}>
+          {/* 질문 목록 검색으로 보낸다 (/question?keyword=...) */}
+          <Form action="/question" className={styles.searchWrap} role="search">
             <input
-              type="text"
+              type="search"
+              name="keyword"
               className={styles.searchInput}
               placeholder="통합 검색"
+              aria-label="통합 검색"
+              maxLength={100}
             />
-            <div className={styles.searchIcon} onClick={search}></div>
-          </div>
+            <button
+              type="submit"
+              className={styles.searchIcon}
+              aria-label="검색"
+            />
+          </Form>
         </div>
         <div className={styles.user}>
           {/* 로그인했으면 내 프로필, 아니면 로그인으로 */}

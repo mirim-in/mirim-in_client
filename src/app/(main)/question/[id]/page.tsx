@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { isAxiosError } from "axios";
 import { api, getAccessToken } from "@/api/axios";
+import { deleteQuestionByAdmin } from "@/api/admin";
 import { deleteQuestion } from "@/api/question";
 import { CuriousButton } from "@/components/common/CuriousButton";
 import styles from "@/styles/apps/(main)/question/[id]/page.module.css";
@@ -12,6 +15,7 @@ import { AcceptButton } from "@/components/common/AcceptButton";
 import { AnswerPrompt } from "@/components/common/AnswerPrompt";
 import { BookmarkButton } from "@/components/common/BookmarkButton";
 import { MoreButton } from "@/components/common/MoreButton";
+import { QuestionActions } from "@/components/common/QuestionActions";
 
 interface Author {
   id: number;
@@ -64,25 +68,32 @@ interface Answer {
 interface Me {
   name: string;
   verified: boolean;
+  role?: "USER" | "ADMIN";
 }
 
 // 로그인했으면 토큰이 함께 가서 mine·curious 같은 값이 내 기준으로 온다
-const getQuestion = async (id: string): Promise<QuestionDetail | null> => {
-  try {
-    const { data } = await api.get<QuestionDetail>(`/api/questions/${id}`);
-    return data;
-  } catch (err) {
-    if (isAxiosError(err) && err.response?.status === 404) return null;
-    throw err;
-  }
-};
+// generateMetadata와 페이지가 같이 쓴다 — cache로 한 번만 불러서 조회수가 두 번 오르지 않게
+const getQuestion = cache(
+  async (id: string): Promise<QuestionDetail | null> => {
+    try {
+      const { data } = await api.get<QuestionDetail>(`/api/questions/${id}`);
+      return data;
+    } catch (err) {
+      if (isAxiosError(err) && err.response?.status === 404) return null;
+      throw err;
+    }
+  },
+);
 
 const getAnswers = async (id: string): Promise<Answer[]> => {
   try {
     const { data } = await api.get<Answer[]>(`/api/questions/${id}/answers`);
     return data;
   } catch (err) {
-    console.error("답변 불러오기 실패", err);
+    // 없는 질문이면 질문 쪽에서 404를 보여 주니 따로 남기지 않는다
+    if (!(isAxiosError(err) && err.response?.status === 404)) {
+      console.error("답변 불러오기 실패", err);
+    }
     return [];
   }
 };
@@ -145,6 +156,16 @@ const AuthorLink = ({
     <div className={className}>{children}</div>
   );
 
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> => {
+  const { id } = await params;
+  const question = /^\d+$/.test(id) ? await getQuestion(id) : null;
+  return { title: question?.title ?? "질문" };
+};
+
 export default async function QuestionDetailPage({
   params,
 }: {
@@ -159,6 +180,8 @@ export default async function QuestionDetailPage({
     getMe(),
   ]);
   if (!question) notFound();
+  // 관리자는 남의 질문·답변·댓글도 더보기에서 바로 지울 수 있다
+  const isAdmin = me?.role === "ADMIN";
 
   const resolved = question.status.toLowerCase() === "resolved";
   // 내 질문이고 아직 채택한 답변이 없으면 남의 답변에 채택 버튼을 단다
@@ -222,40 +245,50 @@ export default async function QuestionDetailPage({
           )}
         </div>
 
-        <div className={styles.actions}>
-          <div className={styles.actionGroup}>
+        <QuestionActions
+          questionId={question.id}
+          loggedIn={me !== null}
+          admin={isAdmin}
+          left={
             <CuriousButton
               questionId={question.id}
               initialCurious={question.curious}
               mine={question.mine}
               loggedIn={me !== null}
             />
-          </div>
-          <div className={styles.actionGroupRight}>
-            <BookmarkButton
-              questionId={question.id}
-              initialBookmarked={question.bookmarked}
-              loggedIn={me !== null}
-            />
-            <MoreButton
-              targetType="QUESTION"
-              targetId={question.id}
-              mine={question.mine}
-              loggedIn={me !== null}
-              onDelete={
-                question.mine
-                  ? deleteQuestion.bind(null, question.id)
-                  : undefined
-              }
-              redirectTo="/question"
-              editHref={
-                question.mine
-                  ? `/question/write?edit=${question.id}`
-                  : undefined
-              }
-            />
-          </div>
-        </div>
+          }
+          right={
+            <>
+              <BookmarkButton
+                questionId={question.id}
+                initialBookmarked={question.bookmarked}
+                loggedIn={me !== null}
+              />
+              <MoreButton
+                targetType="QUESTION"
+                targetId={question.id}
+                mine={question.mine}
+                loggedIn={me !== null}
+                onDelete={
+                  question.mine
+                    ? deleteQuestion.bind(null, question.id)
+                    : undefined
+                }
+                adminDelete={
+                  isAdmin && !question.mine
+                    ? deleteQuestionByAdmin.bind(null, question.id)
+                    : undefined
+                }
+                redirectTo="/question"
+                editHref={
+                  question.mine
+                    ? `/question/write?edit=${question.id}`
+                    : undefined
+                }
+              />
+            </>
+          }
+        />
       </section>
 
       {/* 답변 */}
@@ -297,8 +330,10 @@ export default async function QuestionDetailPage({
                   <Image
                     src="/assets/icon/chevron-right-detail.svg"
                     alt=""
-                    width={10.4142}
+                    // 속성은 정수여야 해서(소수면 Next가 크기가 바뀌었다고 경고) 실제 크기는 style로
+                    width={10}
                     height={18}
+                    style={{ width: 10.4142, height: 18 }}
                   />
                 </AuthorLink>
 
@@ -328,6 +363,7 @@ export default async function QuestionDetailPage({
                     mine={a.mine}
                     accepted={a.accepted}
                     loggedIn={me !== null}
+                    admin={isAdmin}
                     vote={
                       <VoteButtons
                         answerId={a.id}

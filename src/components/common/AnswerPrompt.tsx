@@ -18,12 +18,13 @@ export const AnswerPrompt = ({ questionId, me }: Props) => {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [needVerify, setNeedVerify] = useState(false);
   const [pending, setPending] = useState(false);
 
   const handleOpen = () => {
     // 다 쓰고 나서 거절당하지 않도록, 인증이 안 됐으면 미리 알려준다
     if (!me?.verified) {
-      setError("학교 구성원 인증을 받은 사용자만 답변할 수 있어요.");
+      setNeedVerify(true);
       return;
     }
     setOpen(true);
@@ -118,6 +119,15 @@ export const AnswerPrompt = ({ questionId, me }: Props) => {
       {error && (
         <p className={styles.promptError} role="alert">
           {error}
+        </p>
+      )}
+      {/* 막기만 하지 않고 어디서 인증받는지 알려준다 */}
+      {needVerify && (
+        <p className={styles.promptError} role="alert">
+          학교 구성원 인증을 받은 사용자만 답변할 수 있어요.{" "}
+          <Link href="/profile?tab=verify" className={styles.promptLink}>
+            미림인 인증 신청하기
+          </Link>
         </p>
       )}
     </div>

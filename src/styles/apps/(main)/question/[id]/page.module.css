@@ -680,6 +680,13 @@ a.profile:hover {
   cursor: pointer;
 }
 
+.promptLink {
+  margin-left: 4px;
+  color: var(--green, #007f59);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
 .promptError {
   color: #d93025;
   font-family: "Noto Sans KR";

@@ -1,0 +1,64 @@
+/* 404 */
+.wrap {
+  display: flex;
+  width: 100%;
+  min-height: 60vh;
+  padding: clamp(48px, 4.17vw, 80px) 24px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  font-family: "Noto Sans KR";
+}
+
+.code {
+  margin: 0;
+  color: var(--green, #007f59);
+  font-size: clamp(40px, 3.33vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* M_28 */
+.title {
+  margin: 0;
+  color: var(--000, #000);
+  font-size: clamp(20px, 1.46vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.desc {
+  margin: 0;
+  color: var(--darkgray, #666);
+  font-size: clamp(14px, 0.94vw, 18px);
+  font-weight: 350;
+  line-height: 1.4;
+}
+
+.links {
+  display: flex;
+  margin-top: 8px;
+  gap: 8px;
+}
+
+.primary,
+.secondary {
+  padding: 12px 24px;
+  border-radius: 1000px;
+  font-size: clamp(14px, 0.94vw, 18px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.primary {
+  background: var(--green, #007f59);
+  color: var(--fff, #fff);
+}
+
+.secondary {
+  border: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+  background: var(--fff, #fff);
+  color: var(--000, #000);
+}

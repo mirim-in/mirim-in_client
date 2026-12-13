@@ -54,8 +54,10 @@ export default async function AdminDashboardPage() {
               <Image
                 src="/assets/icon/chevron-right-detail.svg"
                 alt=""
-                width={10.4142}
+                // 속성은 정수여야 해서(소수면 Next가 크기가 바뀌었다고 경고) 실제 크기는 style로
+                width={10}
                 height={18}
+                style={{ width: 10.4142, height: 18 }}
               />
             </Link>
           ))}

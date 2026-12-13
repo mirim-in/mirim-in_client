@@ -1,0 +1,176 @@
+/* 프로필 > 포인트 · 미림인 인증 (피그마에 디자인이 없어서 최근 활동·기본 정보와 같은 톤) */
+
+.list {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  padding: clamp(12px, 1.04vw, 20px) 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--10, rgba(0, 0, 0, 0.1));
+}
+
+.rowMain {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* R_20 */
+.rowTitle {
+  margin: 0;
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(14px, 1.04vw, 20px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* L_16 */
+.rowSub {
+  margin: 0;
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* ───── 포인트 ───── */
+.total {
+  display: flex;
+  padding: clamp(16px, 1.25vw, 24px);
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 12px;
+  background: var(--light-green, #e6f1e9);
+  font-family: "Noto Sans KR";
+}
+
+.totalLabel {
+  color: var(--000, #000);
+  font-size: clamp(14px, 0.94vw, 18px);
+  font-weight: 400;
+}
+
+.totalValue {
+  color: var(--green, #007f59);
+  font-size: clamp(20px, 1.46vw, 28px);
+  font-weight: 500;
+}
+
+/* M_20 */
+.amount {
+  flex-shrink: 0;
+  color: var(--green, #007f59);
+  font-family: "Noto Sans KR";
+  font-size: clamp(14px, 1.04vw, 20px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.minus {
+  color: #b23b30;
+}
+
+/* ───── 미림인 인증 ───── */
+.verify {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 1.67vw, 32px);
+}
+
+.current,
+.desc {
+  margin: 0;
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.5;
+}
+
+.current strong {
+  color: var(--000, #000);
+  font-weight: 500;
+}
+
+/* 심사 중 안내 */
+.notice {
+  margin: 0;
+  padding: clamp(16px, 1.25vw, 24px);
+  border-radius: 12px;
+  background: var(--gray, #f8f7f7);
+  color: var(--000, #000);
+  font-family: "Noto Sans KR";
+  font-size: clamp(14px, 0.94vw, 18px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 1.67vw, 32px);
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.message {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.error {
+  margin: 0;
+  color: #e5484d;
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.73vw, 14px);
+  font-weight: 400;
+}
+
+.reason {
+  margin: 0;
+  color: #b23b30;
+  font-family: "Noto Sans KR";
+  font-size: clamp(12px, 0.83vw, 16px);
+  font-weight: 350;
+  line-height: 1.4;
+}
+
+/* 심사 중 · 승인 · 반려 */
+.status {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border-radius: 1000px;
+  background: var(--gray, #f8f7f7);
+  color: var(--darkgray, #666);
+  font-family: "Noto Sans KR";
+  font-size: clamp(13px, 0.83vw, 16px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.statusOk {
+  background: var(--light-green, #e6f1e9);
+  color: var(--green, #007f59);
+}
+
+.statusNo {
+  background: #fbeae8;
+  color: #b23b30;
+}

@@ -12,14 +12,20 @@ export interface AnswerComment {
   createdAt: string;
 }
 
-// GET /api/answers/{answerId}/comments — 실패하면 null
-export const getAnswerComments = async (
-  answerId: number,
+// 댓글은 답변에도, 질문에도 달 수 있다
+export type CommentTarget = "answers" | "questions";
+
+// GET /api/{answers|questions}/{id}/comments (오래된 순) — 실패하면 null
+export const getComments = async (
+  target: CommentTarget,
+  id: number,
 ): Promise<AnswerComment[] | null> => {
-  if (!Number.isInteger(answerId)) return null;
+  if (!["answers", "questions"].includes(target) || !Number.isInteger(id)) {
+    return null;
+  }
   try {
     const { data } = await api.get<AnswerComment[]>(
-      `/api/answers/${answerId}/comments`,
+      `/api/${target}/${id}/comments`,
     );
     return data;
   } catch (err) {
@@ -28,15 +34,23 @@ export const getAnswerComments = async (
   }
 };
 
-// POST /api/answers/{answerId}/comments
-export const addAnswerComment = async (
-  answerId: number,
+// POST /api/{answers|questions}/{id}/comments
+export const addComment = async (
+  target: CommentTarget,
+  id: number,
   content: string,
 ): Promise<boolean> => {
   const text = content.trim();
-  if (!Number.isInteger(answerId) || !text || text.length > 1000) return false;
+  if (
+    !["answers", "questions"].includes(target) ||
+    !Number.isInteger(id) ||
+    !text ||
+    text.length > 1000
+  ) {
+    return false;
+  }
   try {
-    await api.post(`/api/answers/${answerId}/comments`, { content: text });
+    await api.post(`/api/${target}/${id}/comments`, { content: text });
     return true;
   } catch (err) {
     console.error("댓글 작성 에러:", err);
