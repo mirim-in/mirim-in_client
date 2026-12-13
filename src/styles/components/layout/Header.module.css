@@ -112,8 +112,15 @@
   width: clamp(16px, 0.94vw, 18px);
   height: clamp(16px, 0.94vw, 18px);
   flex-shrink: 0;
+  padding: 0;
+  border: none;
   background: url("/assets/icon/search-icon.svg") no-repeat center / contain;
   cursor: pointer;
+}
+
+/* type="search"의 기본 지우기(×) 버튼 숨김 */
+.searchInput::-webkit-search-cancel-button {
+  display: none;
 }
 
 .user {
