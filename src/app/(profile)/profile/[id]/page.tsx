@@ -3,6 +3,9 @@ import { getProfile } from "@/api/profile";
 import { ProfileSummary } from "@/components/profile/ProfileSummary";
 import { ProfileTabs } from "@/components/profile/ProfileTabs";
 import styles from "@/styles/apps/(profile)/profile/page.module.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "프로필" };
 
 // 다른 사람 프로필 (누구나 볼 수 있다, 로그인 안 해도 됨)
 export default async function UserProfilePage({

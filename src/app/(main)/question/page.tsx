@@ -6,6 +6,9 @@ import { NoticeItem } from "@/components/common/NoticeItem";
 import { API_URL } from "@/constants/api";
 import Form from "next/form";
 import { QuestionSort } from "@/components/common/QuestionSort";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "질문" };
 
 // 백엔드 GET /api/questions 의 sort 값과 맞춤
 const SORT_OPTIONS = [

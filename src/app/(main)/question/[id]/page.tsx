@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { isAxiosError } from "axios";
 import { api, getAccessToken } from "@/api/axios";
 import { deleteQuestionByAdmin } from "@/api/admin";
@@ -70,22 +72,28 @@ interface Me {
 }
 
 // 로그인했으면 토큰이 함께 가서 mine·curious 같은 값이 내 기준으로 온다
-const getQuestion = async (id: string): Promise<QuestionDetail | null> => {
-  try {
-    const { data } = await api.get<QuestionDetail>(`/api/questions/${id}`);
-    return data;
-  } catch (err) {
-    if (isAxiosError(err) && err.response?.status === 404) return null;
-    throw err;
-  }
-};
+// generateMetadata와 페이지가 같이 쓴다 — cache로 한 번만 불러서 조회수가 두 번 오르지 않게
+const getQuestion = cache(
+  async (id: string): Promise<QuestionDetail | null> => {
+    try {
+      const { data } = await api.get<QuestionDetail>(`/api/questions/${id}`);
+      return data;
+    } catch (err) {
+      if (isAxiosError(err) && err.response?.status === 404) return null;
+      throw err;
+    }
+  },
+);
 
 const getAnswers = async (id: string): Promise<Answer[]> => {
   try {
     const { data } = await api.get<Answer[]>(`/api/questions/${id}/answers`);
     return data;
   } catch (err) {
-    console.error("답변 불러오기 실패", err);
+    // 없는 질문이면 질문 쪽에서 404를 보여 주니 따로 남기지 않는다
+    if (!(isAxiosError(err) && err.response?.status === 404)) {
+      console.error("답변 불러오기 실패", err);
+    }
     return [];
   }
 };
@@ -147,6 +155,16 @@ const AuthorLink = ({
   ) : (
     <div className={className}>{children}</div>
   );
+
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> => {
+  const { id } = await params;
+  const question = /^\d+$/.test(id) ? await getQuestion(id) : null;
+  return { title: question?.title ?? "질문" };
+};
 
 export default async function QuestionDetailPage({
   params,
@@ -312,8 +330,10 @@ export default async function QuestionDetailPage({
                   <Image
                     src="/assets/icon/chevron-right-detail.svg"
                     alt=""
-                    width={10.4142}
+                    // 속성은 정수여야 해서(소수면 Next가 크기가 바뀌었다고 경고) 실제 크기는 style로
+                    width={10}
                     height={18}
+                    style={{ width: 10.4142, height: 18 }}
                   />
                 </AuthorLink>
 

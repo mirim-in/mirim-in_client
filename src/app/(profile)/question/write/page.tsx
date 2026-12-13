@@ -4,6 +4,9 @@ import { getCategories } from "@/api/profile";
 import { getDraft } from "@/api/question";
 import { QuestionWriteForm } from "@/components/question/QuestionWriteForm";
 import styles from "@/styles/apps/(profile)/question/write/page.module.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "질문하기" };
 
 // 질문 작성 (피그마 Write_Question 279:6914)
 // ?edit={id}로 들어오면 내가 쓴 질문을 불러와 고친다

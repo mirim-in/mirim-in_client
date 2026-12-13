@@ -8,6 +8,9 @@ import { QuestionPagination } from "@/components/common/QuestionPagination";
 import { QuestionSort } from "@/components/common/QuestionSort";
 import listStyles from "@/styles/apps/(main)/question/page.module.css";
 import styles from "@/styles/apps/(main)/mentor/page.module.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "멘토" };
 
 // 백엔드 GET /api/mentors 의 sort 값과 맞춤
 const SORT_OPTIONS: { label: string; value: MentorSort }[] = [
